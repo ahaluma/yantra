@@ -13,6 +13,7 @@ const STATIONS = {
   magnet: { test: ['attract', 'poles', 'through'], daily: ['hiding', 'magnetnotes'] },
   toycar: { look: ['peek', 'parts', 'missing'], turn: ['nail', 'flip', 'rotor'], drive: ['ninefold', 'gearbox', 'grip'], daily: ['uses', 'carnotes'] },
   cycle: { look: ['cycleparts', 'forceway'], ride: ['shift', 'freewheel', 'tyre'], safe: ['braking', 'balance'], daily: ['machines', 'bikenotes'] },
+  crane: { look: ['cranepeek', 'moves'], strong: ['hoisting', 'strandtrial'], steady: ['counter', 'farout'], daily: ['mission', 'whichcrane', 'cranenotes'] },
 };
 const BOARDS = [1, 2, 3, 4];
 /** Pages with numbered boards, poles or seats. The bench draws them and knows how a try ends. */
@@ -28,12 +29,13 @@ const TRIALS = { split: HIDDEN.split, jack: HIDDEN.jack, train: TRAIN.one, wagon
   row: GEARS.row, teeth: GEARS.teeth, driver: GEARS.driver, between: GEARS.between, cross: BELT.cross, loop: BELT.loop, pulleys: BELT.pulleys, cogs: BELT.cogs,
   feed: MOTOR.feed, circuit: MOTOR.circuit, more: MOTOR.more, speed: POWER.speed, plants: POWER.plants, press: HYDRO.press, width: HYDRO.width, digger: HYDRO.digger,
   poles: MAGNET.poles, through: MAGNET.through, missing: TOYCAR.missing, nail: TOYCAR.nail, flip: TOYCAR.flip, gearbox: TOYCAR.gearbox, grip: TOYCAR.grip, parts: TOYCAR.parts,
-  cycleparts: CYCLE.parts, freewheel: CYCLE.freewheel, tyre: CYCLE.tyre, braking: CYCLE.braking, balance: CYCLE.balance };
+  cycleparts: CYCLE.parts, freewheel: CYCLE.freewheel, tyre: CYCLE.tyre, braking: CYCLE.braking, balance: CYCLE.balance,
+  moves: CRANE.moves, strandtrial: CRANE.strands, counter: CRANE.counter, farout: CRANE.farout };
 /** Pages that show a scene of another page again. */
 const FILMS = { compare: DAILY.box, changes: DAILY.stone, wedge: HIDDEN.wedge, spiral: HIDDEN.spiral, barrow: LEVER.barrow, turned: DAILY.well, spin: CRANK.spin, mesh: GEARS.mesh, ring: GEARS.ring, clock: GEARS.clock, reach: BELT.reach, slip: BELT.slip, fixed: ROPE.fixed, strands: DAILY.loose, elevator: ROPE.elevator,
-  limit: MOTOR.limit, inside: MOTOR.inside, battery: MOTOR.battery, dynamo: POWER.dynamo, steam: POWER.steam, journey: POWER.journey, hose: HYDRO.hose, spots: HYDRO.spots, carjack: HYDRO.carjack, peek: TOYCAR.peek, rotor: TOYCAR.rotor, ninefold: TOYCAR.ninefold, forceway: CYCLE.path, ...DAILY };
-const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which, ways: GEARS.ways, links: BELT.links, count: ROPE.count, hooks: ROPE.hooks, plug: MOTOR.plug, makers: POWER.makers, turns: POWER.turns, fluids: HYDRO.fluids, attract: MAGNET.attract, hiding: MAGNET.hiding, uses: TOYCAR.uses, shift: CYCLE.shift, machines: CYCLE.machines };
-const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }), gearnotes: GEARS.notes, beltnotes: BELT.notes, ropenotes: ROPE.notes, motornotes: MOTOR.notes, powernotes: POWER.notes, hydronotes: HYDRO.notes, magnetnotes: MAGNET.notes, carnotes: TOYCAR.notes, bikenotes: CYCLE.notes };
+  limit: MOTOR.limit, inside: MOTOR.inside, battery: MOTOR.battery, dynamo: POWER.dynamo, steam: POWER.steam, journey: POWER.journey, hose: HYDRO.hose, spots: HYDRO.spots, carjack: HYDRO.carjack, peek: TOYCAR.peek, rotor: TOYCAR.rotor, ninefold: TOYCAR.ninefold, forceway: CYCLE.path, cranepeek: CRANE.peek, hoisting: CRANE.hoisting, ...DAILY };
+const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which, ways: GEARS.ways, links: BELT.links, count: ROPE.count, hooks: ROPE.hooks, plug: MOTOR.plug, makers: POWER.makers, turns: POWER.turns, fluids: HYDRO.fluids, attract: MAGNET.attract, hiding: MAGNET.hiding, uses: TOYCAR.uses, shift: CYCLE.shift, machines: CYCLE.machines, mission: CRANE.mission, whichcrane: CRANE.which };
+const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }), gearnotes: GEARS.notes, beltnotes: BELT.notes, ropenotes: ROPE.notes, motornotes: MOTOR.notes, powernotes: POWER.notes, hydronotes: HYDRO.notes, magnetnotes: MAGNET.notes, carnotes: TOYCAR.notes, bikenotes: CYCLE.notes, cranenotes: CRANE.notes };
 
 if (typeof document !== 'undefined') {
   const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');

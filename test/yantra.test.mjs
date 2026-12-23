@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -180,8 +180,18 @@ test('bicycle: gears, freewheel, brake and balance do what the words say', () =>
   assert.ok(braking.way('hard', 3.8) < braking.way('soft', 3.8) && braking.way('soft', 3.8) < braking.GAP, 'both stop in front of the ball'); assert.ok(braking.way('none', 3.8) > braking.GAP);
   assert.ok(balance.tilt('still', 5)[0] > 0.2); for (let q = 0; q <= 5; q += 0.1) assert.ok(Math.abs(balance.tilt('ride', q)[0]) < 0.1);
 });
-test('gears, belts, ropes, power, hydraulics, magnets, toy car and bicycle: words for everything and clean pictures', () => {
-  for (const s of ['gears', 'belt', 'rope', 'motor', 'power', 'hydro', 'magnet', 'toycar', 'cycle']) for (const p of Object.values(STATIONS[s]).flat()) {
+test('crane: what tips over, what the rope shares and how the roof gets onto the house', () => {
+  const { counter, farout, strands, mission, moves, stays } = CRANE;
+  for (const s of counter.sizes) assert.equal(de.pages.counter.result[s] === 'bleibt stehen', stays(counter.WEIGHTS[s], counter.LOAD, 1), s);
+  for (const s of farout.sizes) assert.equal(de.pages.farout.result[s] === 'bleibt stehen', stays(2, farout.LOAD, farout.OUT[s]), s);
+  for (const s of strands.sizes) { assert.equal(strands.force[s] * strands.N[s], 1); assert.ok(Math.abs(strands.rise(s, 4) * strands.N[s] - strands.rise('one', 4)) < 1e-9, 'half the strength, half the height'); }
+  for (const s of moves.sizes) { const a = moves.at(s, 0), b = moves.at(s, 2.5); assert.equal(Object.keys(a).filter((k) => Math.abs(a[k] - b[k]) > 1e-9).length, 1, 'one movement at a time'); }
+  const ids = Object.keys(mission.items), end = mission.at('lower', 1);
+  ids.slice(1).forEach((k, i) => { const a = mission.at(ids[i], 1), b = mission.at(k, 0); for (const x of ['r', 'len', 'th']) assert.ok(Math.abs(a[x] - b[x]) < 1e-9, `${k} starts where ${ids[i]} ended`); });
+  assert.equal(mission.X + end.r * Math.cos(end.th), mission.HOUSE, 'the roof hangs above the house');
+});
+test('gears, belts, ropes, power, hydraulics, magnets, toy car, bicycle and crane: words for everything and clean pictures', () => {
+  for (const s of ['gears', 'belt', 'rope', 'motor', 'power', 'hydro', 'magnet', 'toycar', 'cycle', 'crane']) for (const p of Object.values(STATIONS[s]).flat()) {
     const w = de.pages[p], e = { trial: TRIALS, watch: FILMS, sort: SORTS }[w.kind]?.[p];
     if (w.kind === 'trial') { for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(w[k]), p); for (const size of [null, ...e.sizes]) for (let q = 0; q <= 7; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${p} ${size} ${q}`); }
     if (w.kind === 'watch') for (let q = 0; q <= e.T + 1; q += 0.13) clean(e.draw(q, { ...de.tags, ...w.tags }), `${p} ${q}`);

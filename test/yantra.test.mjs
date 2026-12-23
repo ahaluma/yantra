@@ -205,6 +205,10 @@ test('every language has the keys of German, and every file the page names is th
   for (const m of read('index.html').matchAll(/(?:src|href)="(.*?)"/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
   for (const m of read('css/style.css').matchAll(/url\('\.\.\/(.*?)'\)/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
 });
+test('parents: something to discover at every station, and no gaps in the text', () => {
+  same(Object.keys(de.parents.learn), Object.keys(STATIONS));
+  for (const [title, ...text] of de.parents.parts) { assert.ok(title && text.length); for (const [, k] of text.join(' ').matchAll(/\{(\w+)\}/g)) assert.ok(['stations', 'pages'].includes(k), k); }
+});
 test('map: every station has its own start picture and its own place', () => {
   same(Object.keys(COVERS), Object.keys(STATIONS));
   const seen = new Set();

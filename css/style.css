@@ -96,9 +96,9 @@ text { font: 800 15px var(--body) }
 .bar { flex: 1; max-width: 240px; height: 14px; border: 2px solid var(--line); border-radius: 9px; background: linear-gradient(var(--go) 0 0) 0 / var(--n) 100% no-repeat }
 /* The map fills the window. The picture area only keeps the button for reading aloud. It is always day on the map. */
 .home { display: block; --ink: #22304a }
-.home #stage { position: absolute; z-index: 2; top: 0; right: 0; overflow: visible }
-.home #scene { width: 0; height: 0; position: absolute }
-.home #read { inset: 10px 14px auto auto; translate: none }
+.home #stage, .sheet #stage { position: absolute; z-index: 2; top: 0; right: 0; overflow: visible }
+.home #scene, .sheet #scene { width: 0; height: 0; position: absolute }
+.home #read, .sheet #read { inset: 10px 14px auto auto; translate: none }
 .home #panel { height: 100%; padding: 0; background: #98d28c; color: #22304a }
 .home #text { display: block; max-width: none }
 .home header { min-height: 90px; padding: 10px 16px 14px; background: linear-gradient(#6cc4e6, #e4f6f3) }
@@ -106,6 +106,17 @@ text { font: 800 15px var(--body) }
 .home header p { font-weight: 800; line-height: 1.3; text-wrap: balance }
 @media (max-width: 559px) { .home header { min-height: 116px } }
 #map { position: relative; overflow: hidden }
+.home footer { display: flex; justify-content: center; padding: 6px 16px; background: #79c2a4 }
+.home footer a { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 4px 18px; border: 2.5px solid #22304a; border-radius: 14px; background: #fff }
+/* The page for parents: only words, in one column */
+.sheet { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) }
+.sheet #panel { padding-top: 14px }
+.sheet h1 { margin: 0 130px 8px 0 }
+.sheet h2 { margin-top: 18px }
+.learn { list-style: none; display: grid; gap: 10px }
+.learn a { display: flex; align-items: center; gap: 14px; font-weight: 500; line-height: 1.4 }
+.learn b { display: block; font: 800 18px/1.3 var(--title) }
+.learn svg { flex: none; width: 68px; height: 68px; border: 2.5px solid #22304a; border-radius: 50% }
 #map ol { list-style: none }
 .land { position: absolute; inset: 0 }
 .place { position: absolute; width: var(--w); translate: -50% 0; display: grid; justify-items: center; gap: 3px; color: #22304a; -webkit-tap-highlight-color: transparent }

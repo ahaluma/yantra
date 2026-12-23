@@ -1,4 +1,4 @@
-// Shows the pages. Addresses: '#' is the map, '#ramp' the start page of the station "ramp" and
+// Shows the pages. Addresses: '#' is the map, '#parents' the page for parents, '#ramp' the start page of the station "ramp" and
 // '#ramp-bike' its page "bike". A new station needs an entry in STATIONS, a start picture in COVERS
 // (js/map.js), its words in lang/ and, for new pictures, a scene.
 const STATIONS = {
@@ -45,7 +45,7 @@ if (typeof document !== 'undefined') {
   const order = Object.entries(STATIONS).flatMap(([s, parts]) => Object.values(parts).flat().map((p) => `${s}-${p}`));
   const store = { get() { try { return JSON.parse(localStorage.getItem('yantra')) || []; } catch { return []; } }, add(id) { try { localStorage.setItem('yantra', JSON.stringify([...new Set([...this.get(), id])])); } catch {} } };
   const finds = () => Object.keys(SORTS[page].items);
-  let id, station, page, words, S, clock = 0, begun = 0, frame = 0;
+  let id, sheet, station, page, words, S, clock = 0, begun = 0, frame = 0;
 
   const button = (act, value, label, ico, cls = '') => `<button data-act="${act}" data-value="${value}" class="${cls}">${ico ? icon(ico) : ''}<span>${label}</span></button>`;
   const say = (s) => `<p>${s}</p>`;
@@ -127,11 +127,17 @@ if (typeof document !== 'undefined') {
   /** The map: all stations along a way. A ring around each picture fills up, Mira stands where the child was last. */
   const map = () => {
     const names = Object.keys(STATIONS), box = $('panel'), head = box.clientWidth < 560 ? 116 : 90;
-    const l = MAP.layout(names.length, box.clientWidth, box.clientHeight - head), here = names.includes(store.get().at(-1)?.split('-')[0]) ? store.get().at(-1).split('-')[0] : names[0];
+    const l = MAP.layout(names.length, box.clientWidth, box.clientHeight - head - 62), here = names.includes(store.get().at(-1)?.split('-')[0]) ? store.get().at(-1).split('-')[0] : names[0];
     return `<header><h1>${t('home.title')}</h1><p>${t('home.lead')}</p></header><div id="map" style="height:${l.height.toFixed(0)}px;--d:${l.size.toFixed(0)}px;--w:${l.cw.toFixed(1)}px"><svg class="land" aria-hidden="true" width="100%" height="100%">${MAP.land(l)}</svg><ol>${names.map((s, i) => {
       const { n, all } = progress(s), { x, y } = l.spots[i];
       return `<li><a class="place" href="#${s}" style="left:${x.toFixed(1)}px;top:${(y - l.size / 2).toFixed(1)}px;--n:${((n / all) * 100).toFixed(0)}%" aria-label="${i + 1}. ${t(`stations.${s}.name`)}, ${t('ui.count', { n, all })}"><span class="ring">${MAP.cover(s, t('scene'))}</span><b class="nr ${n === all ? 'full' : ''}">${n === all ? icon('done') : i + 1}</b>${s === here ? `<svg class="here" viewBox="-20 -66 40 70" aria-hidden="true">${person(0, 0, 'short', { hands: [[-8, -26], [17, -52]] })}</svg>` : ''}<span class="name">${t(`stations.${s}.name`)}</span></a></li>`;
-    }).join('')}</ol></div>`;
+    }).join('')}</ol></div><footer><a href="#parents">${icon('parents')}<span>${t('parents.title')}</span></a></footer>`;
+  };
+  /** The page for parents: a letter without a picture, and what there is to discover at every station. */
+  const parents = () => {
+    const w = t('parents'), vars = { stations: Object.keys(STATIONS).length, pages: order.length };
+    const parts = w.parts.map(([title, ...text]) => `<h2>${title}</h2>${text.map((s) => say(s.replace(/\{(\w+)\}/g, (_, k) => vars[k]))).join('')}`);
+    return `<h1>${w.title}</h1><p class="lead">${w.lead}</p>${parts.slice(0, 3).join('')}<h2>${w.learnTitle}</h2><ul class="learn">${Object.keys(STATIONS).map((s) => `<li><a href="#${s}">${MAP.cover(s, t('scene'))}<span><b>${t(`stations.${s}.name`)}</b> ${w.learn[s]}</span></a></li>`).join('')}</ul>${parts.slice(3).join('')}`;
   };
   /** The start page of one station: its picture, what it is about and all its pages. */
   const start = () => {
@@ -154,10 +160,11 @@ if (typeof document !== 'undefined') {
   // ---------------------------------------------------------------- putting it together
   function bar() {
     const i = order.indexOf(id);
-    $('bar').hidden = !station;
+    $('bar').hidden = !station && !sheet;
     $('read').hidden = !voice;
     $('read').innerHTML = `${icon(reading ? 'stop' : 'read')}<span>${t(reading ? 'ui.stop' : 'ui.read')}</span>`;
     const link = (to, k, cls = '') => `<a href="#${to}" class="${cls}">${k === 'next' ? '' : icon(ICONS[k] ? k : 'go')}<span>${t(`ui.${k}`)}</span>${k === 'next' ? icon(k) : ''}</a>`;
+    if (sheet) { $('bar').innerHTML = `${link('', 'home')}${link('', 'back')}`; return; }
     if (!station) return;
     if (!id) { const { n, all, next } = progress(station); $('bar').innerHTML = `${link('', 'home')}${link('', 'back')}<span class="dots"></span>${link(next, n && n < all ? 'resume' : 'begin', 'go')}`; return; }
     // Before the first page and after the last one comes the start page of a station. The dots count the pages of this part only
@@ -166,21 +173,21 @@ if (typeof document !== 'undefined') {
     $('bar').innerHTML = `${link('', 'home')}${link(before, 'back')}<span class="dots" role="img" aria-label="${t('ui.page', { n: at + 1, all: part.length })}">${part.map((_, n) => `<i class="${n === at ? 'on' : n < at ? 'was' : ''}"></i>`).join('')}</span>${after ? link(after, 'next', 'go') : link('', 'home', 'go')}`;
   }
   function show(focus) {
-    $('text').innerHTML = id ? `<h1>${words.name}</h1>${VIEWS[words.kind]()}` : station ? start() : map();
+    $('text').innerHTML = id ? `<h1>${words.name}</h1>${VIEWS[words.kind]()}` : station ? start() : sheet ? parents() : map();
     if (focus) { const e = $('text').querySelector(`[data-act="${focus.act}"][data-value="${focus.value}"]`); e?.focus({ preventScroll: true }); }
     bar();
   }
   function open() {
     cancelAnimationFrame(frame); hush();
     const want = location.hash.slice(1);
-    id = order.includes(want) ? want : null;
+    id = order.includes(want) ? want : null; sheet = want === 'parents';
     const from = station;
     station = id ? id.split('-')[0] : Object.hasOwn(STATIONS, want) ? want : null;
     page = id?.split('-')[1]; words = id && t(`pages.${page}`);
     S = { seen: [], at: 0 }; clock = 0;
-    document.body.className = station ? 'page' : 'home';
-    document.title = station ? `${id ? words.name : t(`stations.${station}.name`)} · Yantra` : 'Yantra';
-    show(); paint(); $('text').scrollTop = 0; $('panel').scrollTop = 0;
+    document.body.className = station ? 'page' : sheet ? 'sheet' : 'home';
+    document.title = station ? `${id ? words.name : t(`stations.${station}.name`)} · Yantra` : sheet ? `${t('parents.title')} · Yantra` : 'Yantra';
+    show(); paint(); $('text').scrollTop = 0; $('panel').scrollTop = 0; $('stage').style.top = '';
     if (!station) $('panel').querySelector(`.place[href="#${from}"]`)?.scrollIntoView({ block: 'center' });
     else if (!id) { if (!calm.matches && COVERS[station].T) run(Infinity); }
     else if (['compare', 'watch'].includes(words.kind)) run(film());
@@ -229,8 +236,11 @@ if (typeof document !== 'undefined') {
     if (act !== 'replay') show({ act, value });
   });
   $('read').addEventListener('click', read);
+  // Without a picture the button for reading aloud scrolls away with the page
+  const follow = () => { $('stage').style.top = station ? '' : `${-$('panel').scrollTop}px`; };
+  $('panel').addEventListener('scroll', follow);
   addEventListener('hashchange', open);
-  addEventListener('resize', () => { if (!station) show(); });
+  addEventListener('resize', () => { if (!station && !sheet) show(); });
   I18N.start();
   open();
 }

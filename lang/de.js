@@ -3,7 +3,7 @@
 // that the child can see in the picture or knows from everyday life. No formulas.
 LANG.de = {
   ui: {
-    home: 'Start', back: 'Zurück', next: 'Weiter', again: 'Noch einmal ansehen', go: 'Los!', read: 'Vorlesen', stop: 'Anhalten',
+    language: 'Deutsch', home: 'Start', back: 'Zurück', next: 'Weiter', again: 'Noch einmal ansehen', go: 'Los!', read: 'Vorlesen', stop: 'Anhalten',
     begin: 'Losforschen', resume: 'Weiterforschen', done: 'geschafft', page: 'Seite {n} von {all}', pages: 'Seiten',
     force: 'Kraft', way: 'Weg', time: 'Zeit', metres: '{n} m', seconds: '{n} s', all: 'Alle Seiten', count: '{n} von {all} geschafft', observe: 'Beobachte …', other: 'Probier etwas anderes aus.',
   },
@@ -20,7 +20,7 @@ LANG.de = {
       ['Beobachten im Alltag', 'Jede Station endet mit „Beobachte …“. Dort stehen drei Dinge, auf die Ihr Kind zu Hause oder unterwegs achten kann. Sie brauchen dafür kein Material. Am schönsten ist es, wenn Sie gemeinsam schauen.', 'Bitte bleiben Sie dabei, wenn Ihr Kind am Wasser, an einer Straße oder in der Nähe von laufenden Maschinen beobachtet. Steckdosen werden nur angeschaut. Kleine Magnete und Knopfbatterien gehören nicht in Kinderhände, denn Verschlucken ist lebensgefährlich.'],
       ['Wie genau ist das alles?', 'Die Sprache ist stark vereinfacht, und Formeln fehlen mit Absicht. Die Kraft wird zum Beispiel in Wasserflaschen gezählt. Auf den meisten Seiten ist die Reibung weggelassen. Echte Maschinen brauchen darum etwas mehr Kraft als die im Bild.', 'Wichtig ist der Tausch dahinter: Eine Rampe oder ein Hebel spart Kraft, aber dafür wird der Weg länger. In der Physik bleibt die Arbeit dabei gleich. Darum steht in den Texten „weniger Kraft“ und nicht „weniger Arbeit“.'],
       ['Kein Lehrplan', 'Die Themen habe ich selbst ausgesucht. Sie folgen keinem Lehrplan und gehören zu keiner bestimmten Klasse. Die Auswahl ist auch nicht vollständig.', 'Yantra ersetzt also keinen Unterricht. Es ist zum Entdecken, Ausprobieren und Staunen da.'],
-      ['Was wird gespeichert?', 'Yantra braucht keine Anmeldung und zeigt keine Werbung. Welche Seiten Ihr Kind geschafft hat, merkt sich nur der Browser auf diesem Gerät. Wenn Sie die Websitedaten im Browser löschen, fängt die Karte wieder von vorne an.', 'Die Seite liegt bei GitHub Pages. Wie bei jeder Internetseite sieht der Anbieter beim Aufrufen technische Daten wie die IP-Adresse.'],
+      ['Was wird gespeichert?', 'Yantra braucht keine Anmeldung und zeigt keine Werbung. Welche Seiten Ihr Kind geschafft hat und welche Sprache Sie gewählt haben, merkt sich nur der Browser auf diesem Gerät. Wenn Sie die Websitedaten im Browser löschen, fängt die Karte wieder von vorne an.', 'Die Seite liegt bei GitHub Pages. Wie bei jeder Internetseite sieht der Anbieter beim Aufrufen technische Daten wie die IP-Adresse.'],
     ],
     learnTitle: 'Das entdeckt Ihr Kind',
     learn: {

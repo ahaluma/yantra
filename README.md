@@ -1,7 +1,7 @@
 # Yantra
 
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
-Stationen: **die schiefe Ebene**, **der Hebel** und **Rad und Kurbel**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
+Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder** und **Kette und Riemen**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
@@ -51,6 +51,32 @@ Stationen: **die schiefe Ebene**, **der Hebel** und **Rad und Kurbel**. Nur auf 
 | | Rolle ich oder drehe ich? | unterscheidet Rad, Kurbel und Drehgriff in sechs Dingen aus dem Alltag |
 | | Das hast du über Rad und Kurbel herausgefunden | fasst zusammen und probiert es zu Hause |
 
+## Zahnräder
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Wohin dreht es sich? | Zahn an Zahn | sieht, dass sich Nachbarn verschieden herum drehen |
+| | Zwei, drei oder vier Räder | findet heraus, wie die Richtung von Rad zu Rad wechselt |
+| | Das kleine Riesenrad | wählt die Anzahl, mit der die Richtung stimmt |
+| | Drei Räder im Dreieck | überlegt, warum sie klemmen |
+| Klein und groß | Zähne zählen | zählt die Runden bei 8, 16 und 24 Zähnen |
+| | Schnell oder leicht? | tauscht Kraft gegen Runden an der Kurbel |
+| | Der Stein ist zu schwer | findet das Zahnrad, mit dem Miras Kraft reicht |
+| | Das Rad in der Mitte | entdeckt, dass seine Größe egal ist |
+| Im Alltag | In der Uhr, Wohin dreht sich das Rad mit dem Stern?, Das hast du herausgefunden | wendet alles an und probiert es zu Hause |
+
+## Kette und Riemen
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Wohin dreht es sich? | Zu weit auseinander | sieht, dass ein Riemen beide Räder gleich herum dreht |
+| | Gerade oder gekreuzt? | legt den Riemen auf beide Arten auf |
+| | Ein Riemen für viele Räder | vergleicht zwei, drei und vier Räder mit den Zahnrädern |
+| Klein und groß | Kleines oder großes Rad am Riemen | zählt die Runden |
+| | Zwei Gänge am Berg, Die Gangschaltung | tauscht am Fahrrad Kraft gegen Weg |
+| | Der Motor am Kran | findet Rad und Riemen, die zusammen passen |
+| Im Alltag | Rutschen oder festhalten?, Zahnräder, Kette oder Riemen?, Das hast du herausgefunden | wendet alles an und probiert es zu Hause |
+
 ## Physik
 
 Kraft wird in vollen Wasserflaschen gezählt. Der Wagen ist so schwer wie 12 Flaschen, und 12 lässt sich durch 1, 2, 3 und 4 teilen:
@@ -72,12 +98,16 @@ Auch die Kurbel benutzt diese Zahlen: Die Rolle misst 10 cm von der Mitte bis zu
 60 cm hoch, die Hand legt dafür 60, 120, 180 oder 240 cm zurück. Räder, die rollen, sind etwas anderes: Sie sparen Kraft, weil
 nichts schleift, und der Weg wird dabei nicht länger.
 
+Bei Zahnrädern zählen die Zähne: 24 Zähne treiben 8 Zähne dreimal so schnell und mit einem Drittel der Kraft an. Die Uhr hat zwei
+Stufen (8 auf 24 und 8 auf 32 Zähne), zusammen 1 zu 12. Bei Riemen zählt die Größe der Räder. Reibung ist weggelassen, nur auf der
+Seite „Rutschen oder festhalten?“ rutscht der Riemen.
+
 Keil und Schraube folgen derselben Regel, auch ohne Reibung: halb so viel Kraft, doppelt so viele Schläge oder Drehungen.
 Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt trotzdem, die genauen Verhältnisse nicht.
 
 ## Aufbau
 
-- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel) und `js/crank.js` (Rad und Kurbel) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder) und `js/belt.js` (Kette und Riemen) zeichnen, `js/app.js` zeigt die Seiten.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.

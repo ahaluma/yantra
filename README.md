@@ -5,6 +5,12 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
+## Die Karte
+
+Die Startseite ist eine Karte: Ein Weg führt an allen Stationen vorbei. Jede Station hat ihr eigenes Startbild. Der Ring darum füllt sich,
+wenn das Kind Seiten schafft, und Mira steht dort, wo es zuletzt war. Jede Station öffnet sich mit einer eigenen Startseite: das Bild in Bewegung,
+eine kurze Erklärung und alle Seiten zum Aussuchen.
+
 ## Die schiefe Ebene
 
 | Teil | Seite | Was das Kind tut |
@@ -21,7 +27,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Die Rampe im Kreis | sieht, wie aus einer Papierrampe ein Gewinde wird |
 | | Die Schraube hebt Kürbisse | probiert drei Gewinde: steil, mittel, flach |
 | | Rampe, Keil oder Schraube? | erkennt sie in sechs Dingen aus dem Alltag |
-| | Das hast du herausgefunden | fasst zusammen und probiert es zu Hause |
+| | Das hast du herausgefunden | fasst zusammen und beobachtet im Alltag |
 
 ## Der Hebel
 
@@ -35,7 +41,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Die Mauer im Weg | findet den Hebel, der passt und hilft |
 | Versteckte Hebel | Schubkarre, Nussknacker | sucht den Drehpunkt am Ende statt in der Mitte |
 | | Wo ist der Drehpunkt? | findet ihn in sechs Dingen aus dem Alltag |
-| | Das hast du über Hebel herausgefunden | fasst zusammen und probiert es zu Hause |
+| | Das hast du über Hebel herausgefunden | fasst zusammen und beobachtet im Alltag |
 
 ## Rad und Kurbel
 
@@ -49,7 +55,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Das niedrige Dach | findet die Kurbel, die passt und hilft |
 | Versteckte Räder und Kurbeln | Vom Hebel zum Rad | sieht, wie aus vielen Hebeln ein Rad wird |
 | | Rolle ich oder drehe ich? | unterscheidet Rad, Kurbel und Drehgriff in sechs Dingen aus dem Alltag |
-| | Das hast du über Rad und Kurbel herausgefunden | fasst zusammen und probiert es zu Hause |
+| | Das hast du über Rad und Kurbel herausgefunden | fasst zusammen und beobachtet im Alltag |
 
 ## Zahnräder
 
@@ -63,7 +69,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Schnell oder leicht? | tauscht Kraft gegen Runden an der Kurbel |
 | | Der Stein ist zu schwer | findet das Zahnrad, mit dem Miras Kraft reicht |
 | | Das Rad in der Mitte | entdeckt, dass seine Größe egal ist |
-| Im Alltag | In der Uhr, Wohin dreht sich das Rad mit dem Stern?, Das hast du herausgefunden | wendet alles an und probiert es zu Hause |
+| Im Alltag | In der Uhr, Wohin dreht sich das Rad mit dem Stern?, Das hast du herausgefunden | wendet alles an und beobachtet im Alltag |
 
 ## Kette und Riemen
 
@@ -75,7 +81,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | Klein und groß | Kleines oder großes Rad am Riemen | zählt die Runden |
 | | Zwei Gänge am Berg, Die Gangschaltung | tauscht am Fahrrad Kraft gegen Weg |
 | | Der Motor am Kran | findet Rad und Riemen, die zusammen passen |
-| Im Alltag | Rutschen oder festhalten?, Zahnräder, Kette oder Riemen?, Das hast du herausgefunden | wendet alles an und probiert es zu Hause |
+| Im Alltag | Rutschen oder festhalten?, Zahnräder, Kette oder Riemen?, Das hast du herausgefunden | wendet alles an und beobachtet im Alltag |
 
 ## Rolle und Seil
 
@@ -88,7 +94,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Der Flaschenzug | zieht eine Kiste mit 1, 2, 3 und 4 Rollen hoch und füllt eine Tabelle |
 | | Wie viele Seilstücke tragen? | zählt sie in fünf Bildern |
 | | Das Klavier muss hoch | findet die Anzahl, bei der Kraft und Seil reichen |
-| Im Alltag | Der Aufzug, Fest, lose oder gar keine Rolle?, Das hast du herausgefunden | wendet alles an und probiert es zu Hause |
+| Im Alltag | Der Aufzug, Fest, lose oder gar keine Rolle?, Das hast du herausgefunden | wendet alles an und beobachtet im Alltag |
 
 ## Motor und Batterie
 
@@ -99,7 +105,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Muskeln, Batterie oder Steckdose? | ordnet sechs Dinge aus dem Alltag zu |
 | So arbeitet ein Motor | Der Stromkreis | probiert Lücke, geschlossenen Kreis und umgedrehte Batterie |
 | | Was steckt im Motor? | sieht, wie Strom eine Spule zum Magneten macht |
-| Die Batterie | Wie funktioniert eine Batterie?, Eine, zwei oder drei Batterien, Das hast du herausgefunden | sieht die Elektronen wandern und baut zu Hause eine Zitronenbatterie |
+| Die Batterie | Wie funktioniert eine Batterie?, Eine, zwei oder drei Batterien, Das hast du herausgefunden | sieht die Elektronen wandern und beobachtet Motoren und Batterien |
 
 ## Dynamo und Kraftwerk
 
@@ -123,7 +129,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Warum wird es so leicht? | zählt vier Felder, auf die das Wasser gleich stark drückt |
 | | Mira hebt ein Auto | sieht einen Wagenheber mit sechs Pumpstößen |
 | Hydraulik im Alltag | Der Bagger | lässt Öl oben oder unten in den Zylinder fließen |
-| | Öl oder Seil?, Was du jetzt über Hydraulik weißt | ordnet sechs Dinge zu und baut eine Hydraulik aus Spritzen |
+| | Öl oder Seil?, Was du jetzt über Hydraulik weißt | ordnet sechs Dinge zu und beobachtet Bagger und Müllauto |
 
 ## Magnete
 
@@ -132,7 +138,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | Was kann ein Magnet? | Was zieht der Magnet an? | rät bei sechs Dingen, ob sie hängen bleiben |
 | | Anziehen oder wegstoßen? | lässt verschiedene und gleiche Enden aufeinander zufahren |
 | | Geht es auch durch Papier? | zieht eine Klammer durch Papier, Heft und Buch |
-| Magnete im Alltag | Wo ist ein Magnet versteckt?, Das weißt du jetzt über Magnete | sucht Magnete in sechs Dingen und baut ein Angelspiel |
+| Magnete im Alltag | Wo ist ein Magnet versteckt?, Das weißt du jetzt über Magnete | sucht Magnete in sechs Dingen und beobachtet sie im Alltag |
 
 ## Das Spielauto
 
@@ -147,7 +153,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | Von der Drehung zum Fahren | Wer dreht sich öfter? | zählt mit: neun Drehungen am Motor, eine am Rad |
 | | Wer schafft den Berg? | schickt das Auto auf den Berg |
 | | Warum fährt das Auto los? | vergleicht Eis und Teppich |
-| Strom im Alltag | Was macht der Strom hier?, Das hast du herausgefunden | ordnet Bewegung, Licht und Wärme zu und baut einen Strom-Magneten |
+| Strom im Alltag | Was macht der Strom hier?, Das hast du herausgefunden | ordnet Bewegung, Licht und Wärme zu und beobachtet Spielautos |
 
 ## Das Fahrrad
 
@@ -160,7 +166,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Wie viel Luft braucht der Reifen? | vergleicht drei Reifen nach dem gleichen Schubs |
 | Sicher fahren | Rechtzeitig bremsen | zieht gar nicht, leicht oder fest am Bremsgriff |
 | | Warum fällt das Fahrrad nicht um? | vergleicht Stehen und Fahren |
-| Alles zusammen | Welche Maschine steckt hier?, So fährt das Fahrrad | findet Hebel, Zahnrad und Schraube und zählt am Hinterrad mit |
+| Alles zusammen | Welche Maschine steckt hier?, So fährt das Fahrrad | findet Hebel, Zahnrad und Schraube und beobachtet Fahrräder |
 
 ## Der Kran
 
@@ -173,7 +179,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | Warum kippt der Kran nicht um? | Wozu sind die Gewichte? | hängt null, ein oder zwei Gewichte an einen Spielzeugkran |
 | | Nah am Turm oder weit weg? | hängt den Stein an drei Stellen auf |
 | Auf der Baustelle | Das Dach kommt aufs Haus | steuert den Kran in vier Schritten |
-| | Welcher Kran passt?, Das weißt du jetzt über Kräne | wählt zwischen Turm-, Auto- und Hafenkran und baut einen Kran |
+| | Welcher Kran passt?, Das weißt du jetzt über Kräne | wählt zwischen Turm-, Auto- und Hafenkran und beobachtet einen Kran |
 
 ## Physik
 
@@ -229,10 +235,12 @@ Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt tr
 ## Aufbau
 
 - `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik), `js/magnet.js` (Magnete), `js/toycar.js` (Elektromagnet, Spule und Ratespiel zum Spielauto), `js/realcar.js` (das Spielauto von innen, schräg von oben), `js/cycle.js` (Fahrrad) und `js/crane.js` (Kran) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/map.js` zeichnet die Karte. `COVERS` enthält das Startbild jeder Station.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
-- Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
+- Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern und ein Startbild in `COVERS` (`js/map.js`). `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.
 - Pro Seite lässt sich nur eine Sache einstellen.
+- Jede Station endet mit „Beobachte …“: Dinge, die das Kind im Alltag sehen oder hören kann, ohne Material und ohne Basteln.
 
 Ideen und Aufgaben stammen aus `complex-machines-for-kids` und `think-lab`. Schriften: siehe Lizenzen in `fonts/`.
 

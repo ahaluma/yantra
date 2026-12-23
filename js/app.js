@@ -1,5 +1,6 @@
-// Shows the pages. Addresses: '#' is the start page, '#ramp-bike' the page "bike" of the station "ramp".
-// A new station needs an entry in STATIONS, its words in lang/ and, for new pictures, a scene.
+// Shows the pages. Addresses: '#' is the map, '#ramp' the start page of the station "ramp" and
+// '#ramp-bike' its page "bike". A new station needs an entry in STATIONS, a start picture in COVERS
+// (js/map.js), its words in lang/ and, for new pictures, a scene.
 const STATIONS = {
   ramp: { daily: ['bike', 'stairs', 'mountain', 'box'], lab: ['compare', 'boards', 'strong', 'yard', 'train', 'wagon'], hidden: ['wedge', 'split', 'spiral', 'jack', 'find', 'notes'] },
   lever: { daily: ['door', 'tin', 'spanner', 'stone'], lab: ['changes', 'arm', 'pivot', 'seesaw', 'tight'], hidden: ['barrow', 'nut', 'turning', 'levernotes'] },
@@ -42,7 +43,7 @@ if (typeof document !== 'undefined') {
   const order = Object.entries(STATIONS).flatMap(([s, parts]) => Object.values(parts).flat().map((p) => `${s}-${p}`));
   const store = { get() { try { return JSON.parse(localStorage.getItem('yantra')) || []; } catch { return []; } }, add(id) { try { localStorage.setItem('yantra', JSON.stringify([...new Set([...this.get(), id])])); } catch {} } };
   const finds = () => Object.keys(SORTS[page].items);
-  let id, page, words, S, clock = 0, begun = 0, frame = 0;
+  let id, station, page, words, S, clock = 0, begun = 0, frame = 0;
 
   const button = (act, value, label, ico, cls = '') => `<button data-act="${act}" data-value="${value}" class="${cls}">${ico ? icon(ico) : ''}<span>${label}</span></button>`;
   const say = (s) => `<p>${s}</p>`;
@@ -52,7 +53,8 @@ if (typeof document !== 'undefined') {
   const paint = () => {
     const tag = { ...t('tags'), ...words?.tags }, scene = t('scene');
     let s;
-    if (!id) s = LIFT.draw({ board: 3, q: calm.matches ? 3 : (clock % 9), plain: true, w: scene });
+    if (!station) s = '';
+    else if (!id) { const c = COVERS[station]; s = c.draw(calm.matches || !c.T ? c.still : clock % (c.T + 1.5), scene); }
     else if (FILMS[page]) s = FILMS[page].draw(clock, tag);
     else if (words.kind === 'trial') s = TRIALS[page].draw({ size: S.size, q: clock, w: { ...scene, count: words.count } });
     else if (words.kind === 'sort') s = SORTS[page].draw(finds()[S.at], S.sort, clock);
@@ -116,15 +118,23 @@ if (typeof document !== 'undefined') {
       const works = S.over && TASKS[page].bench.outcome(S.board, TASKS[page]) === 'works';
       return `${S.over ? `<p class="lead">${words.say[S.board]}</p>${works ? '' : say(t('ui.other'))}` : say(words.what)}<h2>${words.ask}</h2><div class="stack">${TASKS[page].boards.map((b) => `<button data-act="board" data-value="${b}" aria-pressed="${S.board === b}">${works && S.board === b ? icon('done') : ''}<span>${words.options[b]}</span></button>`).join('')}</div>`;
     },
-    notes: () => `${say(words.what)}<ul class="swap">${Object.entries(words.swap).map(([k, s]) => `<li>${icon(k)}<span>${s}</span></li>`).join('')}</ul>${say(words.possible)}${say(words.family)}<h2>${words.home.name}</h2>${say(words.home.need)}<ol>${words.home.steps.map((s) => `<li>${s}</li>`).join('')}</ol>${say(words.home.look)}${say(words.find)}`,
+    notes: () => `${say(words.what)}<ul class="swap">${Object.entries(words.swap).map(([k, s]) => `<li>${icon(k)}<span>${s}</span></li>`).join('')}</ul>${say(words.possible)}${say(words.family)}<h2>${t('ui.observe')}</h2><ul class="observe">${words.observe.map((s) => `<li>${icon('observe')}<span>${s}</span></li>`).join('')}</ul>${words.care ? say(words.care) : ''}`,
   };
-  const home = () => {
-    const done = store.get();
-    return `<h1>${t('home.title')}</h1><p class="lead">${t('home.lead')}</p>${Object.entries(STATIONS).map(([s, parts]) => {
-      const all = Object.values(parts).flat().map((p) => `${s}-${p}`), next = all.find((x) => !done.includes(x)) || all[0], n = all.filter((x) => done.includes(x)).length;
-      return `<section class="station"><h2>${t(`stations.${s}.name`)}</h2>${say(t(`stations.${s}.what`))}<div class="row"><a class="go" href="#${next}">${icon('go')}<span>${t(n && n < all.length ? 'ui.resume' : 'ui.begin')}</span></a></div>
-        <details><summary>${icon('next')}<span>${t('ui.all')}</span><small>${t('ui.count', { n, all: all.length })}</small></summary>${Object.entries(parts).map(([k, list]) => `<h3>${t(`parts.${s}.${k}`)}</h3><ul class="list">${list.map((p) => `<li><a href="#${s}-${p}">${icon(p)}<span>${t(`pages.${p}.name`)}</span>${done.includes(`${s}-${p}`) ? `<em>${icon('done')}${t('ui.done')}</em>` : ''}</a></li>`).join('')}</ul>`).join('')}</details></section>`;
-    }).join('')}`;
+  const pagesOf = (s) => Object.values(STATIONS[s]).flat().map((p) => `${s}-${p}`);
+  const progress = (s) => { const done = store.get(), all = pagesOf(s), n = all.filter((x) => done.includes(x)).length; return { done, all: all.length, n, next: all.find((x) => !done.includes(x)) || all[0] }; };
+  /** The map: all stations along a way. A ring around each picture fills up, Mira stands where the child was last. */
+  const map = () => {
+    const names = Object.keys(STATIONS), box = $('panel'), head = box.clientWidth < 560 ? 116 : 90;
+    const l = MAP.layout(names.length, box.clientWidth, box.clientHeight - head), here = names.includes(store.get().at(-1)?.split('-')[0]) ? store.get().at(-1).split('-')[0] : names[0];
+    return `<header><h1>${t('home.title')}</h1><p>${t('home.lead')}</p></header><div id="map" style="height:${l.height.toFixed(0)}px;--d:${l.size.toFixed(0)}px;--w:${l.cw.toFixed(1)}px"><svg class="land" aria-hidden="true" width="100%" height="100%">${MAP.land(l)}</svg><ol>${names.map((s, i) => {
+      const { n, all } = progress(s), { x, y } = l.spots[i];
+      return `<li><a class="place" href="#${s}" style="left:${x.toFixed(1)}px;top:${(y - l.size / 2).toFixed(1)}px;--n:${((n / all) * 100).toFixed(0)}%" aria-label="${i + 1}. ${t(`stations.${s}.name`)}, ${t('ui.count', { n, all })}"><span class="ring">${MAP.cover(s, t('scene'))}</span><b class="nr ${n === all ? 'full' : ''}">${n === all ? icon('done') : i + 1}</b>${s === here ? `<svg class="here" viewBox="-20 -66 40 70" aria-hidden="true">${person(0, 0, 'short', { hands: [[-8, -26], [17, -52]] })}</svg>` : ''}<span class="name">${t(`stations.${s}.name`)}</span></a></li>`;
+    }).join('')}</ol></div>`;
+  };
+  /** The start page of one station: its picture, what it is about and all its pages. */
+  const start = () => {
+    const { done, all, n } = progress(station);
+    return `<h1>${t(`stations.${station}.name`)}</h1><p class="lead">${t(`stations.${station}.what`)}</p><p class="count"><span class="bar" style="--n:${((n / all) * 100).toFixed(0)}%"></span>${t('ui.count', { n, all })}</p>${Object.entries(STATIONS[station]).map(([k, list]) => `<h2>${t(`parts.${station}.${k}`)}</h2><ul class="list">${list.map((p) => `<li><a href="#${station}-${p}">${icon(p)}<span>${t(`pages.${p}.name`)}</span>${done.includes(`${station}-${p}`) ? `<em>${icon('done')}${t('ui.done')}</em>` : ''}</a></li>`).join('')}</ul>`).join('')}`;
   };
 
   // ---------------------------------------------------------------- reading aloud
@@ -133,7 +143,7 @@ if (typeof document !== 'undefined') {
   const hush = () => { reading = false; voice?.cancel(); };
   function read() {
     if (reading) { hush(); return bar(); }
-    const u = new SpeechSynthesisUtterance([...$('text').querySelectorAll('h1,h2,h3,p,li,button')].filter((e) => !e.matches('[data-act="replay"]')).map((e) => e.innerText.trim().replace(/([^.!?…:])$/, '$1.')).join(' '));
+    const u = new SpeechSynthesisUtterance([...$('text').querySelectorAll('h1,h2,h3,p,#map .name,#panel li:not(#map li),button')].filter((e) => !e.matches('[data-act="replay"]')).map((e) => e.innerText.trim().replace(/([^.!?…:])$/, '$1.')).join(' '));
     u.lang = I18N.code; u.rate = 0.9;
     u.onend = u.onerror = () => { reading = false; bar(); };
     reading = true; voice.cancel(); voice.speak(u); bar();
@@ -142,17 +152,19 @@ if (typeof document !== 'undefined') {
   // ---------------------------------------------------------------- putting it together
   function bar() {
     const i = order.indexOf(id);
-    $('bar').hidden = !id;
+    $('bar').hidden = !station;
     $('read').hidden = !voice;
     $('read').innerHTML = `${icon(reading ? 'stop' : 'read')}<span>${t(reading ? 'ui.stop' : 'ui.read')}</span>`;
-    if (!id) return;
-    // The dots count the pages of this part only
-    const part = Object.values(STATIONS[id.split('-')[0]]).find((p) => p.includes(page)), at = part.indexOf(page);
-    const link = (to, k, cls = '') => `<a href="#${to}" class="${cls}">${k === 'next' ? '' : icon(k)}<span>${t(`ui.${k}`)}</span>${k === 'next' ? icon(k) : ''}</a>`;
-    $('bar').innerHTML = `${link('', 'home')}${link(order[i - 1] || '', 'back')}<span class="dots" role="img" aria-label="${t('ui.page', { n: at + 1, all: part.length })}">${part.map((_, n) => `<i class="${n === at ? 'on' : n < at ? 'was' : ''}"></i>`).join('')}</span>${order[i + 1] ? link(order[i + 1], 'next', 'go') : link('', 'home', 'go')}`;
+    const link = (to, k, cls = '') => `<a href="#${to}" class="${cls}">${k === 'next' ? '' : icon(ICONS[k] ? k : 'go')}<span>${t(`ui.${k}`)}</span>${k === 'next' ? icon(k) : ''}</a>`;
+    if (!station) return;
+    if (!id) { const { n, all, next } = progress(station); $('bar').innerHTML = `${link('', 'home')}${link('', 'back')}<span class="dots"></span>${link(next, n && n < all ? 'resume' : 'begin', 'go')}`; return; }
+    // Before the first page and after the last one comes the start page of a station. The dots count the pages of this part only
+    const names = Object.keys(STATIONS), mine = pagesOf(station), part = Object.values(STATIONS[station]).find((p) => p.includes(page)), at = part.indexOf(page);
+    const before = id === mine[0] ? station : order[i - 1], after = id === mine.at(-1) ? names[names.indexOf(station) + 1] : order[i + 1];
+    $('bar').innerHTML = `${link('', 'home')}${link(before, 'back')}<span class="dots" role="img" aria-label="${t('ui.page', { n: at + 1, all: part.length })}">${part.map((_, n) => `<i class="${n === at ? 'on' : n < at ? 'was' : ''}"></i>`).join('')}</span>${after ? link(after, 'next', 'go') : link('', 'home', 'go')}`;
   }
   function show(focus) {
-    $('text').innerHTML = id ? `<h1>${words.name}</h1>${VIEWS[words.kind]()}` : home();
+    $('text').innerHTML = id ? `<h1>${words.name}</h1>${VIEWS[words.kind]()}` : station ? start() : map();
     if (focus) { const e = $('text').querySelector(`[data-act="${focus.act}"][data-value="${focus.value}"]`); e?.focus({ preventScroll: true }); }
     bar();
   }
@@ -160,12 +172,15 @@ if (typeof document !== 'undefined') {
     cancelAnimationFrame(frame); hush();
     const want = location.hash.slice(1);
     id = order.includes(want) ? want : null;
+    const from = station;
+    station = id ? id.split('-')[0] : Object.hasOwn(STATIONS, want) ? want : null;
     page = id?.split('-')[1]; words = id && t(`pages.${page}`);
     S = { seen: [], at: 0 }; clock = 0;
-    document.body.className = id ? 'page' : 'home';
-    document.title = id ? `${words.name} · Yantra` : 'Yantra';
+    document.body.className = station ? 'page' : 'home';
+    document.title = station ? `${id ? words.name : t(`stations.${station}.name`)} · Yantra` : 'Yantra';
     show(); paint(); $('text').scrollTop = 0; $('panel').scrollTop = 0;
-    if (!id) { if (!calm.matches) run(Infinity); }
+    if (!station) $('panel').querySelector(`.place[href="#${from}"]`)?.scrollIntoView({ block: 'center' });
+    else if (!id) { if (!calm.matches && COVERS[station].T) run(Infinity); }
     else if (['compare', 'watch'].includes(words.kind)) run(film());
     else if (TRIALS[page]?.intro) run(TRIALS[page].intro);
     else if (words.kind === 'notes') finish();
@@ -213,6 +228,7 @@ if (typeof document !== 'undefined') {
   });
   $('read').addEventListener('click', read);
   addEventListener('hashchange', open);
+  addEventListener('resize', () => { if (!station) show(); });
   I18N.start();
   open();
 }

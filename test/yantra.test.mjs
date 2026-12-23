@@ -116,7 +116,7 @@ const fits = (list, at) => list.slice(1).every((g, i) => {
 test('gears: directions, turns and strength', () => {
   const { row, ferris, teeth, driver, mill, between, clock, ways } = GEARS;
   for (const a of [0, 0.4, 2.9]) for (const n of [8, 14, 24]) { const list = between.list(n), at = COG.angles(list, a), at0 = COG.angles(list, 0); assert.ok(fits(list, at)); assert.ok(Math.abs(at[2] - at0[2] - a) < 1e-9, 'the wheel in the middle changes nothing'); assert.ok(a === 0 || at[1] < at0[1], 'neighbours turn the other way'); }
-  for (const x of row.sizes) assert.equal(de.pages.row.result[x], row.COUNT[x] % 2 ? 'rechts herum' : 'links herum');
+  for (const x of row.sizes) assert.equal(de.pages.row.result[x], row.COUNT[x] % 2 ? 'rechtsherum' : 'linksherum');
   assert.deepEqual([2, 3, 4].map(ferris.outcome), ['turned', 'works', 'turned']);
   for (const x of teeth.sizes) { assert.match(de.pages.teeth.result[x], new RegExp(`^${teeth.turns(x)} `)); assert.equal(de.pages.teeth.options[x], `${teeth.TEETH[x]} Zähne`); }
   for (const x of driver.sizes) { assert.ok(Math.abs(driver.force[x] * driver.turns[x] - 1) < 1e-9); assert.equal(driver.turns[x], 24 / driver.TEETH[x]); assert.match(de.pages.driver.result[x], new RegExp(`^${driver.turns[x]} `)); }
@@ -144,7 +144,7 @@ test('tackle: as many pieces of rope as pulleys share the load', () => {
   for (const [k, v] of Object.entries(items)) assert.equal((draw(k, v).match(/stroke="#ffc93c" stroke-width="6"/g) || []).length, n[v], k);
 });
 test('motor and power: what the pictures show agrees with the words', () => {
-  for (const [s, dir] of Object.entries(MOTOR.circuit.DIR)) assert.equal(de.pages.circuit.result[s], { 0: 'steht still', 1: 'rechts herum', '-1': 'links herum' }[dir]);
+  for (const [s, dir] of Object.entries(MOTOR.circuit.DIR)) assert.equal(de.pages.circuit.result[s], { 0: 'steht still', 1: 'rechtsherum', '-1': 'linksherum' }[dir]);
   const { speed, plants } = POWER;
   for (const k of ['V', 'force', 'glow']) assert.ok(speed[k].stop === 0 && speed[k].slow > 0 && speed[k].slow < speed[k].fast, k);
   // The right half with generator and lamp is the same picture in every power station

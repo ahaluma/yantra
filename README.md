@@ -227,7 +227,7 @@ Die gelben Punkte im Kabel sind Elektronen, sie laufen außen von Minus nach Plu
 Generator steht für eine gemeinsame Achse, die Punkte laufen auch bei Wechselstrom nur in eine Richtung, und in der Batterie sind
 die Ionen weggelassen.
 
-Bei der Hydraulik steht die Breite im Bild für die Fläche vom Kolben: doppelt so breit heißt halb so viel Kraft und halb so hoch.
+Bei der Hydraulik steht die Breite im Bild für die Fläche vom Kolben: doppelt so viel Fläche heißt halb so viel Kraft und halb so hoch. Die Texte sprechen darum nicht von „doppelt so breit“.
 Weggelassen sind die Ventile im Wagenheber, das Gewicht der Flüssigkeit und die Reibung.
 
 Magnete haben überall ein rotes und ein weißes Ende (Nordpol und Südpol). Dass sie auch Nickel und Kobalt anziehen und manche

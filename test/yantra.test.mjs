@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, BOAT, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, BOAT, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -190,8 +190,8 @@ test('crane: what tips over, what the rope shares and how the roof gets onto the
   ids.slice(1).forEach((k, i) => { const a = mission.at(ids[i], 1), b = mission.at(k, 0); for (const x of ['r', 'len', 'th']) assert.ok(Math.abs(a[x] - b[x]) < 1e-9, `${k} starts where ${ids[i]} ended`); });
   assert.equal(mission.X + end.r * Math.cos(end.th), mission.HOUSE, 'the roof hangs above the house');
 });
-test('gears, belts, ropes, power, hydraulics, magnets, toy car, bicycle and crane: words for everything and clean pictures', () => {
-  for (const s of ['gears', 'belt', 'rope', 'motor', 'power', 'hydro', 'magnet', 'toycar', 'cycle', 'crane']) for (const p of Object.values(STATIONS[s]).flat()) {
+test('gears, belts, ropes, power, hydraulics, magnets, toy car, bicycle, crane and boat: words for everything and clean pictures', () => {
+  for (const s of ['gears', 'belt', 'rope', 'motor', 'power', 'hydro', 'magnet', 'toycar', 'cycle', 'crane', 'boat']) for (const p of Object.values(STATIONS[s]).flat()) {
     const w = de.pages[p], e = { trial: TRIALS, watch: FILMS, sort: SORTS }[w.kind]?.[p];
     if (w.kind === 'trial') { for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(w[k]), p); for (const size of [null, ...e.sizes]) for (let q = 0; q <= 7; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${p} ${size} ${q}`); }
     if (w.kind === 'watch') for (let q = 0; q <= e.T + 1; q += 0.13) clean(e.draw(q, { ...de.tags, ...w.tags }), `${p} ${q}`);
@@ -217,4 +217,13 @@ test('map: every station has its own start picture and its own place', () => {
     for (const p of spots) { assert.ok(p.x - size / 2 >= 0 && p.x + size / 2 <= w); assert.ok(p.y + size / 2 <= l.height); }
     spots.slice(1).forEach((p, i) => assert.ok(Math.abs(p.x - spots[i].x) < 1e-6 ? Math.abs(p.y - spots[i].y - rh) < 1e-6 : Math.abs(Math.abs(p.x - spots[i].x) - cw) < 1e-6, 'the next station is next door'));
   }
+});
+test('boat: what floats, how deep it lies and where it turns', () => {
+  const { floats, clay, cargo, steer, sitting, lock, row } = BOAT;
+  for (const [k, v] of Object.entries(floats.items)) { assert.equal(floats.y(k, 9) > 150, v === 'sinks', k); for (let q = 0; q < 4; q += 0.02) assert.ok(floats.y(k, q) < 204, `${k} stays above the sand`); }
+  for (const s of clay.sizes) assert.equal(de.pages.clay.result[s] === 'schwimmt', clay.floats(s), s);
+  for (const s of cargo.sizes) assert.equal(de.pages.cargo.result[s] === 'geht unter', cargo.deep(cargo.N[s]) > cargo.HULL, s);
+  assert.ok(steer.at('left', 3).x < 200 && steer.at('right', 3).x > 200 && steer.at('ahead', 3).x === 200);
+  const most = (s) => Math.max(...Array.from({ length: 40 }, (_, i) => Math.abs(sitting.tilt(s, i / 9)))); assert.ok(most('middle') < most('edge') && most('middle') < most('stand') / 3);
+  for (let q = 0; q <= 14; q += 0.05) { const a = lock.at(q), b = lock.at(q + 0.05); assert.ok(Math.min(a.low, a.high) < 1e-9, 'never both gates open'); assert.ok(b.y <= a.y + 1e-9); assert.ok(row(q + 0.05) >= row(q)); if (a.y !== b.y) assert.ok(a.low === 0 && a.high === 0, 'shut while the water rises'); }
 });

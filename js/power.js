@@ -186,4 +186,6 @@ const MOTOR = {}, POWER = {};
     },
   };
   POWER.notes = () => POWER.plants.draw({ size: 'wind', q: 2 });
+  /** Parts that the toy car uses too. */
+  MOTOR.kit = { wire, lamp, cell };
 }

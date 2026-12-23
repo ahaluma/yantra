@@ -1,7 +1,7 @@
 # Yantra
 
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
-Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk** und **Hydraulik**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
+Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik** und **das Spielauto**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
@@ -125,6 +125,18 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | Hydraulik im Alltag | Der Bagger | lässt Öl oben oder unten in den Zylinder fließen |
 | | Öl oder Seil?, Was du jetzt über Hydraulik weißt | ordnet sechs Dinge zu und baut eine Hydraulik aus Spritzen |
 
+## Das Spielauto
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Ein Blick ins Spielauto | Was steckt im Spielauto? | folgt dem Strom von der Batterie bis zu den Rädern |
+| | Was passiert, wenn etwas fehlt? | nimmt Batterie, Kabel oder Zahnrad heraus |
+| Vom Strom zur Drehung | Strom macht einen Magneten | schaltet einen Elektromagneten an und aus |
+| | Warum dreht sich der Motor weiter? | vergleicht gleichen und umgedrehten Strom |
+| Von der Drehung zum Fahren | Mit oder ohne Zahnräder? | schickt das Auto auf den Berg |
+| | Das Rad schiebt den Boden weg | vergleicht Eis und Teppich |
+| Strom im Alltag | Was macht der Strom hier?, Das hast du herausgefunden | ordnet Bewegung, Licht und Wärme zu und baut einen Strom-Magneten |
+
 ## Physik
 
 Kraft wird in vollen Wasserflaschen gezählt. Der Wagen ist so schwer wie 12 Flaschen, und 12 lässt sich durch 1, 2, 3 und 4 teilen:
@@ -160,12 +172,15 @@ die Ionen weggelassen.
 Bei der Hydraulik steht die Breite im Bild für die Fläche vom Kolben: doppelt so breit heißt halb so viel Kraft und halb so hoch.
 Weggelassen sind die Ventile im Wagenheber, das Gewicht der Flüssigkeit und die Reibung.
 
+Im Spielauto dreht sich das kleine Zahnrad dreimal so oft wie das große. Im Film „Warum dreht sich der Motor weiter?“ wird zur
+Vereinfachung die Batterie umgedreht, im echten Motor macht das der Kommutator. Die Spule hat hier nur zwei Pole.
+
 Keil und Schraube folgen derselben Regel, auch ohne Reibung: halb so viel Kraft, doppelt so viele Schläge oder Drehungen.
 Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt trotzdem, die genauen Verhältnisse nicht.
 
 ## Aufbau
 
-- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk) und `js/hydro.js` (Hydraulik) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik) und `js/toycar.js` (Spielauto) zeichnen, `js/app.js` zeigt die Seiten.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.

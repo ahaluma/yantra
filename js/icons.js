@@ -134,6 +134,17 @@ const ICONS = {
   hydronotes: '<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',
   fluid: '<path d="M12 2q7 9 7 13a7 7 0 0 1-14 0q0-4 7-13z"/>',
   cord: '<path d="M12 2v5M12 12v3a4 4 0 1 1-4 4"/><circle cx="12" cy="9.500" r="2.500"/>',
+  peek: '<path d="M2 16v-4l4-1 3-5h7l3 5 3 1v4z"/><circle cx="7" cy="17" r="2.500"/><circle cx="17" cy="17" r="2.500"/>',
+  missing: '<path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.5"/><circle cx="12" cy="12" r="9"/>',
+  nail: '<path d="M8 3h8M12 3v18M8 8h8M8 11h8M8 14h8"/>',
+  flip: '<path d="M3 6h4v12H3zM17 6h4v12h-4zM9 15l6-6"/><circle cx="12" cy="12" r="1"/>',
+  gearbox: '<circle cx="8" cy="14" r="6"/><circle cx="18" cy="8" r="3"/><path d="M8 5v3M8 20v3M1 14h1M14 14h2"/>',
+  grip: '<circle cx="12" cy="9" r="6"/><path d="M12 9l3-3M2 18h20M10 21H4M6 19.500L4 21l2 1.500"/>',
+  uses: '<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
+  carnotes: '<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',
+  move: '<path d="M3 12h17M14 6l6 6-6 6"/>',
+  light: '<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0l-1 2H9z"/>',
+  heat: '<path d="M12 2q6 6 6 12a6 6 0 0 1-12 0q0-3 2-5 1 3 3 3 2-4 1-10z"/>',
   notes: '<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',
 };
 const icon = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;

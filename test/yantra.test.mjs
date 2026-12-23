@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, TOYCAR, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, TOYCAR, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -158,8 +158,14 @@ test('hydraulics: a wider piston needs less strength and rises less', () => {
   assert.ok(fluids.draw('crane') === ROPE.hooks.draw('crane'));
   for (let q = 0; q <= 10; q += 0.09) clean(carjack.draw(q), `carjack ${q}`);
 });
-test('gears, belts, ropes, power and hydraulics: words for everything and clean pictures', () => {
-  for (const s of ['gears', 'belt', 'rope', 'motor', 'power', 'hydro']) for (const p of Object.values(STATIONS[s]).flat()) {
+test('toy car: the motor needs a turning current, gears get it up the hill', () => {
+  const { flip, gearbox, missing } = TOYCAR;
+  assert.ok(Math.abs(flip.angle('same', 6) - Math.PI) < 0.02, 'half a turn, then it stays'); assert.ok(flip.angle('swap', 6) > 4 * Math.PI);
+  assert.ok(gearbox.way('direct', 1) > gearbox.way('geared', 1), 'quicker on the flat floor'); assert.ok(gearbox.way('direct', 6) < gearbox.way('geared', 6));
+  assert.ok(missing.draw({ size: 'gear', q: 1 }) !== missing.draw({ size: 'gear', q: 2 }), 'the motor still turns'); assert.equal(missing.draw({ size: 'cell', q: 1 }), missing.draw({ size: 'cell', q: 2 }));
+});
+test('gears, belts, ropes, power, hydraulics and toy car: words for everything and clean pictures', () => {
+  for (const s of ['gears', 'belt', 'rope', 'motor', 'power', 'hydro', 'toycar']) for (const p of Object.values(STATIONS[s]).flat()) {
     const w = de.pages[p], e = { trial: TRIALS, watch: FILMS, sort: SORTS }[w.kind]?.[p];
     if (w.kind === 'trial') { for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(w[k]), p); for (const size of [null, ...e.sizes]) for (let q = 0; q <= 7; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${p} ${size} ${q}`); }
     if (w.kind === 'watch') for (let q = 0; q <= e.T + 1; q += 0.13) clean(e.draw(q, { ...de.tags, ...w.tags }), `${p} ${q}`);

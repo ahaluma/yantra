@@ -1,7 +1,7 @@
 # Yantra
 
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
-Erste Station: **die schiefe Ebene**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
+Stationen: **die schiefe Ebene**, **der Hebel** und **Rad und Kurbel**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
@@ -23,6 +23,34 @@ Erste Station: **die schiefe Ebene**. Nur auf Deutsch, weitere Sprachen sind vor
 | | Rampe, Keil oder Schraube? | erkennt sie in sechs Dingen aus dem Alltag |
 | | Das hast du herausgefunden | fasst zusammen und probiert es zu Hause |
 
+## Der Hebel
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Was ist einfacher? | Tür, Farbdose, Schraube, Stein | wählt zwischen kurzem und langem Hebel und sieht dann beide zugleich |
+| Was macht ein Hebel? | Was ändert der Hebel? | vergleicht Weg, Zeit und Kraft mit und ohne Stange |
+| | Kurzer oder langer Hebel? | hebt eine Kiste mit 1, 2, 3 und 4 Metern und füllt eine Tabelle |
+| | Der Drehpunkt wandert | tauscht Kraft gegen Höhe und umgekehrt |
+| | Der Bär auf der Wippe | findet den Platz, an dem Tashi den schweren Bären hebt |
+| | Die Mauer im Weg | findet den Hebel, der passt und hilft |
+| Versteckte Hebel | Schubkarre, Nussknacker | sucht den Drehpunkt am Ende statt in der Mitte |
+| | Wo ist der Drehpunkt? | findet ihn in sechs Dingen aus dem Alltag |
+| | Das hast du über Hebel herausgefunden | fasst zusammen und probiert es zu Hause |
+
+## Rad und Kurbel
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Was ist einfacher? | Schleifen oder rollen, Rad an der Stufe, Wasserhahn, Brunnen | rät zuerst und sieht dann beide zugleich |
+| Was macht eine Kurbel? | Was ändert die Kurbel? | vergleicht Weg, Zeit und Kraft mit und ohne Kurbel |
+| | Kurze oder lange Kurbel? | zieht einen Eimer mit 10, 20, 30 und 40 cm hoch und füllt eine Tabelle |
+| | Dünne oder dicke Rolle? | tauscht nur die Rolle, um die sich das Seil wickelt |
+| | Das Hochrad | sieht den Tausch andersherum: viel Kraft für einen langen Weg |
+| | Das niedrige Dach | findet die Kurbel, die passt und hilft |
+| Versteckte Räder und Kurbeln | Vom Hebel zum Rad | sieht, wie aus vielen Hebeln ein Rad wird |
+| | Rolle ich oder drehe ich? | unterscheidet Rad, Kurbel und Drehgriff in sechs Dingen aus dem Alltag |
+| | Das hast du über Rad und Kurbel herausgefunden | fasst zusammen und probiert es zu Hause |
+
 ## Physik
 
 Kraft wird in vollen Wasserflaschen gezählt. Der Wagen ist so schwer wie 12 Flaschen, und 12 lässt sich durch 1, 2, 3 und 4 teilen:
@@ -37,14 +65,21 @@ Kraft wird in vollen Wasserflaschen gezählt. Der Wagen ist so schwer wie 12 Fla
 Der Wagen hat Räder, Reibung ist weggelassen, und er rollt immer gleich schnell. In der Physik bleibt die *Arbeit*
 (Kraft mal Weg) gleich. Darum sagen die Texte „weniger Kraft“ und nie „weniger Arbeit“.
 
+Der Hebel benutzt dieselben Zahlen: Die Kiste steht 1 Meter vom Drehpunkt, Miras Hand 1 bis 4 Meter. Die Hand legt 20, 40, 60
+oder 80 cm zurück, die Kiste immer 20 cm. Das Gewicht der Stange ist weggelassen.
+
+Auch die Kurbel benutzt diese Zahlen: Die Rolle misst 10 cm von der Mitte bis zum Rand, die Kurbel 10 bis 40 cm. Der Eimer kommt
+60 cm hoch, die Hand legt dafür 60, 120, 180 oder 240 cm zurück. Räder, die rollen, sind etwas anderes: Sie sparen Kraft, weil
+nichts schleift, und der Weg wird dabei nicht länger.
+
 Keil und Schraube folgen derselben Regel, auch ohne Reibung: halb so viel Kraft, doppelt so viele Schläge oder Drehungen.
 Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt trotzdem, die genauen Verhältnisse nicht.
 
 ## Aufbau
 
-- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn) und `js/hidden.js` (Keil und Schraube) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel) und `js/crank.js` (Rad und Kurbel) zeichnen, `js/app.js` zeigt die Seiten.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
-- Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern.
+- Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.
 - Pro Seite lässt sich nur eine Sache einstellen.
 

@@ -1,16 +1,29 @@
 // Shows the pages. Addresses: '#' is the start page, '#ramp-bike' the page "bike" of the station "ramp".
 // A new station needs an entry in STATIONS, its words in lang/ and, for new pictures, a scene.
-const STATIONS = { ramp: { daily: ['bike', 'stairs', 'mountain', 'box'], lab: ['compare', 'boards', 'strong', 'yard', 'train', 'wagon'], hidden: ['wedge', 'split', 'spiral', 'jack', 'find', 'notes'] } };
-const TASKS = { strong: { load: 'pumpkins', can: 5, boards: [1, 2, 4] }, yard: { load: 'pumpkins', can: 5, space: 3.4, boards: [2, 3, 4] } };
-/** Experiments with three or four sizes to choose from. */
-const TRIALS = { split: HIDDEN.split, jack: HIDDEN.jack, train: TRAIN.one, wagon: TRAIN.two };
+const STATIONS = {
+  ramp: { daily: ['bike', 'stairs', 'mountain', 'box'], lab: ['compare', 'boards', 'strong', 'yard', 'train', 'wagon'], hidden: ['wedge', 'split', 'spiral', 'jack', 'find', 'notes'] },
+  lever: { daily: ['door', 'tin', 'spanner', 'stone'], lab: ['changes', 'arm', 'pivot', 'seesaw', 'tight'], hidden: ['barrow', 'nut', 'turning', 'levernotes'] },
+  crank: { daily: ['cart', 'step', 'tap', 'well'], lab: ['turned', 'winch', 'drum', 'far', 'roof'], hidden: ['spin', 'which', 'cranknotes'] },
+};
 const BOARDS = [1, 2, 3, 4];
+/** Pages with numbered boards, poles or seats. The bench draws them and knows how a try ends. */
+const TASKS = {
+  boards: { bench: LIFT, boards: BOARDS }, strong: { bench: LIFT, load: 'pumpkins', can: 5, boards: [1, 2, 4] }, yard: { bench: LIFT, load: 'pumpkins', can: 5, space: 3.4, boards: [2, 3, 4] },
+  arm: { bench: LEVER.arm, boards: BOARDS }, tight: { bench: LEVER.arm, load: 'pumpkins', can: 5, space: 3.4, boards: [2, 3, 4] }, seesaw: { bench: LEVER.seesaw, boards: [1, 2, 3] },
+  winch: { bench: CRANK.well, boards: BOARDS }, roof: { bench: CRANK.well, can: 5, space: 3.4, boards: [2, 3, 4] },
+};
+/** Experiments with three or four sizes to choose from. */
+const TRIALS = { split: HIDDEN.split, jack: HIDDEN.jack, train: TRAIN.one, wagon: TRAIN.two, pivot: LEVER.pivot, nut: LEVER.nut, drum: CRANK.drum, far: CRANK.far };
+/** Pages that show a scene of another page again. */
+const FILMS = { compare: DAILY.box, changes: DAILY.stone, wedge: HIDDEN.wedge, spiral: HIDDEN.spiral, barrow: LEVER.barrow, turned: DAILY.well, spin: CRANK.spin, ...DAILY };
+const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which };
+const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }) };
 
 if (typeof document !== 'undefined') {
   const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const order = Object.entries(STATIONS).flatMap(([s, parts]) => Object.values(parts).flat().map((p) => `${s}-${p}`));
   const store = { get() { try { return JSON.parse(localStorage.getItem('yantra')) || []; } catch { return []; } }, add(id) { try { localStorage.setItem('yantra', JSON.stringify([...new Set([...this.get(), id])])); } catch {} } };
-  const finds = Object.keys(HIDDEN.find.items);
+  const finds = () => Object.keys(SORTS[page].items);
   let id, page, words, S, clock = 0, begun = 0, frame = 0;
 
   const button = (act, value, label, ico, cls = '') => `<button data-act="${act}" data-value="${value}" class="${cls}">${ico ? icon(ico) : ''}<span>${label}</span></button>`;
@@ -19,16 +32,14 @@ if (typeof document !== 'undefined') {
 
   // ---------------------------------------------------------------- the picture
   const paint = () => {
-    const tag = t('tags'), scene = t('scene');
+    const tag = { ...t('tags'), ...words?.tags }, scene = t('scene');
     let s;
     if (!id) s = LIFT.draw({ board: 3, q: calm.matches ? 3 : (clock % 9), plain: true, w: scene });
-    else if (words.kind === 'pair') s = DAILY[page].draw(clock, tag);
-    else if (words.kind === 'compare') s = DAILY.box.draw(clock, tag);
-    else if (words.kind === 'watch') s = HIDDEN[page].draw(clock, tag);
+    else if (FILMS[page]) s = FILMS[page].draw(clock, tag);
     else if (words.kind === 'trial') s = TRIALS[page].draw({ size: S.size, q: clock, w: { ...scene, count: words.count } });
-    else if (words.kind === 'sort') s = HIDDEN.find.draw(finds[S.at]);
-    else if (words.kind === 'notes') s = LIFT.draw({ board: 4, q: 8, plain: true, w: scene });
-    else s = LIFT.draw({ ...TASKS[page], board: S.board, q: clock, w: scene });
+    else if (words.kind === 'sort') s = SORTS[page].draw(finds()[S.at], S.sort);
+    else if (words.kind === 'notes') s = NOTES[page](scene);
+    else s = TASKS[page].bench.draw({ ...TASKS[page], board: S.board, q: clock, w: scene });
     $('scene').innerHTML = DEFS + s;
   };
   /** Runs the picture for n seconds, then calls then(). */
@@ -48,8 +59,9 @@ if (typeof document !== 'undefined') {
   const bars = (d) => `<dl class="bars">${[['force', d.force], ['way', d.way], ['time', d.way]].map(([k, v]) => `<div><dt>${icon(k)}${t(`ui.${k}`)}</dt>${['short', 'long'].map((x) => `<dd class="${x}" style="--n:${(v[x] * 100).toFixed(0)}%"><i></i><span>${x === 'short' ? 'Mira' : 'Tashi'}</span></dd>`).join('')}</div>`).join('')}</dl>`;
   const bottles = (n) => `<span class="bottles" role="img" aria-label="${n}">${'<i></i>'.repeat(n)}</span><b>${n}</b>`;
   /** Scenes that play by themselves when the page opens, and their length. */
-  const film = () => ({ compare: DAILY.box, watch: HIDDEN[page], pair: DAILY[page] })[words.kind].T + 0.6;
+  const film = () => FILMS[page].T + 0.6;
   /** A question to think about, with one right answer. */
+  const goal = (k) => (k === 'force' ? 'less' : 'more');
   const think = (k) => `<section class="ask"><h2><span>${k.ask}</span></h2><div class="two">${Object.entries(k.options).map(([o, s]) => `<button data-act="think" data-value="${o}" aria-pressed="${S.think === o}"><span>${s}</span></button>`).join('')}</div>${S.think ? say(S.think === k.right ? k.yes : k.no) : ''}</section>`;
   const VIEWS = {
     // Once there is an answer the introduction makes room for it
@@ -57,12 +69,12 @@ if (typeof document !== 'undefined') {
     trial: () => {
       const e = TRIALS[page], all = e.sizes.every((x) => S.seen.includes(x));
       return `${S.over ? `<p class="lead">${words.say[S.size]}</p>` : `${say(words.what)}<h2>${words.ask}</h2>`}<div class="${e.sizes.length === 4 ? 'four' : 'three'}">${e.sizes.map((x) => `<button class="slim ${e.icon ? 'tall' : ''}" data-act="size" data-value="${x}" aria-pressed="${S.size === x}">${e.icon ? e.icon(x) : ''}<span>${words.options[x]}</span></button>`).join('')}</div>
-        <table><thead><tr><th>${words.table}</th><th>${icon('force')}${t('ui.force')}</th><th>${words.count}</th></tr></thead><tbody>${e.sizes.map((x) => `<tr class="${S.size === x ? 'on' : ''}"><th>${words.options[x]}</th>${S.seen.includes(x) ? `<td><span class="meter" style="--n:${(e.force[x] * 100).toFixed(0)}%"></span></td><td>${e.works ? (e.works(x) ? t('ui.seconds', { n: e.LENGTH[x] }) : words.fail) : `<b>${e.count[x]}</b>`}</td>` : '<td>?</td><td>?</td>'}</tr>`).join('')}</tbody></table>
+        <table><thead><tr><th>${words.table}</th><th>${icon('force')}${t('ui.force')}</th><th>${words.count}</th></tr></thead><tbody>${e.sizes.map((x) => `<tr class="${S.size === x ? 'on' : ''}"><th>${words.options[x]}</th>${S.seen.includes(x) ? `<td><span class="meter" style="--n:${(e.force[x] * 100).toFixed(0)}%"></span></td><td>${e.cell ? e.cell(x, words) : e.works ? (e.works(x) ? t('ui.seconds', { n: e.LENGTH[x] }) : words.fail) : `<b>${e.count[x]}</b>`}</td>` : '<td>?</td><td>?</td>'}</tr>`).join('')}</tbody></table>
         ${all && (S.over || S.think) ? `<p class="lead">${words.found}</p>${think(words.think)}` : ''}`;
     },
     sort: () => {
-      const k = finds[S.at], w = words.items[k], right = S.sort === HIDDEN.find.items[k], last = S.at === finds.length - 1;
-      return `${S.at || S.sort ? '' : say(words.what)}<h2>${w.ask}</h2><div class="three">${HIDDEN.find.kinds.map((x) => `<button class="slim tall" data-act="sort" data-value="${x}" aria-pressed="${S.sort === x}" ${right && S.sort !== x ? 'disabled' : ''}>${icon(x)}<span>${words.kinds[x]}</span></button>`).join('')}</div>${S.sort ? (right ? `<p class="lead">${w.yes}</p>${last ? say(words.end) : `<div class="row">${button('item', '', words.next, 'next')}</div>`}` : say(words.no[S.sort])) : ''}<p class="small">${words.at.replace('{n}', S.at + 1).replace('{all}', finds.length)}</p>`;
+      const list = finds(), k = list[S.at], w = words.items[k], right = S.sort === SORTS[page].items[k], last = S.at === list.length - 1;
+      return `${S.at || S.sort ? '' : say(words.what)}<h2>${w.ask}</h2><div class="three">${SORTS[page].kinds.map((x) => `<button class="slim tall" data-act="sort" data-value="${x}" aria-pressed="${S.sort === x}" ${right && S.sort !== x ? 'disabled' : ''}>${icon(x)}<span>${words.kinds[x]}</span></button>`).join('')}</div>${S.sort ? (right ? `<p class="lead">${w.yes}</p>${last ? say(words.end) : `<div class="row">${button('item', '', words.next, 'next')}</div>`}` : say(words.no[S.sort] || words.no.any)) : ''}<p class="small">${words.at.replace('{n}', S.at + 1).replace('{all}', list.length)}</p>`;
     },
     pair: () => {
       // While the children are on their way the question stays, with the child's guess
@@ -70,27 +82,31 @@ if (typeof document !== 'undefined') {
       return `<p class="lead">${words.say[S.pick]}</p>${bars(DAILY[page])}${say(words.why)}<div class="row">${button('replay', '', t('ui.again'), 'again')}</div>`;
     },
     compare: () => {
-      const items = Object.entries(words.items), all = items.every(([k]) => S[k] === (k === 'force' ? 'less' : 'more'));
+      const items = Object.entries(words.items), all = items.every(([k]) => S[k] === goal(k));
       return `${say(words.what)}<div class="row">${button('replay', '', t('ui.again'), 'again')}</div>${items.map(([k, w]) => {
-        const right = S[k] === (k === 'force' ? 'less' : 'more');
+        const right = S[k] === goal(k);
         return `<section class="ask"><h2>${icon(k)}<span>${w.ask}</span></h2><div class="two">${Object.entries(w.options).map(([o, s]) => `<button data-act="answer" data-value="${k}/${o}" aria-pressed="${S[k] === o}" ${right && S[k] !== o ? 'disabled' : ''}>${right && S[k] === o ? icon('done') : ''}<span>${s}</span></button>`).join('')}</div>${S[k] ? say(right ? w.yes : w.no) : ''}</section>`;
       }).join('')}${all ? `<p class="lead">${words.end}</p>` : ''}`;
     },
     boards: () => {
       const all = BOARDS.every((b) => S.seen.includes(b));
       return `${S.over ? `<p class="lead">${words.say[S.board]}</p>` : `${say(words.what)}<h2>${words.ask}</h2>`}<div class="four">${BOARDS.map((b) => `<button class="slim" data-act="board" data-value="${b}" aria-pressed="${S.board === b}"><span>${words.options[b]}</span></button>`).join('')}</div>
-        <table><thead><tr><th>${words.table.board}</th>${['force', 'way', 'time'].map((x) => `<th>${icon(x)}${t(`ui.${x}`)}</th>`).join('')}</tr></thead><tbody>${BOARDS.map((b) => `<tr class="${S.board === b ? 'on' : ''}"><th>${words.row[b]}</th>${S.seen.includes(b) ? `<td>${bottles(SIM.bottles(b))}</td><td>${t('ui.metres', { n: b })}</td><td>${t('ui.seconds', { n: SIM.seconds(b) })}</td>` : '<td>?</td><td>?</td><td>?</td>'}</tr>`).join('')}</tbody></table>
+        <table><thead><tr><th>${words.table.board}</th>${['force', 'way', 'time'].map((x) => `<th>${icon(x)}${t(`ui.${x}`)}</th>`).join('')}</tr></thead><tbody>${BOARDS.map((b) => `<tr class="${S.board === b ? 'on' : ''}"><th>${words.row[b]}</th>${S.seen.includes(b) ? `<td>${bottles(SIM.bottles(b))}</td><td>${words.way ? words.way[b] : t('ui.metres', { n: b })}</td><td>${t('ui.seconds', { n: SIM.seconds(b) })}</td>` : '<td>?</td><td>?</td><td>?</td>'}</tr>`).join('')}</tbody></table>
         ${all && (S.over || S.think) ? `<p class="lead">${words.found}</p>${think(words.think)}` : ''}`;
     },
     task: () => {
-      const works = S.over && SIM.outcome(S.board, TASKS[page]) === 'works';
+      const works = S.over && TASKS[page].bench.outcome(S.board, TASKS[page]) === 'works';
       return `${S.over ? `<p class="lead">${words.say[S.board]}</p>${works ? '' : say(t('ui.other'))}` : say(words.what)}<h2>${words.ask}</h2><div class="stack">${TASKS[page].boards.map((b) => `<button data-act="board" data-value="${b}" aria-pressed="${S.board === b}">${works && S.board === b ? icon('done') : ''}<span>${words.options[b]}</span></button>`).join('')}</div>`;
     },
     notes: () => `${say(words.what)}<ul class="swap">${Object.entries(words.swap).map(([k, s]) => `<li>${icon(k)}<span>${s}</span></li>`).join('')}</ul>${say(words.possible)}${say(words.family)}<h2>${words.home.name}</h2>${say(words.home.need)}<ol>${words.home.steps.map((s) => `<li>${s}</li>`).join('')}</ol>${say(words.home.look)}${say(words.find)}`,
   };
   const home = () => {
-    const done = store.get(), next = order.find((x) => !done.includes(x)) || order[0];
-    return `<h1>${t('home.title')}</h1><p class="lead">${t('home.lead')}</p>${Object.entries(STATIONS).map(([s, parts]) => `<h2>${t(`stations.${s}.name`)}</h2>${say(t(`stations.${s}.what`))}<div class="row"><a class="go" href="#${next}">${icon('go')}<span>${t(done.length ? 'ui.resume' : 'ui.begin')}</span></a></div>${Object.entries(parts).map(([k, list]) => `<h3>${t(`parts.${k}`)}</h3><ul class="list">${list.map((p) => `<li><a href="#${s}-${p}">${icon(p)}<span>${t(`pages.${p}.name`)}</span>${done.includes(`${s}-${p}`) ? `<em>${icon('done')}${t('ui.done')}</em>` : ''}</a></li>`).join('')}</ul>`).join('')}`).join('')}`;
+    const done = store.get();
+    return `<h1>${t('home.title')}</h1><p class="lead">${t('home.lead')}</p>${Object.entries(STATIONS).map(([s, parts]) => {
+      const all = Object.values(parts).flat().map((p) => `${s}-${p}`), next = all.find((x) => !done.includes(x)) || all[0], n = all.filter((x) => done.includes(x)).length;
+      return `<section class="station"><h2>${t(`stations.${s}.name`)}</h2>${say(t(`stations.${s}.what`))}<div class="row"><a class="go" href="#${next}">${icon('go')}<span>${t(n && n < all.length ? 'ui.resume' : 'ui.begin')}</span></a></div>
+        <details><summary>${icon('next')}<span>${t('ui.all')}</span><small>${t('ui.count', { n, all: all.length })}</small></summary>${Object.entries(parts).map(([k, list]) => `<h3>${t(`parts.${s}.${k}`)}</h3><ul class="list">${list.map((p) => `<li><a href="#${s}-${p}">${icon(p)}<span>${t(`pages.${p}.name`)}</span>${done.includes(`${s}-${p}`) ? `<em>${icon('done')}${t('ui.done')}</em>` : ''}</a></li>`).join('')}</ul>`).join('')}</details></section>`;
+    }).join('')}`;
   };
 
   // ---------------------------------------------------------------- reading aloud
@@ -139,13 +155,13 @@ if (typeof document !== 'undefined') {
   const ACTS = {
     pick(v) { S.pick = v; S.over = false; run(film(), () => { S.over = true; finish(); show(); $('panel').scrollTop = 0; }); },
     replay() { run(film()); },
-    answer(v) { const [k, o] = v.split('/'); S[k] = o; if (S.way === 'more' && S.time === 'more' && S.force === 'less') finish(); },
+    answer(v) { const [k, o] = v.split('/'); S[k] = o; if (Object.keys(words.items).every((x) => S[x] === goal(x))) finish(); },
     board(v) {
-      const b = +v, limits = TASKS[page] || {};
+      const b = +v, limits = TASKS[page], { bench } = limits;
       S.board = b; S.over = false;
-      run(LIFT.length(b, limits), () => {
+      run(bench.length(b, limits), () => {
         S.over = true;
-        if (words.kind === 'boards') { S.seen = [...new Set([...S.seen, b])]; if (S.seen.length === BOARDS.length) finish(); } else if (SIM.outcome(b, limits) === 'works') finish();
+        if (words.kind === 'boards') { S.seen = [...new Set([...S.seen, b])]; if (S.seen.length === BOARDS.length) finish(); } else if (bench.outcome(b, limits) === 'works') finish();
         const had = document.activeElement?.dataset;
         show(had?.act ? { ...had } : null); $('panel').scrollTop = 0;
       });
@@ -161,7 +177,7 @@ if (typeof document !== 'undefined') {
         show(had?.act ? { ...had } : null); $('panel').scrollTop = 0;
       });
     },
-    sort(v) { S.sort = v; if (S.at === finds.length - 1 && v === HIDDEN.find.items[finds[S.at]]) finish(); },
+    sort(v) { S.sort = v; paint(); if (S.at === finds().length - 1 && v === SORTS[page].items[finds()[S.at]]) finish(); },
     item() { S.at++; S.sort = null; paint(); $('panel').scrollTop = 0; },
   };
   $('panel').addEventListener('click', (e) => {

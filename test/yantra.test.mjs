@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -151,8 +151,15 @@ test('motor and power: what the pictures show agrees with the words', () => {
   const lamp = (s) => plants.draw({ size: s, q: 2, w: de.scene }).match(/<g transform="translate\(352 78\).*?<\/g>/s)[0];
   for (const s of plants.sizes) assert.equal(lamp(s), lamp('water'), s);
 });
-test('gears, belts, ropes and power: words for everything and clean pictures', () => {
-  for (const s of ['gears', 'belt', 'rope', 'motor', 'power']) for (const p of Object.values(STATIONS[s]).flat()) {
+test('hydraulics: a wider piston needs less strength and rises less', () => {
+  const { width, digger, fluids, carjack } = HYDRO;
+  for (const x of width.sizes) { assert.equal(width.force[x] * width.W[x], width.W.thin); assert.equal(width.rise[x] / width.rise.thin, width.force[x]); assert.equal(de.pages.width.result[x], `${width.rise[x]} cm`); }
+  for (const [x, from, to] of [['shut', 0, 0], ['below', 0, 1], ['above', 1, 0]]) { assert.equal(digger.k(x, 0), from); assert.equal(digger.k(x, 4), to); }
+  assert.ok(fluids.draw('crane') === ROPE.hooks.draw('crane'));
+  for (let q = 0; q <= 10; q += 0.09) clean(carjack.draw(q), `carjack ${q}`);
+});
+test('gears, belts, ropes, power and hydraulics: words for everything and clean pictures', () => {
+  for (const s of ['gears', 'belt', 'rope', 'motor', 'power', 'hydro']) for (const p of Object.values(STATIONS[s]).flat()) {
     const w = de.pages[p], e = { trial: TRIALS, watch: FILMS, sort: SORTS }[w.kind]?.[p];
     if (w.kind === 'trial') { for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(w[k]), p); for (const size of [null, ...e.sizes]) for (let q = 0; q <= 7; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${p} ${size} ${q}`); }
     if (w.kind === 'watch') for (let q = 0; q <= e.T + 1; q += 0.13) clean(e.draw(q, { ...de.tags, ...w.tags }), `${p} ${q}`);

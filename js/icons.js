@@ -124,6 +124,16 @@ const ICONS = {
   turns: '<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
   journey: '<circle cx="5" cy="17" r="3"/><path d="M5 14Q8 4 12 4t7 10M16 14h6v6h-6z"/>',
   powernotes: '<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',
+  press: '<path d="M7 9v12h10V9M7 13h10M12 13V4M8 4h8"/>',
+  hose: '<path d="M3 6v10M9 6v10M15 6v10M21 6v10M3 11h6M15 8h6M6 16v4h12v-4"/>',
+  width: '<path d="M3 7v13h18V7M7 7v9h4V7M3 11h4M11 13h10"/>',
+  spots: '<path d="M4 21v-8M9.500 21v-8M15 21v-8M20 21v-8M2 15l2-2 2 2M7.500 15l2-2 2 2M13 15l2-2 2 2M18 15l2-2 2 2M2 8h20"/>',
+  carjack: '<path d="M3 11l3-5h9l3 5h3v3H2v-3zM12 14v7M8 21h8"/>',
+  digger: '<path d="M2 15h9v4H2zM3 15v-5h5l1 5M9 13l6-8 5 6M18 11h4l-1 4h-3z"/>',
+  fluids: '<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
+  hydronotes: '<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',
+  fluid: '<path d="M12 2q7 9 7 13a7 7 0 0 1-14 0q0-4 7-13z"/>',
+  cord: '<path d="M12 2v5M12 12v3a4 4 0 1 1-4 4"/><circle cx="12" cy="9.500" r="2.500"/>',
   notes: '<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',
 };
 const icon = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;

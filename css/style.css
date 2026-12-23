@@ -74,12 +74,20 @@ th { text-align: left; font-weight: 800; white-space: nowrap }
 thead .ico { width: 19px; height: 19px; vertical-align: -4px; margin-right: 3px }
 td, tbody th { height: 38px; border-top: 1.5px solid color-mix(in srgb, var(--line) 35%, transparent); padding-right: 6px }
 td { white-space: nowrap }
+tbody th { white-space: normal; line-height: 1.2; padding-block: 4px }
 tr.on { background: var(--soft) }
 .bottles { display: inline-flex; gap: 2px; margin-right: 6px; vertical-align: -3px }
 .bottles i { width: 7px; height: 17px; border-radius: 3px 3px 2px 2px; background: #1f8fd6; border-top: 4px solid #ffc93c }
 .swap { list-style: none; display: grid; gap: 8px }
 .swap li { display: flex; align-items: center; gap: 12px; font: 800 20px/1.25 var(--title) }
 .swap .ico { width: 44px; height: 44px; padding: 8px; border-radius: 12px; background: var(--go); color: #22304a }
+.station { display: grid; gap: 14px; padding-top: 18px; border-top: 2px solid var(--line) }
+.station h2 { margin: 0 }
+summary { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; list-style: none; font: 800 17px/1.25 var(--body) }
+summary::-webkit-details-marker { display: none }
+summary:focus-visible { outline: 4px solid #2b9fe0; outline-offset: 2px }
+summary small { margin-left: auto; font-size: 14px }
+[open] > summary .ico { transform: rotate(90deg) }
 .list { list-style: none }
 .list li + li { border-top: 1.5px solid color-mix(in srgb, var(--line) 30%, transparent) }
 .list a { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 0 }

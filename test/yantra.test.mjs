@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, STATIONS, TASKS, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, STATIONS, TASKS, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -17,13 +17,14 @@ test('a longer board needs less strength, a longer way and more time', () => {
   for (const b of BOARDS) assert.equal(SIM.bottles(b) * b, SIM.LOAD, 'nothing is gained: strength times way stays the same');
 });
 test('every task has exactly one board that works', () => {
-  for (const [id, k] of Object.entries(TASKS)) assert.equal(k.boards.filter((b) => SIM.outcome(b, k) === 'works').length, 1, id);
+  for (const [id, k] of Object.entries(TASKS)) if (de.pages[id].kind === 'task') assert.equal(k.boards.filter((b) => k.bench.outcome(b, k) === 'works').length, 1, id);
+  assert.deepEqual([2, 3, 4].map((b) => LEVER.arm.outcome(b, TASKS.tight)), ['heavy', 'works', 'fit']);
   assert.deepEqual([2, 3, 4].map((b) => SIM.outcome(b, TASKS.yard)), ['heavy', 'works', 'fit']);
 });
 test('every page has words and an icon', () => {
   same(pages, Object.keys(de.pages));
   for (const p of pages) { assert.ok(ICONS[p], p); assert.ok(de.pages[p].name, p); }
-  for (const s of Object.keys(STATIONS)) { assert.ok(de.stations[s].name); same(Object.keys(STATIONS[s]), Object.keys(de.parts)); }
+  for (const s of Object.keys(STATIONS)) { assert.ok(de.stations[s].name); same(Object.keys(STATIONS[s]), Object.keys(de.parts[s])); }
   same(BOARDS.map(String), Object.keys(de.pages.boards.say));
   for (const [id, k] of Object.entries(TASKS)) for (const o of ['options', 'say']) same(k.boards.map(String), Object.keys(de.pages[id][o]), id);
 });
@@ -36,7 +37,7 @@ test('both ways climb equally high: less strength goes with a longer way', () =>
 });
 test('all pictures are clean at any time', () => {
   for (const [id, d] of Object.entries(DAILY)) for (let q = 0; q <= d.T + 1; q += 0.13) clean(d.draw(q, de.tags), `${id} ${q}`);
-  for (const k of [{}, ...Object.values(TASKS)]) for (const board of [null, ...(k.boards || BOARDS)]) for (let q = 0; q <= 9; q += 0.31) clean(LIFT.draw({ ...k, board, q, w: de.scene }), `${board} ${q}`);
+  for (const [id, k] of Object.entries(TASKS)) for (const board of [null, ...k.boards]) for (let q = 0; q <= 9; q += 0.31) clean(k.bench.draw({ ...k, board, q, w: de.scene }), `${id} ${board} ${q}`);
 });
 test('wedge and screw: strength times strokes or turns stays the same, and so does the result', () => {
   for (const id of ['split', 'jack']) {
@@ -69,6 +70,28 @@ test('railway: the second wagon needs a longer ramp', () => {
     assert.ok(de.pages[id].think.options[de.pages[id].think.right], id);
     for (const size of [null, ...e.sizes]) for (let q = 0; q <= 10; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${id} ${size} ${q}`);
   }
+});
+test('every page can be shown, and its questions have a right answer', () => {
+  const by = { pair: DAILY, compare: FILMS, watch: FILMS, trial: TRIALS, sort: SORTS, notes: NOTES, boards: TASKS, task: TASKS };
+  for (const p of pages) {
+    const w = de.pages[p];
+    assert.ok(by[w.kind][p], `${p}: ${w.kind}`);
+    if (w.think) assert.ok(w.think.options[w.think.right], p);
+    if (w.kind === 'notes') clean(NOTES[p](de.scene), p);
+  }
+});
+test('lever: the longer side needs less strength, and the way grows by as much', () => {
+  for (const n of BOARDS) { assert.equal(LEVER.arm.force(n) * LEVER.arm.way(n), 240); assert.equal(de.pages.arm.way[n], `${LEVER.arm.way(n)} cm`); }
+  const { pivot, nut, seesaw, turning, barrow } = LEVER;
+  for (const x of pivot.sizes) assert.ok(Math.abs(pivot.force[x] * 3 - pivot.rise[x]) < 1e-9, 'the load rises more when the hand pushes harder');
+  assert.deepEqual([1, 2, 3].map(seesaw.outcome), ['heavy', 'heavy', 'works']);
+  for (const [id, e] of [['pivot', pivot], ['nut', nut]]) {
+    for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(de.pages[id][k]), id);
+    for (const size of [null, ...e.sizes]) for (let q = 0; q <= 3; q += 0.07) clean(e.draw({ size, q, w: de.scene }), `${id} ${size} ${q}`);
+  }
+  same(Object.keys(turning.items), Object.keys(de.pages.turning.items));
+  for (const [k, v] of Object.entries(turning.items)) { assert.ok(turning.kinds.includes(v) && ICONS[v]); clean(turning.draw(k, v), k); }
+  for (let q = 0; q <= 6; q += 0.13) clean(barrow.draw(q), `barrow ${q}`);
 });
 test('every language has the keys of German, and every file the page names is there', () => {
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${at}${k}.`) : [at + k]));

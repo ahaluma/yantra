@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, TOYCAR, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, TOYCAR, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -158,6 +158,12 @@ test('hydraulics: a wider piston needs less strength and rises less', () => {
   assert.ok(fluids.draw('crane') === ROPE.hooks.draw('crane'));
   for (let q = 0; q <= 10; q += 0.09) clean(carjack.draw(q), `carjack ${q}`);
 });
+test('magnets: iron sticks, equal ends push away, a thick book is too far', () => {
+  const { attract, poles, through } = MAGNET;
+  for (const [k, v] of Object.entries(attract.items)) assert.equal(attract.move(k, attract.T).thing < 200, v === 'stick', k);
+  for (const s of poles.sizes) { const [a, b] = poles.ends(s, 3.4), from = poles.ends(s, 0)[1]; assert.equal(b < from, s === 'mixed', s); assert.equal(Math.abs(a - b) < 1e-9, s === 'mixed', s); for (let q = 0; q <= 3.4; q += 0.05) assert.ok(poles.ends(s, q)[1] >= poles.ends(s, q)[0] - 1e-9, 'they never run into each other'); }
+  for (const s of through.sizes) assert.equal(de.pages.through.result[s], through.follows(s) ? 'rutscht mit' : 'bleibt liegen');
+});
 test('toy car: the motor needs a turning current, gears get it up the hill', () => {
   const { flip, gearbox, missing } = TOYCAR;
   assert.equal(TOYCAR.ninefold.RATIO, 9);
@@ -165,8 +171,17 @@ test('toy car: the motor needs a turning current, gears get it up the hill', () 
   assert.ok(gearbox.way('direct', 1) > gearbox.way('geared', 1), 'quicker on the flat floor'); assert.ok(gearbox.way('direct', 6) < gearbox.way('geared', 6));
   assert.ok(missing.draw({ size: 'gear', q: 1 }) !== missing.draw({ size: 'gear', q: 2 }), 'the motor still turns'); assert.equal(missing.draw({ size: 'cell', q: 1 }), missing.draw({ size: 'cell', q: 2 }));
 });
-test('gears, belts, ropes, power, hydraulics and toy car: words for everything and clean pictures', () => {
-  for (const s of ['gears', 'belt', 'rope', 'motor', 'power', 'hydro', 'toycar']) for (const p of Object.values(STATIONS[s]).flat()) {
+test('bicycle: gears, freewheel, brake and balance do what the words say', () => {
+  const { shift, freewheel, tyre, braking, balance } = CYCLE;
+  assert.ok(CYCLE.ratio('fast') > CYCLE.ratio('normal') && CYCLE.ratio('normal') > CYCLE.ratio('easy'));
+  assert.ok(shift.way('fast', 3) > shift.way('easy', 3), 'the fast gear is faster although the feet turn more slowly');
+  const [ring, hub] = freewheel.turns('push', 4); assert.equal(ring, hub); const [still, rolls] = freewheel.turns('rest', 4); assert.equal(still, freewheel.turns('rest', 2)[0]); assert.ok(rolls > still);
+  assert.ok(tyre.WAY.flat < tyre.WAY.soft && tyre.WAY.soft < tyre.WAY.full);
+  assert.ok(braking.way('hard', 3.8) < braking.way('soft', 3.8) && braking.way('soft', 3.8) < braking.GAP, 'both stop in front of the ball'); assert.ok(braking.way('none', 3.8) > braking.GAP);
+  assert.ok(balance.tilt('still', 5)[0] > 0.2); for (let q = 0; q <= 5; q += 0.1) assert.ok(Math.abs(balance.tilt('ride', q)[0]) < 0.1);
+});
+test('gears, belts, ropes, power, hydraulics, magnets, toy car and bicycle: words for everything and clean pictures', () => {
+  for (const s of ['gears', 'belt', 'rope', 'motor', 'power', 'hydro', 'magnet', 'toycar', 'cycle']) for (const p of Object.values(STATIONS[s]).flat()) {
     const w = de.pages[p], e = { trial: TRIALS, watch: FILMS, sort: SORTS }[w.kind]?.[p];
     if (w.kind === 'trial') { for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(w[k]), p); for (const size of [null, ...e.sizes]) for (let q = 0; q <= 7; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${p} ${size} ${q}`); }
     if (w.kind === 'watch') for (let q = 0; q <= e.T + 1; q += 0.13) clean(e.draw(q, { ...de.tags, ...w.tags }), `${p} ${q}`);

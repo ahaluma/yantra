@@ -231,3 +231,18 @@ test('boat: what floats, how deep it lies and where it turns', () => {
   const most = (s) => Math.max(...Array.from({ length: 40 }, (_, i) => Math.abs(sitting.tilt(s, i / 9)))); assert.ok(most('middle') < most('edge') && most('middle') < most('stand') / 3);
   for (let q = 0; q <= 14; q += 0.05) { const a = lock.at(q), b = lock.at(q + 0.05); assert.ok(Math.min(a.low, a.high) < 1e-9, 'never both gates open'); assert.ok(b.y <= a.y + 1e-9); assert.ok(row(q + 0.05) >= row(q)); if (a.y !== b.y) assert.ok(a.low === 0 && a.high === 0, 'shut while the water rises'); }
 });
+test('English: the results say what the pictures show, and nothing is left in German', () => {
+  const en = LANG.en.pages, number = (s) => parseInt(s, 10);
+  const spin = { clockwise: 1, anticlockwise: -1, 'doesn’t move': 0 }, wie = { rechtsherum: 1, linksherum: -1, 'steht still': 0 };
+  for (const p of ['row', 'cross', 'loop', 'circuit']) for (const [k, v] of Object.entries(de.pages[p].result)) { assert.ok(v in wie && en[p].result[k] in spin, `${p} ${k}`); assert.equal(spin[en[p].result[k]], wie[v], `${p} ${k}`); }
+  for (const p of ['teeth', 'driver', 'between', 'pulleys', 'width']) for (const [k, v] of Object.entries(de.pages[p].result)) assert.equal(number(en[p].result[k]), number(v), `${p} ${k}`);
+  for (const p of ['arm', 'winch']) assert.deepEqual(Object.values(en[p].way), Object.values(de.pages[p].way), p);
+  for (const s of CRANE.counter.sizes) assert.equal(en.counter.result[s] === 'stays up', CRANE.stays(CRANE.counter.WEIGHTS[s], CRANE.counter.LOAD, 1), s);
+  for (const s of CRANE.farout.sizes) assert.equal(en.farout.result[s] === 'stays up', CRANE.stays(2, CRANE.farout.LOAD, CRANE.farout.OUT[s]), s);
+  for (const s of BOAT.clay.sizes) assert.equal(en.clay.result[s] === 'floats', BOAT.clay.floats(s), s);
+  for (const s of BOAT.cargo.sizes) assert.equal(en.cargo.result[s] === 'sinks', BOAT.cargo.deep(BOAT.cargo.N[s]) > BOAT.cargo.HULL, s);
+  for (const [p, w] of Object.entries(de.pages)) { assert.equal(en[p].kind, w.kind, p); assert.equal(en[p].think?.right, w.think?.right, p); for (const k of ['next', 'at']) if (w[k]) assert.deepEqual(en[p][k].match(/\{\w+\}/g), w[k].match(/\{\w+\}/g), p); }
+  assert.doesNotMatch(read('lang/en.js'), /[äöüßÄÖÜ„]|\b(und|der|die|das|nicht|mit)\b/);
+  // An apostrophe is a curly one, so that no text ends early
+  assert.doesNotMatch(JSON.stringify(LANG.en), /[a-z]'[a-z]/);
+});

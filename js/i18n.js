@@ -3,10 +3,19 @@
 const LANG = {};
 const I18N = {
   code: null,
+  /** The language chosen on the map comes first, then the languages of the browser. */
   start() {
     const codes = Object.keys(LANG), wish = (navigator.languages || []).map((l) => l.slice(0, 2));
-    this.code = wish.find((l) => codes.includes(l)) || codes[0];
-    document.documentElement.lang = this.code;
+    let chosen;
+    try { chosen = localStorage.getItem('yantra-language'); } catch {}
+    this.set([chosen, ...wish].find((l) => codes.includes(l)) || codes[0]);
+  },
+  set(code) { this.code = code; document.documentElement.lang = code; },
+  /** The language the button on the map switches to. */
+  other() { const codes = Object.keys(LANG); return codes[(codes.indexOf(this.code) + 1) % codes.length]; },
+  swap() {
+    this.set(this.other());
+    try { localStorage.setItem('yantra-language', this.code); } catch {}
   },
 };
 const lookup = (o, path) => path.split('.').reduce((v, k) => v?.[k], o);

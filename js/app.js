@@ -131,7 +131,7 @@ if (typeof document !== 'undefined') {
     return `<header><h1>${t('home.title')}</h1><p>${t('home.lead')}</p></header><div id="map" style="height:${l.height.toFixed(0)}px;--d:${l.size.toFixed(0)}px;--w:${l.cw.toFixed(1)}px"><svg class="land" aria-hidden="true" width="100%" height="100%">${MAP.land(l)}</svg><ol>${names.map((s, i) => {
       const { n, all } = progress(s), { x, y } = l.spots[i];
       return `<li><a class="place" href="#${s}" style="left:${x.toFixed(1)}px;top:${(y - l.size / 2).toFixed(1)}px;--n:${((n / all) * 100).toFixed(0)}%" aria-label="${i + 1}. ${t(`stations.${s}.name`)}, ${t('ui.count', { n, all })}"><span class="ring">${MAP.cover(s, t('scene'))}</span><b class="nr ${n === all ? 'full' : ''}">${n === all ? icon('done') : i + 1}</b>${s === here ? `<svg class="here" viewBox="-20 -66 40 70" aria-hidden="true">${person(0, 0, 'short', { hands: [[-8, -26], [17, -52]] })}</svg>` : ''}<span class="name">${t(`stations.${s}.name`)}</span></a></li>`;
-    }).join('')}</ol></div><footer><a href="#parents">${icon('parents')}<span>${t('parents.title')}</span></a></footer>`;
+    }).join('')}</ol></div><footer><a href="#parents">${icon('parents')}<span>${t('parents.title')}</span></a><button data-act="language" data-value="" lang="${I18N.other()}">${icon('language')}<span>${LANG[I18N.other()].ui.language}</span></button></footer>`;
   };
   /** The page for parents: a letter without a picture, and what there is to discover at every station. */
   const parents = () => {
@@ -197,6 +197,7 @@ if (typeof document !== 'undefined') {
   const ACTS = {
     pick(v) { S.pick = v; S.over = false; run(film(), () => { S.over = true; finish(); show(); $('panel').scrollTop = 0; }); },
     replay() { run(film()); },
+    language() { I18N.swap(); },
     answer(v) { const [k, o] = v.split('/'); S[k] = o; if (Object.keys(words.items).every((x) => S[x] === goal(x))) finish(); },
     board(v) {
       const b = +v, limits = TASKS[page], { bench } = limits;

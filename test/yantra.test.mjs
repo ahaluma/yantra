@@ -1,0 +1,46 @@
+// Run with: node --test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import vm from 'node:vm';
+
+const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
+const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
+const { LANG, SIM, DAILY, LIFT, STATIONS, TASKS, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, STATIONS, TASKS, BOARDS, ICONS })`);
+const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
+const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
+const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
+
+test('a longer board needs less strength, a longer way and more time', () => {
+  assert.deepEqual([...BOARDS].map(SIM.bottles), [12, 6, 4, 3]);
+  assert.deepEqual([...BOARDS].map(SIM.seconds), [2, 4, 6, 8]);
+  for (const b of BOARDS) assert.equal(SIM.bottles(b) * b, SIM.LOAD, 'nothing is gained: strength times way stays the same');
+});
+test('every task has exactly one board that works', () => {
+  for (const [id, k] of Object.entries(TASKS)) assert.equal(k.boards.filter((b) => SIM.outcome(b, k) === 'works').length, 1, id);
+  assert.deepEqual([2, 3, 4].map((b) => SIM.outcome(b, TASKS.yard)), ['heavy', 'works', 'fit']);
+});
+test('every page has words and an icon', () => {
+  same(pages, Object.keys(de.pages));
+  for (const p of pages) { assert.ok(ICONS[p], p); assert.ok(de.pages[p].name, p); }
+  for (const s of Object.keys(STATIONS)) { assert.ok(de.stations[s].name); same(Object.keys(STATIONS[s]), Object.keys(de.parts)); }
+  same(BOARDS.map(String), Object.keys(de.pages.boards.say));
+  for (const [id, k] of Object.entries(TASKS)) for (const o of ['options', 'say']) same(k.boards.map(String), Object.keys(de.pages[id][o]), id);
+});
+test('both ways climb equally high: less strength goes with a longer way', () => {
+  for (const [id, d] of Object.entries(DAILY)) {
+    for (const o of ['short', 'long']) assert.ok(de.pages[id].options[o] && de.pages[id].say[o], id);
+    assert.ok(d.force.long < d.force.short && d.way.long > d.way.short, id);
+    assert.ok(Math.abs(d.force.long * d.way.long - d.force.short * d.way.short) < 1e-9, id);
+  }
+});
+test('all pictures are clean at any time', () => {
+  for (const [id, d] of Object.entries(DAILY)) for (let q = 0; q <= d.T + 1; q += 0.13) clean(d.draw(q, de.tags), `${id} ${q}`);
+  for (const k of [{}, ...Object.values(TASKS)]) for (const board of [null, ...(k.boards || BOARDS)]) for (let q = 0; q <= 9; q += 0.31) clean(LIFT.draw({ ...k, board, q, w: de.scene }), `${board} ${q}`);
+});
+test('every language has the keys of German, and every file the page names is there', () => {
+  const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${at}${k}.`) : [at + k]));
+  for (const f of readdirSync(new URL('lang/', root))) { assert.ok(scripts.includes(`lang/${f}`), f); same(flat(LANG[f.slice(0, -3)]), flat(de), f); }
+  for (const m of read('index.html').matchAll(/(?:src|href)="(.*?)"/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
+  for (const m of read('css/style.css').matchAll(/url\('\.\.\/(.*?)'\)/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
+});

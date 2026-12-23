@@ -98,3 +98,4 @@ text { font: 800 15px var(--body) }
 .num { paint-order: stroke; stroke: #22304a; stroke-width: 4px; stroke-linejoin: round }
 .dark { fill: #22304a; paint-order: stroke; stroke: #fff; stroke-opacity: .7; stroke-width: 3px; stroke-linejoin: round }
 .clock { fill: #22304a; font-size: 18px }
+@media (max-width: 340px) { .four button { font-size: 15px } }

@@ -1,7 +1,7 @@
 # Yantra
 
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
-Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen** und **Rolle und Seil**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
+Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie** und **Dynamo und Kraftwerk**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
@@ -90,6 +90,29 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Das Klavier muss hoch | findet die Anzahl, bei der Kraft und Seil reichen |
 | Im Alltag | Der Aufzug, Fest, lose oder gar keine Rolle?, Das hast du herausgefunden | wendet alles an und probiert es zu Hause |
 
+## Motor und Batterie
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Wenn unsere Kraft nicht reicht | Wenn die Kraft nicht reicht | sieht, wie ein Motor weitermacht, wenn Mira müde ist |
+| | Was braucht ein Motor? | vergleicht Batterie und Steckdose |
+| | Muskeln, Batterie oder Steckdose? | ordnet sechs Dinge aus dem Alltag zu |
+| So arbeitet ein Motor | Der Stromkreis | probiert Lücke, geschlossenen Kreis und umgedrehte Batterie |
+| | Was steckt im Motor? | sieht, wie Strom eine Spule zum Magneten macht |
+| Die Batterie | Wie funktioniert eine Batterie?, Eine, zwei oder drei Batterien, Das hast du herausgefunden | sieht die Elektronen wandern und baut zu Hause eine Zitronenbatterie |
+
+## Dynamo und Kraftwerk
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Der Dynamo | Der Dynamo | sieht, dass ein bewegter Magnet Strom macht |
+| | Das Licht am Fahrrad | vergleicht Stehen, langsam und schnell |
+| | Motor oder Generator? | erkennt sie in sechs Dingen |
+| Wer dreht das Rad? | Dampf dreht ein Rad | versteht den Schritt, den Kohle und Atomkraft brauchen |
+| | Wer dreht den Generator? | tauscht Wasser, Wind, Kohle und Atom, und der Generator bleibt gleich |
+| | Was dreht hier das Rad? | ordnet sechs Bilder zu |
+| Alles zusammen | Vom Wasser bis zum Motor, Das hast du herausgefunden | folgt der Kraft vom Wasser bis zum Stein |
+
 ## Physik
 
 Kraft wird in vollen Wasserflaschen gezählt. Der Wagen ist so schwer wie 12 Flaschen, und 12 lässt sich durch 1, 2, 3 und 4 teilen:
@@ -118,12 +141,16 @@ Seite „Rutschen oder festhalten?“ rutscht der Riemen.
 Beim Flaschenzug tragen so viele Seilstücke die Last, wie es Rollen gibt: 12, 6, 4 oder 3 Flaschen Kraft für 1, 2, 3 oder 4 Meter
 Seil. Das Gewicht der Rollen und ihre Reibung sind weggelassen. Nur beim Seil über dem Ast geht es um Reibung.
 
+Die gelben Punkte im Kabel sind Elektronen, sie laufen außen von Minus nach Plus. Vereinfacht ist: Der Riemen zwischen Turbine und
+Generator steht für eine gemeinsame Achse, die Punkte laufen auch bei Wechselstrom nur in eine Richtung, und in der Batterie sind
+die Ionen weggelassen.
+
 Keil und Schraube folgen derselben Regel, auch ohne Reibung: halb so viel Kraft, doppelt so viele Schläge oder Drehungen.
 Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt trotzdem, die genauen Verhältnisse nicht.
 
 ## Aufbau
 
-- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen) und `js/rope.js` (Rolle und Seil) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil) und `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk) zeichnen, `js/app.js` zeigt die Seiten.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.

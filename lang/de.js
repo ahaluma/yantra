@@ -127,6 +127,22 @@ LANG.de = {
       },
       end: 'Du hast alle versteckten Rampen gefunden!',
     },
+    train: {
+      name: 'Die Holzeisenbahn', kind: 'trial', count: 'Zeit', table: 'Auffahrt', fail: 'zu schwer',
+      what: 'Die kleine Lok soll mit ihrem Wagen auf die Brücke fahren. Dafür fehlt noch ein Stück Bahn: die Auffahrt. Es gibt vier Auffahrten. Die kürzeste ist sehr steil, die längste ist ganz flach. Die Brücke ist immer gleich hoch.',
+      ask: 'Welche Auffahrt baust du ein?', options: { tiny: 'Sehr kurz', short: 'Kurz', long: 'Lang', huge: 'Sehr lang' },
+      say: { tiny: 'Diese Auffahrt ist zu steil. Der Zug braucht mehr Kraft, als die Lok hat. Die Räder drehen durch, und der Zug rollt zurück.', short: 'Das klappt gerade so! Die Lok muss sich anstrengen, aber sie ist schnell oben.', long: 'Diese Auffahrt ist flacher. Die Lok braucht weniger Kraft. Dafür fährt sie länger bis nach oben.', huge: 'Diese Auffahrt ist sehr flach. Die Lok braucht am wenigsten Kraft. Aber der Weg ist lang, und es dauert am längsten.' },
+      found: 'Eine lange Auffahrt hilft der Lok: Der Zug kommt mit weniger Kraft hinauf. Dafür ist der Weg länger, und die Fahrt dauert länger.',
+      think: { ask: 'Warum kommt der Zug auf der sehr kurzen Auffahrt nicht hoch?', options: { high: 'Weil die Brücke höher ist', steep: 'Weil die Auffahrt steiler ist' }, right: 'steep', yes: 'Genau! Je steiler es hinaufgeht, desto mehr Kraft braucht der Zug.', no: 'Schau dir die Brücke an: Hat sie sich verändert? Oder hat sich die Auffahrt verändert?' },
+    },
+    wagon: {
+      name: 'Der zweite Wagen', kind: 'trial', count: 'Zeit', table: 'Auffahrt', fail: 'zu schwer',
+      what: 'Jetzt kommt ein zweiter Wagen dazu. Der Zug ist dadurch schwerer. Die Lok ist aber nur so stark wie vorher. Probier alle Auffahrten noch einmal aus.',
+      ask: 'Welche Auffahrt schafft die Lok jetzt?', options: { tiny: 'Sehr kurz', short: 'Kurz', long: 'Lang', huge: 'Sehr lang' },
+      say: { tiny: 'Hier war es schon mit einem Wagen zu steil. Mit zwei Wagen braucht der Zug noch mehr Kraft.', short: 'Mit einem Wagen hat die Lok das noch geschafft. Mit zwei Wagen ist der Zug zu schwer, und er rollt zurück.', long: 'Das klappt gerade so! Auf der langen Auffahrt reicht die Kraft der Lok auch für zwei Wagen.', huge: 'Hier geht es für die Lok am leichtesten, auch mit zwei Wagen. Dafür ist der Weg am längsten.' },
+      found: 'Ein schwerer Zug braucht mehr Kraft als ein leichter. Darum braucht er eine längere, flachere Auffahrt. Bei der echten Eisenbahn ist das auch so: Güterzüge sind sehr schwer, und ihre Strecken steigen nur ganz langsam an.',
+      think: { ask: 'Du möchtest noch einen dritten Wagen anhängen. Was hilft der Lok?', options: { shorter: 'Eine kürzere Auffahrt', longer: 'Eine noch längere Auffahrt' }, right: 'longer', yes: 'Richtig! Auf einer noch längeren Auffahrt braucht der Zug wieder weniger Kraft. Eine zweite Lok würde auch helfen.', no: 'Denk an den zweiten Wagen: Welche Auffahrten hat die Lok da noch geschafft?' },
+    },
     notes: {
       name: 'Das hast du herausgefunden', kind: 'notes',
       what: 'Eine Rampe macht schwere Dinge leichter. Aber sie schenkt dir nichts. Du tauschst:',
@@ -137,5 +153,5 @@ LANG.de = {
       find: 'Geh auf die Suche: Wo gibt es bei dir Rampen? Vielleicht am Parkhaus, neben einer Treppe oder an einem Umzugswagen.',
     },
   },
-  scene: { can: 'Miras Kraft', full: 'So viel Kraft braucht Mira', short: 'Miras Kraft' },
+  scene: { train: 'So viel Kraft braucht der Zug', engine: 'Kraft der Lok', can: 'Miras Kraft', full: 'So viel Kraft braucht Mira', short: 'Miras Kraft' },
 };

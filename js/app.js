@@ -1,7 +1,9 @@
 // Shows the pages. Addresses: '#' is the start page, '#ramp-bike' the page "bike" of the station "ramp".
 // A new station needs an entry in STATIONS, its words in lang/ and, for new pictures, a scene.
-const STATIONS = { ramp: { daily: ['bike', 'stairs', 'mountain', 'box'], lab: ['compare', 'boards', 'strong', 'yard'], hidden: ['wedge', 'split', 'spiral', 'jack', 'find', 'notes'] } };
+const STATIONS = { ramp: { daily: ['bike', 'stairs', 'mountain', 'box'], lab: ['compare', 'boards', 'strong', 'yard', 'train', 'wagon'], hidden: ['wedge', 'split', 'spiral', 'jack', 'find', 'notes'] } };
 const TASKS = { strong: { load: 'pumpkins', can: 5, boards: [1, 2, 4] }, yard: { load: 'pumpkins', can: 5, space: 3.4, boards: [2, 3, 4] } };
+/** Experiments with three or four sizes to choose from. */
+const TRIALS = { split: HIDDEN.split, jack: HIDDEN.jack, train: TRAIN.one, wagon: TRAIN.two };
 const BOARDS = [1, 2, 3, 4];
 
 if (typeof document !== 'undefined') {
@@ -23,7 +25,7 @@ if (typeof document !== 'undefined') {
     else if (words.kind === 'pair') s = DAILY[page].draw(clock, tag);
     else if (words.kind === 'compare') s = DAILY.box.draw(clock, tag);
     else if (words.kind === 'watch') s = HIDDEN[page].draw(clock, tag);
-    else if (words.kind === 'trial') s = HIDDEN[page].draw({ size: S.size, q: clock, w: { ...scene, count: words.count } });
+    else if (words.kind === 'trial') s = TRIALS[page].draw({ size: S.size, q: clock, w: { ...scene, count: words.count } });
     else if (words.kind === 'sort') s = HIDDEN.find.draw(finds[S.at]);
     else if (words.kind === 'notes') s = LIFT.draw({ board: 4, q: 8, plain: true, w: scene });
     else s = LIFT.draw({ ...TASKS[page], board: S.board, q: clock, w: scene });
@@ -53,9 +55,9 @@ if (typeof document !== 'undefined') {
     // Once there is an answer the introduction makes room for it
     watch: () => `${S.think ? '' : say(words.what)}<div class="row">${button('replay', '', t('ui.again'), 'again')}</div>${think(words.think)}${S.think === words.think.right ? `<p class="lead">${words.end}</p>` : ''}`,
     trial: () => {
-      const e = HIDDEN[page], all = e.sizes.every((x) => S.seen.includes(x));
-      return `${S.over ? `<p class="lead">${words.say[S.size]}</p>` : `${say(words.what)}<h2>${words.ask}</h2>`}<div class="three">${e.sizes.map((x) => `<button class="slim" data-act="size" data-value="${x}" aria-pressed="${S.size === x}"><span>${words.options[x]}</span></button>`).join('')}</div>
-        <table><thead><tr><th>${words.table}</th><th>${icon('force')}${t('ui.force')}</th><th>${words.count}</th></tr></thead><tbody>${e.sizes.map((x) => `<tr class="${S.size === x ? 'on' : ''}"><th>${words.options[x]}</th>${S.seen.includes(x) ? `<td><span class="meter" style="--n:${(e.force[x] * 100).toFixed(0)}%"></span></td><td><b>${e.count[x]}</b></td>` : '<td>?</td><td>?</td>'}</tr>`).join('')}</tbody></table>
+      const e = TRIALS[page], all = e.sizes.every((x) => S.seen.includes(x));
+      return `${S.over ? `<p class="lead">${words.say[S.size]}</p>` : `${say(words.what)}<h2>${words.ask}</h2>`}<div class="${e.sizes.length === 4 ? 'four' : 'three'}">${e.sizes.map((x) => `<button class="slim ${e.icon ? 'tall' : ''}" data-act="size" data-value="${x}" aria-pressed="${S.size === x}">${e.icon ? e.icon(x) : ''}<span>${words.options[x]}</span></button>`).join('')}</div>
+        <table><thead><tr><th>${words.table}</th><th>${icon('force')}${t('ui.force')}</th><th>${words.count}</th></tr></thead><tbody>${e.sizes.map((x) => `<tr class="${S.size === x ? 'on' : ''}"><th>${words.options[x]}</th>${S.seen.includes(x) ? `<td><span class="meter" style="--n:${(e.force[x] * 100).toFixed(0)}%"></span></td><td>${e.works ? (e.works(x) ? t('ui.seconds', { n: e.LENGTH[x] }) : words.fail) : `<b>${e.count[x]}</b>`}</td>` : '<td>?</td><td>?</td>'}</tr>`).join('')}</tbody></table>
         ${all && (S.over || S.think) ? `<p class="lead">${words.found}</p>${think(words.think)}` : ''}`;
     },
     sort: () => {
@@ -131,6 +133,7 @@ if (typeof document !== 'undefined') {
     show(); paint(); $('text').scrollTop = 0; $('panel').scrollTop = 0;
     if (!id) { if (!calm.matches) run(Infinity); }
     else if (['compare', 'watch'].includes(words.kind)) run(film());
+    else if (TRIALS[page]?.intro) run(TRIALS[page].intro);
     else if (words.kind === 'notes') finish();
   }
   const ACTS = {
@@ -149,9 +152,9 @@ if (typeof document !== 'undefined') {
     },
     think(v) { S.think = v; if (words.kind === 'watch' && v === words.think.right) finish(); },
     size(v) {
-      const e = HIDDEN[page];
+      const e = TRIALS[page];
       S.size = v; S.over = false;
-      run(e.count[v] * e.seconds, () => {
+      run(e.length ? e.length(v) : e.count[v] * e.seconds, () => {
         S.over = true; S.seen = [...new Set([...S.seen, v])];
         if (S.seen.length === e.sizes.length) finish();
         const had = document.activeElement?.dataset;

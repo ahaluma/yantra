@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, STATIONS, TASKS, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, STATIONS, TASKS, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, STATIONS, TASKS, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, STATIONS, TASKS, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -58,6 +58,17 @@ test('hidden ramps: words for everything and clean pictures', () => {
   const { items, kinds, draw } = HIDDEN.find, w = de.pages.find;
   same(Object.keys(items), Object.keys(w.items)); same(kinds, Object.keys(w.kinds)); same(kinds, Object.keys(w.no));
   for (const [k, kind] of Object.entries(items)) { assert.ok(kinds.includes(kind), k); clean(draw(k), k); }
+});
+test('railway: the second wagon needs a longer ramp', () => {
+  const works = (e) => e.sizes.filter((x) => e.works(x));
+  assert.deepEqual([...works(TRAIN.one)], ['short', 'long', 'huge']);
+  assert.deepEqual([...works(TRAIN.two)], ['long', 'huge']);
+  for (const [id, e] of [['train', TRAIN.one], ['wagon', TRAIN.two]]) {
+    assert.ok(e.train <= Math.min(...Object.values(e.LENGTH)), 'the whole train fits on every ramp');
+    for (const k of ['options', 'say']) same(e.sizes, Object.keys(de.pages[id][k]), id);
+    assert.ok(de.pages[id].think.options[de.pages[id].think.right], id);
+    for (const size of [null, ...e.sizes]) for (let q = 0; q <= 10; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${id} ${size} ${q}`);
+  }
 });
 test('every language has the keys of German, and every file the page names is there', () => {
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${at}${k}.`) : [at + k]));

@@ -26,6 +26,8 @@ const ICONS = {
   spiral: '<path d="M8 21V7l4-5 4 5v14zM6 13l12-3M6 19l12-3"/>',
   jack: '<path d="M5 4h14M9.500 4v12h5V4M9 9l6-2M9 14l6-2M5 16h14l1 5H4z"/>',
   find: '<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
+  train: '<path d="M3 16V6h6v4h9q3 0 3 3v3zM15 10V6h3v4M2 16h20"/><circle cx="7" cy="18" r="2.300"/><circle cx="16" cy="18" r="2.300"/>',
+  wagon: '<path d="M2 9h8v7H2zM14 9h8v7h-8zM10 14h4"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
   notes: '<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',
 };
 const icon = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;

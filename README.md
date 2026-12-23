@@ -14,6 +14,8 @@ Erste Station: **die schiefe Ebene**. Nur auf Deutsch, weitere Sprachen sind vor
 | | Kurzes oder langes Brett? | zieht einen Wagen 1 Meter hoch: ohne Brett, mit 2, 3 und 4 Metern, und füllt eine Tabelle |
 | | Zu schwer für Mira? | löst eine Aufgabe, die ohne Rampe nicht geht |
 | | Der enge Hof | findet das Brett, das passt und hilft |
+| | Die Holzeisenbahn | baut vier verschieden lange Auffahrten an eine Brücke |
+| | Der zweite Wagen | findet heraus, dass der schwerere Zug eine längere Auffahrt braucht |
 | Versteckte Rampen | Die Rampe, die man schiebt | vergleicht Rampe und Keil |
 | | Der Keil im Holz | probiert drei Keile: breit, mittel, schmal |
 | | Die Rampe im Kreis | sieht, wie aus einer Papierrampe ein Gewinde wird |
@@ -40,7 +42,7 @@ Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt tr
 
 ## Aufbau
 
-- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js` und `js/hidden.js` (Keil und Schraube) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn) und `js/hidden.js` (Keil und Schraube) zeichnen, `js/app.js` zeigt die Seiten.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.

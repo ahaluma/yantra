@@ -11,11 +11,12 @@ const I18N = {
     this.set([chosen, ...wish].find((l) => codes.includes(l)) || codes[0]);
   },
   set(code) { this.code = code; document.documentElement.lang = code; },
-  /** The language the button on the map switches to. */
-  other() { const codes = Object.keys(LANG); return codes[(codes.indexOf(this.code) + 1) % codes.length]; },
-  swap() {
-    this.set(this.other());
-    try { localStorage.setItem('yantra-language', this.code); } catch {}
+  /** A text that only this language has. */
+  own(path) { return lookup(LANG[this.code], path); },
+  /** The language somebody picks on the map is remembered for the next visit. */
+  choose(code) {
+    this.set(code);
+    try { localStorage.setItem('yantra-language', code); } catch {}
   },
 };
 const lookup = (o, path) => path.split('.').reduce((v, k) => v?.[k], o);

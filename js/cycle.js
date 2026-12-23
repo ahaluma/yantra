@@ -71,7 +71,7 @@ const CYCLE = {};
       draw(q, w) {
         const i = Math.min(4, Math.floor(q / LONG)), p = 1.3 * q, c = p * CYCLE.ratio('normal'), see = i < 4 ? [...new Set(STEPS.slice(0, i + 1).map((s) => s[0])), ...(i > 1 ? ['rearcog'] : [])] : null, e = polar(...PEDAL, CRANK, p), down = Math.cos(p) > 0;
         const shoe = `${line([[e[0] - 6, e[1] - 22], [e[0] - 4, e[1] - 9]], COL.skin, 8)}<path d="M${e[0] - 11} ${e[1] - 12}h11q10 4 12 9h-23z" fill="${COL.short}"/>${down ? arrow(e[0] + 26, e[1] - 34, TAU / 4, 0.35, COL.short, 0.8) : ''}`;
-        const tag = ([, [x, y], name], n) => { const s = `${n + 1} ${w[name]}`, b = s.length * 6.3 + 14; return `<rect x="${x - b / 2}" y="${y - 12}" width="${b}" height="19" rx="9.500" fill="#fff" stroke="${COL.ink}" stroke-width="1.500"/>${word(x, y + 2, s).replace('<text', `<text style="font-size:12px" fill="${COL.ink}"`)}`; };
+        const tag = ([, [x, y], name], n) => { const s = `${n + 1} ${w[name]}`, b = wide(s) * 6.3 + 14; return `<rect x="${x - b / 2}" y="${y - 12}" width="${b}" height="19" rx="9.500" fill="#fff" stroke="${COL.ink}" stroke-width="1.500"/>${word(x, y + 2, s).replace('<text', `<text style="font-size:12px" fill="${COL.ink}"`)}`; };
         return `${COG.wall()}${look(`${hung({ p, c, see, dim: 0.22 })}<g transform="translate(0 -16)">${shoe}</g>${STEPS.slice(0, i + 1).map(tag).join('')}`, [178, 126], 1.45, 1, [200, 92])}`;
       },
     };

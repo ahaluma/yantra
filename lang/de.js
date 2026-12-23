@@ -7,6 +7,7 @@ LANG.de = {
     begin: 'Losforschen', resume: 'Weiterforschen', done: 'geschafft', page: 'Seite {n} von {all}', pages: 'Seiten',
     force: 'Kraft', way: 'Weg', time: 'Zeit', metres: '{n} m', seconds: '{n} s', all: 'Alle Seiten', count: '{n} von {all} geschafft', observe: 'Beobachte …', other: 'Probier etwas anderes aus.',
   },
+  names: { short: 'Mira', long: 'Tashi' },
   home: { title: 'Yantra', lead: 'Hier findest du heraus, wie Maschinen dir helfen. Such dir eine Station aus!' },
   // The page for parents. It speaks to grown-ups, so longer words are fine here.
   parents: {

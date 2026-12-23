@@ -72,7 +72,7 @@ const BOAT = {};
     return { pull, B, s: `${sailor(sx, sy, who, { dir: -1, ...SEAT, lean, hands: [hand, hand], effort: 0.2 })}${at(x, WL + RIM, hull())}${line([H, B], COL.woodDark, 5)}${at(B[0], B[1], `<path d="M0-6q9 0 10 9v18q-10 6-20 0V3q1-9 10-9z" fill="${YELLOW}" ${INK}/>`, Math.atan2(B[1] - P[1], B[0] - P[0]) - TAU / 4)}<circle cx="${n1(P[0])}" cy="${P[1]}" r="5" fill="${COL.ink}"/>` };
   };
   BOAT.row = (q) => { const p = (q / STROKE) % 1; return WAY * (Math.floor(q / STROKE) + mix(p, p < 0.5 ? smooth(p * 2) : 1, 0.65)); };
-  const tag = (x, y, s, col = COL.ink) => { const b = s.length * 7.4 + 16; return `<rect x="${x - b / 2}" y="${y - 14}" width="${b}" height="21" rx="10.500" fill="#fff" stroke="${col}" stroke-width="2"/>${word(x, y + 1.5, s).replace('<text', `<text style="font-size:14px" fill="${COL.ink}"`)}`; };
+  const tag = (x, y, s, col = COL.ink) => { const b = wide(s) * 7.4 + 16; return `<rect x="${x - b / 2}" y="${y - 14}" width="${b}" height="21" rx="10.500" fill="#fff" stroke="${col}" stroke-width="2"/>${word(x, y + 1.5, s).replace('<text', `<text style="font-size:14px" fill="${COL.ink}"`)}`; };
   BOAT.rowing = {
     T: 11,
     draw(q, w) { const d = BOAT.row(q), r = rower(190, q); return `${sea(d)}${r.s}${water(d)}${r.pull && q > 0.2 ? arrow(r.B[0] - 14, WL + 40, Math.PI, 0.45, COL.short) + arrow(292, WL - 14, 0, 0.45, COL.long) : ''}${tag(92, 180, w.water, COL.short)}${tag(304, 66, w.boat, COL.long)}`; },

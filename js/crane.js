@@ -37,7 +37,7 @@ const CRANE = {};
   };
   const point = (r, th = 0, x = M, top = TOP) => [x + r * Math.cos(th), top + 6 + r * Math.sin(th) * 0.2];
   const site = () => `${outside(true)}${earth()}`;
-  const tag = (x, y, s, col = COL.ink) => { const b = s.length * 7.4 + 16; return `<rect x="${x - b / 2}" y="${y - 14}" width="${b}" height="21" rx="10.500" fill="#fff" stroke="${col}" stroke-width="2"/>${word(x, y + 1.5, s).replace('<text', `<text style="font-size:14px" fill="${COL.ink}"`)}`; };
+  const tag = (x, y, s, col = COL.ink) => { const b = wide(s) * 7.4 + 16; return `<rect x="${x - b / 2}" y="${y - 14}" width="${b}" height="21" rx="10.500" fill="#fff" stroke="${col}" stroke-width="2"/>${word(x, y + 1.5, s).replace('<text', `<text style="font-size:14px" fill="${COL.ink}"`)}`; };
 
   {
     const STEPS = [['mast', 130, 150, 'mast'], ['arm', 337, 18, 'arm'], ['trolley', 262, 24, 'trolley'], ['hook', 292, 92, 'hook'], ['weight', 68, 44, 'weight']], LONG = 2.2;

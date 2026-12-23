@@ -160,6 +160,7 @@ test('hydraulics: a wider piston needs less strength and rises less', () => {
 });
 test('toy car: the motor needs a turning current, gears get it up the hill', () => {
   const { flip, gearbox, missing } = TOYCAR;
+  assert.equal(TOYCAR.ninefold.RATIO, 9);
   assert.ok(Math.abs(flip.angle('same', 6) - Math.PI) < 0.02, 'half a turn, then it stays'); assert.ok(flip.angle('swap', 6) > 4 * Math.PI);
   assert.ok(gearbox.way('direct', 1) > gearbox.way('geared', 1), 'quicker on the flat floor'); assert.ok(gearbox.way('direct', 6) < gearbox.way('geared', 6));
   assert.ok(missing.draw({ size: 'gear', q: 1 }) !== missing.draw({ size: 'gear', q: 2 }), 'the motor still turns'); assert.equal(missing.draw({ size: 'cell', q: 1 }), missing.draw({ size: 'cell', q: 2 }));

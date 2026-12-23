@@ -129,11 +129,14 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 
 | Teil | Seite | Was das Kind tut |
 | --- | --- | --- |
-| Ein Blick ins Spielauto | Was steckt im Spielauto? | folgt dem Strom von der Batterie bis zu den Rädern |
+| Ein Blick ins Spielauto | Was steckt im Spielauto? | sieht ein echtes Spielauto ohne Karosserie, Teil für Teil |
+| | Wie bewegt sich jedes Teil? | schaut Batterien, Motor, Zahnräder und Räder einzeln und groß an |
 | | Was passiert, wenn etwas fehlt? | nimmt Batterie, Kabel oder Zahnrad heraus |
 | Vom Strom zur Drehung | Strom macht einen Magneten | schaltet einen Elektromagneten an und aus |
 | | Warum dreht sich der Motor weiter? | vergleicht gleichen und umgedrehten Strom |
-| Von der Drehung zum Fahren | Mit oder ohne Zahnräder? | schickt das Auto auf den Berg |
+| | Ein echter Motor von innen | sieht drei Spulen zwischen zwei Magneten |
+| Von der Drehung zum Fahren | Wer dreht sich wie oft? | zählt mit: neun Drehungen am Motor, eine am Rad |
+| | Mit oder ohne Zahnräder? | schickt das Auto auf den Berg |
 | | Das Rad schiebt den Boden weg | vergleicht Eis und Teppich |
 | Strom im Alltag | Was macht der Strom hier?, Das hast du herausgefunden | ordnet Bewegung, Licht und Wärme zu und baut einen Strom-Magneten |
 
@@ -172,7 +175,8 @@ die Ionen weggelassen.
 Bei der Hydraulik steht die Breite im Bild für die Fläche vom Kolben: doppelt so breit heißt halb so viel Kraft und halb so hoch.
 Weggelassen sind die Ventile im Wagenheber, das Gewicht der Flüssigkeit und die Reibung.
 
-Im Spielauto dreht sich das kleine Zahnrad dreimal so oft wie das große. Im Film „Warum dreht sich der Motor weiter?“ wird zur
+Das echte Spielauto hat zwei Stufen mit 8 und 24 Zähnen, also neun Drehungen am Motor für eine am Rad. Das einfach gezeichnete
+Auto hat nur eine Stufe (1 zu 3). Im Film „Warum dreht sich der Motor weiter?“ wird zur
 Vereinfachung die Batterie umgedreht, im echten Motor macht das der Kommutator. Die Spule hat hier nur zwei Pole.
 
 Keil und Schraube folgen derselben Regel, auch ohne Reibung: halb so viel Kraft, doppelt so viele Schläge oder Drehungen.
@@ -180,7 +184,7 @@ Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt tr
 
 ## Aufbau
 
-- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik) und `js/toycar.js` (Spielauto) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik), `js/toycar.js` (Versuche mit dem Spielauto) und `js/realcar.js` (das echte Spielauto von innen, schräg von oben) zeichnen, `js/app.js` zeigt die Seiten.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.

@@ -849,10 +849,18 @@ LANG.de = {
       find: 'Geh auf die Suche: Wo siehst du dicke Rohre mit glänzenden Stangen? Vielleicht am Müllauto, am Bagger oder am Traktor.',
     },
     peek: {
-      name: 'Was steckt im Spielauto?', kind: 'watch', tags: { cell: 'Batterie', engine: 'Motor', gear: 'Zahnräder', wheel: 'Räder' },
-      what: 'Dieses Spielauto ist durchsichtig. So kannst du alle Teile sehen. Schau dir die vier Teile an. Danach schließt sich der Schalter, und das Auto fährt los!',
-      think: { ask: 'In welcher Reihenfolge arbeiten die Teile?', options: { right: 'Batterie, Motor, Zahnräder, Räder', wrong: 'Räder, Zahnräder, Motor, Batterie' }, right: 'right', yes: 'Genau! Die Batterie schickt Strom zum Motor. Der Motor dreht die Zahnräder, und die Zahnräder drehen das Rad.', no: 'Schau dir den Film noch einmal an. Woher kommt der Strom? Dort fängt es an.' },
+      name: 'Was steckt im Spielauto?', kind: 'watch', tags: { cells: 'Batterien', engine: 'Motor', gears: 'Zahnräder', wheels: 'Räder und Achsen' },
+      what: 'So sieht ein echtes Spielauto von innen aus. Zuerst nehmen wir die rote Hülle ab. Sie heißt Karosserie. Ein Rad machen wir durchsichtig, damit du die Zahnräder dahinter sehen kannst. Am Ende schalten wir das Auto ein!',
+      think: { ask: 'In welcher Reihenfolge arbeiten die Teile?', options: { right: 'Batterien, Motor, Zahnräder, Räder', wrong: 'Räder, Zahnräder, Motor, Batterien' }, right: 'right', yes: 'Genau! Die Batterien schicken Strom zum Motor. Der Motor dreht die Zahnräder, und die Zahnräder drehen die Räder.', no: 'Schau dir den Film noch einmal an. Woher kommt der Strom? Dort fängt es an.' },
       end: 'Jedes Teil gibt etwas an das nächste weiter: zuerst Strom, dann Drehung. Am Ende bewegt sich das ganze Auto.',
+    },
+    parts: {
+      name: 'Wie bewegt sich jedes Teil?', kind: 'trial', count: 'So bewegt es sich', table: 'Teil',
+      what: 'Such dir ein Teil aus. Du siehst es dann groß und langsam. Kleine rote Punkte auf den Zahnrädern zeigen dir, wie schnell sie sich drehen.',
+      ask: 'Welches Teil willst du anschauen?', options: { cells: 'Batte\u00adrien', engine: 'Motor', gears: 'Zahn\u00adräder', wheels: 'Räder' }, result: { cells: 'gar nicht, nur der Strom fließt', engine: 'dreht sich sehr schnell', gears: 'eines dreht das nächste', wheels: 'drehen sich langsam' },
+      say: { cells: 'Die beiden Batterien liegen still. Aber in den Kabeln fließt Strom: Das zeigen die gelben Punkte. Er fließt durch den Schalter zum Motor und wieder zurück.', engine: 'Der Motor ist die silberne Dose. Die Dose bleibt still. Nur die dünne Stange in der Mitte dreht sich, und zwar sehr schnell. Auf ihr sitzt ein kleines gelbes Zahnrad.', gears: 'Das kleine gelbe Zahnrad dreht das große grüne. Daran ist ein kleines grünes fest, und das dreht das große weiße. Nachbarn drehen sich immer andersherum.', wheels: 'Das weiße Zahnrad sitzt fest auf der hinteren Achse. Eine Achse ist die Stange zwischen zwei Rädern. Dreht sich die Achse, dann drehen sich beide Hinterräder mit. Die Vorderräder rollen nur mit.' },
+      found: 'Jedes Teil bewegt sich anders. Die Batterien liegen still, der Motor ist am schnellsten, und die Räder drehen sich am langsamsten.',
+      think: { ask: 'Welche Räder schieben dieses Auto an?', options: { back: 'Die Hinterräder', front: 'Die Vorderräder' }, right: 'back', yes: 'Richtig! Nur an der hinteren Achse sitzt ein Zahnrad. Die Vorderräder rollen einfach mit.', no: 'Such das große weiße Zahnrad. An welcher Achse sitzt es?' },
     },
     missing: {
       name: 'Was passiert, wenn etwas fehlt?', kind: 'trial', count: 'Das Auto', table: 'Es fehlt',
@@ -878,12 +886,24 @@ LANG.de = {
       found: 'Anziehen, wegstoßen, anziehen, wegstoßen: So wird aus Strom eine Drehung.',
       think: { ask: 'Wer dreht im echten Motor den Strom um?', options: { self: 'Der Motor macht es selbst', child: 'Jemand dreht die Batterie um' }, right: 'self', yes: 'Richtig! Im Motor sitzt ein kleiner Schalter, der sich mitdreht. Er vertauscht die beiden Anschlüsse nach jeder halben Drehung. Das geht viel schneller, als du gucken kannst.', no: 'Ein kleiner Motor dreht sich in einer Sekunde oft mehr als hundert Mal. Könnte jemand so schnell die Batterie umdrehen?' },
     },
+    rotor: {
+      name: 'Ein echter Motor von innen', kind: 'watch',
+      what: 'Wir haben den Motor aus dem Spielauto aufgemacht. Außen in der Dose kleben zwei Magnete. Innen sitzt ein Teil, das sich dreht. Es hat nicht nur eine Spule, sondern drei! Schau, wie sie ihre Farbe wechseln.',
+      think: { ask: 'Was dreht sich im Motor?', options: { inner: 'Das Teil mit den drei Spulen', outer: 'Die Magnete in der Dose' }, right: 'inner', yes: 'Genau! Die Magnete außen bleiben still. Sie ziehen und stoßen die Spulen im Kreis herum.', no: 'Schau noch einmal hin: Bewegen sich die beiden großen Magnete außen?' },
+      end: 'In der Mitte siehst du einen Ring aus drei Stücken Kupfer. Er dreht sich mit, und zwei Kontakte berühren ihn dabei. So bekommt jede Spule den Strom immer im richtigen Moment andersherum. Mit drei Spulen bleibt der Motor nie hängen.',
+    },
+    ninefold: {
+      name: 'Wer dreht sich wie oft?', kind: 'watch', tags: { wheel: 'Rad', engine: 'Motor' },
+      what: 'Hier siehst du die Zahnräder aus dem Spielauto ganz groß und ganz langsam. Das weiße Zahnrad dreht das Rad. Das kleine gelbe Zahnrad sitzt am Motor. Oben wird mitgezählt.',
+      think: { ask: 'Das Rad dreht sich einmal. Wie oft dreht sich der Motor?', options: { nine: 'Neunmal', one: 'Auch einmal' }, right: 'nine', yes: 'Genau! Dreimal so oft wie das grüne Zahnrad, und das grüne dreimal so oft wie das weiße. Drei mal drei ist neun.', no: 'Schau dir den Film noch einmal an und achte auf die beiden Zahlen oben.' },
+      end: 'Aus neun schnellen, schwachen Drehungen wird eine langsame, starke Drehung. Alle Zahnräder zusammen nennt man Getriebe.',
+    },
     gearbox: {
       name: 'Mit oder ohne Zahnräder?', kind: 'trial', count: 'Am Berg', table: 'Motor',
       what: 'Ein kleiner Motor dreht sich sehr schnell, aber er ist schwach. Mira baut ihn auf zwei Arten ein: einmal direkt am Rad und einmal mit einem kleinen und einem großen Zahnrad dazwischen.',
       ask: 'Wie soll das Auto auf den Berg fahren?', options: { direct: 'Ohne Zahnräder', geared: 'Mit Zahnrädern' }, result: { direct: 'bleibt stecken', geared: 'kommt oben an' },
       say: { direct: 'Auf dem flachen Boden saust das Auto los. Aber am Berg ist der Motor zu schwach. Das Auto rollt ein Stück zurück und bleibt stehen.', geared: 'Das Auto fährt langsamer, aber es ist stark genug für den Berg!' },
-      found: 'Das kleine Zahnrad dreht sich dreimal, bis sich das große einmal gedreht hat. Das Rad dreht sich dadurch langsamer, aber mit dreimal so viel Kraft.',
+      found: 'In diesem einfachen Auto gibt es nur zwei Zahnräder. Das kleine dreht sich dreimal, bis sich das große einmal gedreht hat. Das Rad dreht sich dadurch langsamer, aber mit dreimal so viel Kraft.',
       think: { ask: 'Den Tausch kennst du schon. Was gibt das Auto her, damit es mehr Kraft bekommt?', options: { speed: 'Es fährt langsamer', light: 'Es wird leichter' }, right: 'speed', yes: 'Genau! Das ist wie beim kleinen Gang am Fahrrad: Du kommst leicht den Berg hoch, aber langsam.', no: 'Vergleich noch einmal beide Autos auf dem flachen Boden, bevor der Berg anfängt. Was fällt dir auf?' },
     },
     grip: {

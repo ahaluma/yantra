@@ -24,17 +24,8 @@ const TOYCAR = {};
   const wind = (q) => [[20, 30], [44, 62], [10, 92]].map(([x, y], i) => `<path d="M${(x - ((q * 160 + i * 30) % 70)).toFixed(1)} ${y}h34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`).join('');
   const X = 200;
 
-  // ================================================================ a look inside
+  // ================================================================ a part is missing
   {
-    const at = (p) => [X + p[0], GROUND + p[1]], SHOW = [['cell', [12, -62], 48], ['engine', AXLE, 32], ['gear', [REAR[0] + 14, REAR[1] - 8], 48], ['wheel', FRONT, 43]];
-    TOYCAR.peek = {
-      T: 11,
-      draw(q, w) {
-        const i = Math.floor((q - 0.6) / 1.6), hit = q > 0.6 && SHOW[i], run = Math.max(0, Math.min(q, 11) - 7.2), d = 95 * run, on = run > 0;
-        const [px, py] = hit ? at(hit[1]) : [0, 0];
-        return `${room(d)}${on ? wind(q) : ''}${car(X, GROUND, { a: d / R, go: on ? run * 40 : null, off: !on })}${hit ? `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(hit[2] + 2 * Math.sin(q * 6)).toFixed(1)}" fill="none" stroke="#fff" stroke-width="9"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(hit[2] + 2 * Math.sin(q * 6)).toFixed(1)}" fill="none" stroke="${COL.ink}" stroke-width="4"/>${word(px.toFixed(1), 226, `${i + 1}. ${w[hit[0]]}`, 'tag')}` : ''}`;
-      },
-    };
     TOYCAR.missing = {
       sizes: ['cell', 'cable', 'gear', 'none'], length: () => 4, cell: (s, w) => w.result[s],
       draw({ size, q }) {

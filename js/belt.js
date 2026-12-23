@@ -20,6 +20,7 @@ const BELT = {};
     const { d, len } = loop(ws), step = len / Math.round(len / (chain ? 7 : 16));
     return `<g fill="none" opacity="${op}"><path d="${d}" stroke="${chain ? COL.ink : '#6b3f22'}" stroke-width="${chain ? 5 : 7}"/><path d="${d}" stroke="${chain ? '#c3ccdb' : '#c98d4f'}" stroke-width="${chain ? 2.6 : 3}" stroke-dasharray="${chain ? `${(step * 0.55).toFixed(3)} ${(step * 0.45).toFixed(3)}` : `${(step - 4).toFixed(3)} 4`}" stroke-dashoffset="${(-go).toFixed(2)}"/></g>`;
   };
+  BELT.band = band;
   /** A smooth wheel for a belt. */
   const disc = (x, y, r, a, col, mark = true) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="${COL.ink}" stroke-width="2.500"/>${r > 20 ? `<circle cx="${x}" cy="${y}" r="${r - 8}" fill="#fff" opacity=".28"/>` : ''}${mark ? line([[x, y], polar(x, y, r - 6, a)], COL.short, 4) : ''}${COG.axle(x, y)}`;
   const colour = (on, s) => (on ? (s > 0 ? COG.CW : COG.CCW) : COG.STEEL);
@@ -69,6 +70,7 @@ const BELT = {};
       ${COG.gear(...H, Math.round(rear * 1.4), rear - 1, c, '#ffc93c', { h: 1.6 })}${COG.gear(...B, 14, FRONT - 1, p, '#ffc93c', { h: 1.6 })}${band(ring, p * FRONT, { chain: true })}${line([polar(...B, 9, p), polar(...B, -9, p)], COL.ink, 3.5)}
       ${who ? person(0, 0, who, { s: P, hip: [-13 / P, -54 / P], lean: 0.4 + 0.15 * effort, feet: [foot(Math.PI), foot(0)], hands: [[26 / P, -60 / P], [27 / P, -60 / P]], helmet: true, effort, phase: q }) : ''}</g>`;
   };
+  BELT.bike = bike;
   {
     const T = 6, REAR = { short: 6, long: 12 }, rise = 0.18, tilt = -Math.atan(rise), RUN = 280 / Math.cos(tilt);
     DAILY.hill = {

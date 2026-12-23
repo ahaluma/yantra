@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -143,8 +143,16 @@ test('tackle: as many pieces of rope as pulleys share the load', () => {
   const { items, draw } = ROPE.count, n = { one: 1, two: 2, three: 3 };
   for (const [k, v] of Object.entries(items)) assert.equal((draw(k, v).match(/stroke="#ffc93c" stroke-width="6"/g) || []).length, n[v], k);
 });
-test('gears, belts and ropes: words for everything and clean pictures', () => {
-  for (const s of ['gears', 'belt', 'rope']) for (const p of Object.values(STATIONS[s]).flat()) {
+test('motor and power: what the pictures show agrees with the words', () => {
+  for (const [s, dir] of Object.entries(MOTOR.circuit.DIR)) assert.equal(de.pages.circuit.result[s], { 0: 'steht still', 1: 'rechts herum', '-1': 'links herum' }[dir]);
+  const { speed, plants } = POWER;
+  for (const k of ['V', 'force', 'glow']) assert.ok(speed[k].stop === 0 && speed[k].slow > 0 && speed[k].slow < speed[k].fast, k);
+  // The right half with generator and lamp is the same picture in every power station
+  const lamp = (s) => plants.draw({ size: s, q: 2, w: de.scene }).match(/<g transform="translate\(352 78\).*?<\/g>/s)[0];
+  for (const s of plants.sizes) assert.equal(lamp(s), lamp('water'), s);
+});
+test('gears, belts, ropes and power: words for everything and clean pictures', () => {
+  for (const s of ['gears', 'belt', 'rope', 'motor', 'power']) for (const p of Object.values(STATIONS[s]).flat()) {
     const w = de.pages[p], e = { trial: TRIALS, watch: FILMS, sort: SORTS }[w.kind]?.[p];
     if (w.kind === 'trial') { for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(w[k]), p); for (const size of [null, ...e.sizes]) for (let q = 0; q <= 7; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${p} ${size} ${q}`); }
     if (w.kind === 'watch') for (let q = 0; q <= e.T + 1; q += 0.13) clean(e.draw(q, { ...de.tags, ...w.tags }), `${p} ${q}`);

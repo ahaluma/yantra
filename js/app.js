@@ -7,6 +7,8 @@ const STATIONS = {
   gears: { turn: ['mesh', 'row', 'ferris', 'ring'], size: ['teeth', 'driver', 'mill', 'between'], daily: ['clock', 'ways', 'gearnotes'] },
   belt: { turn: ['reach', 'cross', 'loop'], size: ['pulleys', 'hill', 'cogs', 'hoist'], daily: ['slip', 'links', 'beltnotes'] },
   rope: { daily: ['branch', 'fixed', 'loose'], lab: ['strands', 'tackle', 'count', 'piano'], hidden: ['elevator', 'hooks', 'ropenotes'] },
+  motor: { need: ['limit', 'feed', 'plug'], lab: ['circuit', 'inside'], battery: ['battery', 'more', 'motornotes'] },
+  power: { dynamo: ['dynamo', 'speed', 'makers'], wheel: ['steam', 'plants', 'turns'], whole: ['journey', 'powernotes'] },
 };
 const BOARDS = [1, 2, 3, 4];
 /** Pages with numbered boards, poles or seats. The bench draws them and knows how a try ends. */
@@ -19,11 +21,13 @@ const TASKS = {
 };
 /** Experiments with two to four things to choose from. Without force the table only shows the result. */
 const TRIALS = { split: HIDDEN.split, jack: HIDDEN.jack, train: TRAIN.one, wagon: TRAIN.two, pivot: LEVER.pivot, nut: LEVER.nut, drum: CRANK.drum, far: CRANK.far,
-  row: GEARS.row, teeth: GEARS.teeth, driver: GEARS.driver, between: GEARS.between, cross: BELT.cross, loop: BELT.loop, pulleys: BELT.pulleys, cogs: BELT.cogs };
+  row: GEARS.row, teeth: GEARS.teeth, driver: GEARS.driver, between: GEARS.between, cross: BELT.cross, loop: BELT.loop, pulleys: BELT.pulleys, cogs: BELT.cogs,
+  feed: MOTOR.feed, circuit: MOTOR.circuit, more: MOTOR.more, speed: POWER.speed, plants: POWER.plants };
 /** Pages that show a scene of another page again. */
-const FILMS = { compare: DAILY.box, changes: DAILY.stone, wedge: HIDDEN.wedge, spiral: HIDDEN.spiral, barrow: LEVER.barrow, turned: DAILY.well, spin: CRANK.spin, mesh: GEARS.mesh, ring: GEARS.ring, clock: GEARS.clock, reach: BELT.reach, slip: BELT.slip, fixed: ROPE.fixed, strands: DAILY.loose, elevator: ROPE.elevator, ...DAILY };
-const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which, ways: GEARS.ways, links: BELT.links, count: ROPE.count, hooks: ROPE.hooks };
-const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }), gearnotes: GEARS.notes, beltnotes: BELT.notes, ropenotes: ROPE.notes };
+const FILMS = { compare: DAILY.box, changes: DAILY.stone, wedge: HIDDEN.wedge, spiral: HIDDEN.spiral, barrow: LEVER.barrow, turned: DAILY.well, spin: CRANK.spin, mesh: GEARS.mesh, ring: GEARS.ring, clock: GEARS.clock, reach: BELT.reach, slip: BELT.slip, fixed: ROPE.fixed, strands: DAILY.loose, elevator: ROPE.elevator,
+  limit: MOTOR.limit, inside: MOTOR.inside, battery: MOTOR.battery, dynamo: POWER.dynamo, steam: POWER.steam, journey: POWER.journey, ...DAILY };
+const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which, ways: GEARS.ways, links: BELT.links, count: ROPE.count, hooks: ROPE.hooks, plug: MOTOR.plug, makers: POWER.makers, turns: POWER.turns };
+const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }), gearnotes: GEARS.notes, beltnotes: BELT.notes, ropenotes: ROPE.notes, motornotes: MOTOR.notes, powernotes: POWER.notes };
 
 if (typeof document !== 'undefined') {
   const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -80,7 +84,7 @@ if (typeof document !== 'undefined') {
     },
     sort: () => {
       const list = finds(), k = list[S.at], w = words.items[k], right = S.sort === SORTS[page].items[k], last = S.at === list.length - 1;
-      return `${S.at || S.sort ? '' : say(words.what)}<h2>${w.ask}</h2><div class="three">${SORTS[page].kinds.map((x) => `<button class="slim tall" data-act="sort" data-value="${x}" aria-pressed="${S.sort === x}" ${right && S.sort !== x ? 'disabled' : ''}>${icon(x)}<span>${words.kinds[x]}</span></button>`).join('')}</div>${S.sort ? (right ? `<p class="lead">${w.yes}</p>${last ? say(words.end) : `<div class="row">${button('item', '', words.next, 'next')}</div>`}` : say(words.no[S.sort] || words.no.any)) : ''}<p class="small">${words.at.replace('{n}', S.at + 1).replace('{all}', list.length)}</p>`;
+      return `${S.at || S.sort ? '' : say(words.what)}<h2>${w.ask}</h2><div class="${SORTS[page].kinds.length === 2 ? 'two' : 'three'}">${SORTS[page].kinds.map((x) => `<button class="slim tall" data-act="sort" data-value="${x}" aria-pressed="${S.sort === x}" ${right && S.sort !== x ? 'disabled' : ''}>${icon(x)}<span>${words.kinds[x]}</span></button>`).join('')}</div>${S.sort ? (right ? `<p class="lead">${w.yes}</p>${last ? say(words.end) : `<div class="row">${button('item', '', words.next, 'next')}</div>`}` : say(words.no[S.sort] || words.no.any)) : ''}<p class="small">${words.at.replace('{n}', S.at + 1).replace('{all}', list.length)}</p>`;
     },
     pair: () => {
       // While the children are on their way the question stays, with the child's guess

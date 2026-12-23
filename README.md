@@ -1,7 +1,7 @@
 # Yantra
 
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
-Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder** und **Kette und Riemen**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
+Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen** und **Rolle und Seil**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
@@ -77,6 +77,19 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Der Motor am Kran | findet Rad und Riemen, die zusammen passen |
 | Im Alltag | Rutschen oder festhalten?, Zahnräder, Kette oder Riemen?, Das hast du herausgefunden | wendet alles an und probiert es zu Hause |
 
+## Rolle und Seil
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Ohne Rolle und mit einer Rolle | Das Seil über dem Ast | vergleicht ein Seil, das schleift, mit einem Seil auf einer Rolle |
+| | Die feste Rolle | sieht, dass sie nur die Richtung ändert |
+| | Die lose Rolle | vergleicht eine und zwei Rollen |
+| Mehrere Rollen | Was ändert die lose Rolle? | vergleicht Weg, Zeit und Kraft |
+| | Der Flaschenzug | zieht eine Kiste mit 1, 2, 3 und 4 Rollen hoch und füllt eine Tabelle |
+| | Wie viele Seilstücke tragen? | zählt sie in fünf Bildern |
+| | Das Klavier muss hoch | findet die Anzahl, bei der Kraft und Seil reichen |
+| Im Alltag | Der Aufzug, Fest, lose oder gar keine Rolle?, Das hast du herausgefunden | wendet alles an und probiert es zu Hause |
+
 ## Physik
 
 Kraft wird in vollen Wasserflaschen gezählt. Der Wagen ist so schwer wie 12 Flaschen, und 12 lässt sich durch 1, 2, 3 und 4 teilen:
@@ -102,12 +115,15 @@ Bei Zahnrädern zählen die Zähne: 24 Zähne treiben 8 Zähne dreimal so schnel
 Stufen (8 auf 24 und 8 auf 32 Zähne), zusammen 1 zu 12. Bei Riemen zählt die Größe der Räder. Reibung ist weggelassen, nur auf der
 Seite „Rutschen oder festhalten?“ rutscht der Riemen.
 
+Beim Flaschenzug tragen so viele Seilstücke die Last, wie es Rollen gibt: 12, 6, 4 oder 3 Flaschen Kraft für 1, 2, 3 oder 4 Meter
+Seil. Das Gewicht der Rollen und ihre Reibung sind weggelassen. Nur beim Seil über dem Ast geht es um Reibung.
+
 Keil und Schraube folgen derselben Regel, auch ohne Reibung: halb so viel Kraft, doppelt so viele Schläge oder Drehungen.
 Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt trotzdem, die genauen Verhältnisse nicht.
 
 ## Aufbau
 
-- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder) und `js/belt.js` (Kette und Riemen) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen) und `js/rope.js` (Rolle und Seil) zeichnen, `js/app.js` zeigt die Seiten.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.

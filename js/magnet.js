@@ -87,9 +87,5 @@ const MAGNET = {};
     };
     MAGNET.hiding = { items: { fridge: 'magnet', tape: 'nomagnet', compass: 'magnet', racer: 'magnet', shirt: 'nomagnet', wagons: 'magnet' }, kinds: ['magnet', 'nomagnet'], draw: (k) => PICS[k]() };
   }
-  /** The game for home: fishing with a magnet. */
-  MAGNET.notes = () => {
-    const fish = (x, y, col, a = 0) => at(x, y, `<path d="M-22 0q20-20 42 0l14-12v24L20 0q-22 20-42 0z" fill="${col}" ${OUT}/><circle cx="-10" cy="-3" r="2.500" fill="${COL.ink}"/><path d="M-20-4h-12a4 4 0 0 0 0 8h9" fill="none" stroke="#5d6a84" stroke-width="3" stroke-linecap="round"/>`, a);
-    return `${COG.wall()}${person(96, GROUND, 'long', { s: 1.5, hands: [[18, -34], [24, -38]] })}${line([[118, 152], [246, 62]], COL.woodDark, 6)}<path d="M246 62V112" stroke="${COL.ink}" stroke-width="2.500"/>${bar(222, 112, 48, 18, RED, WHITE)}${fish(246, 160, '#ffc93c', 90)}${fish(192, 188, '#46a3a8')}${fish(296, 187, '#e8735f')}${fish(364, 188, '#58b074')}`;
-  };
+  MAGNET.notes = () => MAGNET.poles.draw({ size: 'mixed', q: 3.4 });
 }

@@ -78,7 +78,7 @@ test('every page can be shown, and its questions have a right answer', () => {
     const w = de.pages[p];
     assert.ok(by[w.kind][p], `${p}: ${w.kind}`);
     if (w.think) assert.ok(w.think.options[w.think.right], p);
-    if (w.kind === 'notes') clean(NOTES[p](de.scene), p);
+    if (w.kind === 'notes') { clean(NOTES[p](de.scene), p); assert.ok(w.observe.length >= 3, `${p}: something to observe`); }
   }
 });
 test('lever: the longer side needs less strength, and the way grows by as much', () => {

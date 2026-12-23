@@ -1,5 +1,6 @@
 // Small line pictures for buttons. They stand beside a word, never alone.
 const ICONS = {
+  observe: '<path d="M1.500 12Q12 1 22.500 12Q12 23 1.500 12z"/><circle cx="12" cy="12" r="3.500"/>',
   home: '<path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/>',
   back: '<path d="M20 12H5m7-7l-7 7 7 7"/>',
   next: '<path d="M4 12h15m-7-7l7 7-7 7"/>',

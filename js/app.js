@@ -116,7 +116,7 @@ if (typeof document !== 'undefined') {
       const works = S.over && TASKS[page].bench.outcome(S.board, TASKS[page]) === 'works';
       return `${S.over ? `<p class="lead">${words.say[S.board]}</p>${works ? '' : say(t('ui.other'))}` : say(words.what)}<h2>${words.ask}</h2><div class="stack">${TASKS[page].boards.map((b) => `<button data-act="board" data-value="${b}" aria-pressed="${S.board === b}">${works && S.board === b ? icon('done') : ''}<span>${words.options[b]}</span></button>`).join('')}</div>`;
     },
-    notes: () => `${say(words.what)}<ul class="swap">${Object.entries(words.swap).map(([k, s]) => `<li>${icon(k)}<span>${s}</span></li>`).join('')}</ul>${say(words.possible)}${say(words.family)}<h2>${words.home.name}</h2>${say(words.home.need)}<ol>${words.home.steps.map((s) => `<li>${s}</li>`).join('')}</ol>${say(words.home.look)}${say(words.find)}`,
+    notes: () => `${say(words.what)}<ul class="swap">${Object.entries(words.swap).map(([k, s]) => `<li>${icon(k)}<span>${s}</span></li>`).join('')}</ul>${say(words.possible)}${say(words.family)}<h2>${t('ui.observe')}</h2><ul class="observe">${words.observe.map((s) => `<li>${icon('observe')}<span>${s}</span></li>`).join('')}</ul>${words.care ? say(words.care) : ''}`,
   };
   const home = () => {
     const done = store.get();

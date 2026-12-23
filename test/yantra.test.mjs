@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -107,6 +107,43 @@ test('crank: a longer crank and a thinner drum need less strength for a longer w
   same(Object.keys(which.items), Object.keys(de.pages.which.items)); same(which.kinds, Object.keys(de.pages.which.no));
   for (const [k, v] of Object.entries(which.items)) { assert.ok(which.kinds.includes(v) && ICONS[v]); clean(which.draw(k), k); }
   for (let q = 0; q <= 7; q += 0.13) clean(spin.draw(q), `spin ${q}`);
+});
+/** Teeth of neighbouring gears must not run into each other: at the point where they meet a tooth faces a gap. */
+const fits = (list, at) => list.slice(1).every((g, i) => {
+  const o = list[i], d = Math.atan2(g[1] - o[1], g[0] - o[0]), part = (a, n, dir) => ((((dir - a) * n) / (2 * Math.PI)) % 1 + 1) % 1;
+  return Math.abs(((part(at[i], o[2], d) + part(at[i + 1], g[2], d + Math.PI)) % 1) - 0.5) < 1e-6;
+});
+test('gears: directions, turns and strength', () => {
+  const { row, ferris, teeth, driver, mill, between, clock, ways } = GEARS;
+  for (const a of [0, 0.4, 2.9]) for (const n of [8, 14, 24]) { const list = between.list(n), at = COG.angles(list, a), at0 = COG.angles(list, 0); assert.ok(fits(list, at)); assert.ok(Math.abs(at[2] - at0[2] - a) < 1e-9, 'the wheel in the middle changes nothing'); assert.ok(a === 0 || at[1] < at0[1], 'neighbours turn the other way'); }
+  for (const x of row.sizes) assert.equal(de.pages.row.result[x], row.COUNT[x] % 2 ? 'rechts herum' : 'links herum');
+  assert.deepEqual([2, 3, 4].map(ferris.outcome), ['turned', 'works', 'turned']);
+  for (const x of teeth.sizes) { assert.match(de.pages.teeth.result[x], new RegExp(`^${teeth.turns(x)} `)); assert.equal(de.pages.teeth.options[x], `${teeth.TEETH[x]} Zähne`); }
+  for (const x of driver.sizes) { assert.ok(Math.abs(driver.force[x] * driver.turns[x] - 1) < 1e-9); assert.equal(driver.turns[x], 24 / driver.TEETH[x]); assert.match(de.pages.driver.result[x], new RegExp(`^${driver.turns[x]} `)); }
+  assert.deepEqual([1, 2, 3].map(mill.force), [4, 6, 12]);
+  assert.equal(clock.RATIO, 12);
+  // Count the neighbours: a wheel an even number of steps away turns alike, three in a triangle are stuck
+  for (const [k, { g, star, kind }] of Object.entries(ways.ITEMS)) if (kind !== 'stuck') assert.equal(kind, star % 2 ? 'other' : 'alike', k);
+});
+test('belts: sizes, directions and the crane', () => {
+  const { pulleys, cogs, hoist, cross } = BELT;
+  for (const x of pulleys.sizes) assert.match(de.pages.pulleys.result[x], new RegExp(`^${pulleys.turns(x)} `));
+  for (const x of cogs.sizes) assert.ok(Math.abs(cogs.way(x) / cogs.way('small') - cogs.force[x]) < 1e-9, 'strength and distance change together');
+  assert.deepEqual([1, 2, 3].map(hoist.outcome), ['works', 'heavy', 'turned']);
+  assert.equal(DAILY.hill.REAR.long / DAILY.hill.REAR.short, DAILY.hill.force.short / DAILY.hill.force.long);
+  // A straight belt around two equal wheels: two straight parts and two half circles
+  const ws = (s) => [{ x: 0, y: 0, r: 10, s: 1 }, { x: 100, y: 0, r: 10, s }];
+  assert.ok(Math.abs(BELT.path(ws(1)).len - (200 + 20 * Math.PI)) < 1e-6);
+  assert.ok(BELT.path(ws(cross.SIDE.crossed)).len > BELT.path(ws(1)).len);
+});
+test('gears and belts: words for everything and clean pictures', () => {
+  for (const s of ['gears', 'belt']) for (const p of Object.values(STATIONS[s]).flat()) {
+    const w = de.pages[p], e = { trial: TRIALS, watch: FILMS, sort: SORTS }[w.kind]?.[p];
+    if (w.kind === 'trial') { for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(w[k]), p); for (const size of [null, ...e.sizes]) for (let q = 0; q <= 7; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${p} ${size} ${q}`); }
+    if (w.kind === 'watch') for (let q = 0; q <= e.T + 1; q += 0.13) clean(e.draw(q, { ...de.tags, ...w.tags }), `${p} ${q}`);
+    if (w.kind === 'sort') { same(Object.keys(e.items), Object.keys(w.items), p); same(e.kinds, Object.keys(w.kinds)); same(e.kinds, Object.keys(w.no)); for (const [k, v] of Object.entries(e.items)) { assert.ok(ICONS[v], v); for (let q = 0; q <= 4; q += 0.13) clean(e.draw(k, v, q), k); } }
+    if (w.kind === 'notes') for (const k of Object.keys(w.swap)) assert.ok(ICONS[k], k);
+  }
 });
 test('every language has the keys of German, and every file the page names is there', () => {
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${at}${k}.`) : [at + k]));

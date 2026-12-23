@@ -1,4 +1,4 @@
-// Station ten: how electricity becomes movement, shown with a toy car. Here are the magnet made by
+// Station eleven: how electricity becomes movement, shown with a toy car. Here are the magnet made by
 // current, the turning coil and the quiz. The car itself is in realcar.js.
 const TOYCAR = {};
 {

@@ -1,7 +1,7 @@
 # Yantra
 
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
-Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik** und **das Spielauto**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
+Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik**, **Magnete** und **das Spielauto**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
@@ -125,6 +125,15 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | Hydraulik im Alltag | Der Bagger | lässt Öl oben oder unten in den Zylinder fließen |
 | | Öl oder Seil?, Was du jetzt über Hydraulik weißt | ordnet sechs Dinge zu und baut eine Hydraulik aus Spritzen |
 
+## Magnete
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Was kann ein Magnet? | Was zieht der Magnet an? | rät bei sechs Dingen, ob sie hängen bleiben |
+| | Anziehen oder wegstoßen? | lässt verschiedene und gleiche Enden aufeinander zufahren |
+| | Geht es auch durch Papier? | zieht eine Klammer durch Papier, Heft und Buch |
+| Magnete im Alltag | Wo ist ein Magnet versteckt?, Das weißt du jetzt über Magnete | sucht Magnete in sechs Dingen und baut ein Angelspiel |
+
 ## Das Spielauto
 
 | Teil | Seite | Was das Kind tut |
@@ -175,6 +184,9 @@ die Ionen weggelassen.
 Bei der Hydraulik steht die Breite im Bild für die Fläche vom Kolben: doppelt so breit heißt halb so viel Kraft und halb so hoch.
 Weggelassen sind die Ventile im Wagenheber, das Gewicht der Flüssigkeit und die Reibung.
 
+Magnete haben überall ein rotes und ein weißes Ende (Nordpol und Südpol). Dass sie auch Nickel und Kobalt anziehen und manche
+Edelstähle nicht, sagen die Texte nicht.
+
 Das echte Spielauto hat zwei Stufen mit 8 und 24 Zähnen, also neun Drehungen am Motor für eine am Rad. Die zwei
 Batterien liegen in Reihe: Der Strom läuft von Minus durch den Motor und den Schalter zurück nach Plus. Im Film „Warum dreht sich der Motor?“ wird zur
 Vereinfachung die Batterie umgedreht, im echten Motor macht das der Kommutator. Die Spule hat hier nur zwei Pole.
@@ -184,7 +196,7 @@ Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt tr
 
 ## Aufbau
 
-- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik), `js/toycar.js` (Magnet, Spule und Ratespiel zum Spielauto) und `js/realcar.js` (das Spielauto von innen, schräg von oben) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik), `js/magnet.js` (Magnete), `js/toycar.js` (Elektromagnet, Spule und Ratespiel zum Spielauto) und `js/realcar.js` (das Spielauto von innen, schräg von oben) zeichnen, `js/app.js` zeigt die Seiten.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.

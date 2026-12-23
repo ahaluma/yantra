@@ -3,19 +3,21 @@
 const STATIONS = {
   ramp: { daily: ['bike', 'stairs', 'mountain', 'box'], lab: ['compare', 'boards', 'strong', 'yard', 'train', 'wagon'], hidden: ['wedge', 'split', 'spiral', 'jack', 'find', 'notes'] },
   lever: { daily: ['door', 'tin', 'spanner', 'stone'], lab: ['changes', 'arm', 'pivot', 'seesaw', 'tight'], hidden: ['barrow', 'nut', 'turning', 'levernotes'] },
+  crank: { daily: ['cart', 'step', 'tap', 'well'], lab: ['turned', 'winch', 'drum', 'far', 'roof'], hidden: ['spin', 'which', 'cranknotes'] },
 };
 const BOARDS = [1, 2, 3, 4];
 /** Pages with numbered boards, poles or seats. The bench draws them and knows how a try ends. */
 const TASKS = {
   boards: { bench: LIFT, boards: BOARDS }, strong: { bench: LIFT, load: 'pumpkins', can: 5, boards: [1, 2, 4] }, yard: { bench: LIFT, load: 'pumpkins', can: 5, space: 3.4, boards: [2, 3, 4] },
   arm: { bench: LEVER.arm, boards: BOARDS }, tight: { bench: LEVER.arm, load: 'pumpkins', can: 5, space: 3.4, boards: [2, 3, 4] }, seesaw: { bench: LEVER.seesaw, boards: [1, 2, 3] },
+  winch: { bench: CRANK.well, boards: BOARDS }, roof: { bench: CRANK.well, can: 5, space: 3.4, boards: [2, 3, 4] },
 };
 /** Experiments with three or four sizes to choose from. */
-const TRIALS = { split: HIDDEN.split, jack: HIDDEN.jack, train: TRAIN.one, wagon: TRAIN.two, pivot: LEVER.pivot, nut: LEVER.nut };
+const TRIALS = { split: HIDDEN.split, jack: HIDDEN.jack, train: TRAIN.one, wagon: TRAIN.two, pivot: LEVER.pivot, nut: LEVER.nut, drum: CRANK.drum, far: CRANK.far };
 /** Pages that show a scene of another page again. */
-const FILMS = { compare: DAILY.box, changes: DAILY.stone, wedge: HIDDEN.wedge, spiral: HIDDEN.spiral, barrow: LEVER.barrow, ...DAILY };
-const SORTS = { find: HIDDEN.find, turning: LEVER.turning };
-const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }) };
+const FILMS = { compare: DAILY.box, changes: DAILY.stone, wedge: HIDDEN.wedge, spiral: HIDDEN.spiral, barrow: LEVER.barrow, turned: DAILY.well, spin: CRANK.spin, ...DAILY };
+const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which };
+const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }) };
 
 if (typeof document !== 'undefined') {
   const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');

@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -30,6 +30,7 @@ test('every page has words and an icon', () => {
 });
 test('both ways climb equally high: less strength goes with a longer way', () => {
   for (const [id, d] of Object.entries(DAILY)) {
+    if (d.rolls) { assert.ok(d.force.long < d.force.short && d.way.long === d.way.short, id); continue; } // nothing scrapes, no longer way
     for (const o of ['short', 'long']) assert.ok(de.pages[id].options[o] && de.pages[id].say[o], id);
     assert.ok(d.force.long < d.force.short && d.way.long > d.way.short, id);
     assert.ok(Math.abs(d.force.long * d.way.long - d.force.short * d.way.short) < 1e-9, id);
@@ -92,6 +93,20 @@ test('lever: the longer side needs less strength, and the way grows by as much',
   same(Object.keys(turning.items), Object.keys(de.pages.turning.items));
   for (const [k, v] of Object.entries(turning.items)) { assert.ok(turning.kinds.includes(v) && ICONS[v]); clean(turning.draw(k, v), k); }
   for (let q = 0; q <= 6; q += 0.13) clean(barrow.draw(q), `barrow ${q}`);
+});
+test('crank: a longer crank and a thinner drum need less strength for a longer way', () => {
+  for (const n of BOARDS) { assert.equal(CRANK.well.force(n) * CRANK.well.way(n), 720); assert.equal(de.pages.winch.way[n], `${CRANK.well.way(n)} cm`); }
+  assert.deepEqual([2, 3, 4].map((b) => CRANK.well.outcome(b, TASKS.roof)), ['heavy', 'works', 'fit']);
+  const { drum, far, which, spin } = CRANK;
+  for (const x of drum.sizes) { assert.equal(drum.force[x] * drum.way[x], 1); assert.equal(drum.DRUM[x] / drum.DRUM.thick, drum.force[x]); }
+  for (const x of far.sizes) assert.ok(Math.abs(far.R[x] / far.R.big - far.force[x]) < 1e-9, x);
+  for (const [id, e] of [['drum', drum], ['far', far]]) {
+    for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(de.pages[id][k]), id);
+    for (const size of [null, ...e.sizes]) for (let q = 0; q <= 7; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${id} ${size} ${q}`);
+  }
+  same(Object.keys(which.items), Object.keys(de.pages.which.items)); same(which.kinds, Object.keys(de.pages.which.no));
+  for (const [k, v] of Object.entries(which.items)) { assert.ok(which.kinds.includes(v) && ICONS[v]); clean(which.draw(k), k); }
+  for (let q = 0; q <= 7; q += 0.13) clean(spin.draw(q), `spin ${q}`);
 });
 test('every language has the keys of German, and every file the page names is there', () => {
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${at}${k}.`) : [at + k]));

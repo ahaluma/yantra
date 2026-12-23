@@ -1,7 +1,7 @@
 # Yantra
 
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
-Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik**, **Magnete** und **das Spielauto**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
+Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik**, **Magnete**, **das Spielauto** und **das Fahrrad**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
@@ -149,6 +149,19 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 | | Warum fährt das Auto los? | vergleicht Eis und Teppich |
 | Strom im Alltag | Was macht der Strom hier?, Das hast du herausgefunden | ordnet Bewegung, Licht und Wärme zu und baut einen Strom-Magneten |
 
+## Das Fahrrad
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| So ist ein Fahrrad gebaut | Was macht welches Teil? | schaut Pedale, Kette, Räder und Bremse groß an |
+| | Vom Fuß bis zum Rad | folgt der Kraft in vier Schritten |
+| Leicht und schnell fahren | Welcher Gang passt? | wählt für sechs Strecken den leichten oder schnellen Gang |
+| | Rollen, ohne zu treten | sieht den Freilauf von innen |
+| | Wie viel Luft braucht der Reifen? | vergleicht drei Reifen nach dem gleichen Schubs |
+| Sicher fahren | Rechtzeitig bremsen | zieht gar nicht, leicht oder fest am Bremsgriff |
+| | Warum fällt das Fahrrad nicht um? | vergleicht Stehen und Fahren |
+| Alles zusammen | Welche Maschine steckt hier?, So fährt das Fahrrad | findet Hebel, Zahnrad und Schraube und zählt am Hinterrad mit |
+
 ## Physik
 
 Kraft wird in vollen Wasserflaschen gezählt. Der Wagen ist so schwer wie 12 Flaschen, und 12 lässt sich durch 1, 2, 3 und 4 teilen:
@@ -191,12 +204,15 @@ Das echte Spielauto hat zwei Stufen mit 8 und 24 Zähnen, also neun Drehungen am
 Batterien liegen in Reihe: Der Strom läuft von Minus durch den Motor und den Schalter zurück nach Plus. Im Film „Warum dreht sich der Motor?“ wird zur
 Vereinfachung die Batterie umgedreht, im echten Motor macht das der Kommutator. Die Spule hat hier nur zwei Pole.
 
+Beim Fahrrad hat das Zahnrad vorne 22 Zähne, hinten sind es 9, 12 oder 20. Der Freilauf ist auf drei Haken vereinfacht. Dass ein Fahrrad
+oben bleibt, liegt vor allem am Lenken. Den kleineren Beitrag der Räder und der Gabel lassen die Texte weg.
+
 Keil und Schraube folgen derselben Regel, auch ohne Reibung: halb so viel Kraft, doppelt so viele Schläge oder Drehungen.
 Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt trotzdem, die genauen Verhältnisse nicht.
 
 ## Aufbau
 
-- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik), `js/magnet.js` (Magnete), `js/toycar.js` (Elektromagnet, Spule und Ratespiel zum Spielauto) und `js/realcar.js` (das Spielauto von innen, schräg von oben) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik), `js/magnet.js` (Magnete), `js/toycar.js` (Elektromagnet, Spule und Ratespiel zum Spielauto), `js/realcar.js` (das Spielauto von innen, schräg von oben) und `js/cycle.js` (Fahrrad) zeichnen, `js/app.js` zeigt die Seiten.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.

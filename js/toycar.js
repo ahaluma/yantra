@@ -1,39 +1,8 @@
-// Station ten: how electricity becomes movement, shown with a toy car. The car is drawn open, so
-// that battery, motor and gears can be seen. It always drives to the right.
+// Station ten: how electricity becomes movement, shown with a toy car. Here are the magnet made by
+// current, the turning coil and the quiz. The car itself is in realcar.js.
 const TOYCAR = {};
 {
-  const { wire, lamp, cell } = MOTOR.kit, R = 36, K = 1.7, TEETH = { small: 6, big: 18 }, A = -0.62;
-  const MESH = (TEETH.small + TEETH.big) * K, REAR = [-88, -R], FRONT = [88, -R], AXLE = [REAR[0] + MESH * Math.cos(A), REAR[1] + MESH * Math.sin(A)];
-  const wheel = ([x, y], a, open) => `<circle cx="${x}" cy="${y}" r="${R - 4}" fill="${open ? '#fff' : '#c3ccdb'}" stroke="${COL.ink}" stroke-width="9"/>${[0, 1, 2].map((i) => line([COG.polar(x, y, R - 8, a + (i * TAU) / 6), COG.polar(x, y, 8 - R, a + (i * TAU) / 6)], '#8b97ad', 3)).join('')}${COG.axle(x, y, 6)}`;
-  /** The open car. (x, y) is on the ground below its middle. a: turn of the wheels, motor: turn of the
-   *  motor, go: how far the current has run (null: none), out: the part that is missing. */
-  const car = (x, y, { a = 0, motor = null, go = null, out = null, direct = false, s = 1, tilt = 0, off = false } = {}) => {
-    const m = direct ? REAR : AXLE, turn = motor ?? COG.angles([[...REAR, TEETH.big], [...AXLE, TEETH.small]], a)[1], [mx, my] = m;
-    const gears = direct ? '' : `${COG.gear(...REAR, TEETH.big, TEETH.big * K, a, '#ffc93c', { h: 2.8 })}${out === 'gear' ? '' : COG.gear(...AXLE, TEETH.small, TEETH.small * K, turn, '#e8735f', { h: 2.8 })}`;
-    const plus = `M48 -62H58V-104H${out === 'cable' || off ? 26 : 8}`, minus = `M-20 -62H${(mx + 16).toFixed(1)}`, back = `M${out === 'cable' ? -34 : -8} -104H${mx.toFixed(1)}V${(my - 14).toFixed(1)}`;
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((tilt * 360) / TAU).toFixed(1)}) scale(${s})">
-      <path d="M-142 -34V-74Q-142 -90 -124 -92L-92 -96 -60 -132Q-56 -138 -46 -138H36Q46 -138 52 -131L84 -94 124 -86Q142 -82 142 -66V-34z" fill="#d43f2a" fill-opacity=".22" stroke="#d43f2a" stroke-width="6" stroke-linejoin="round"/><path d="M-128 -36H128" stroke="#8b97ad" stroke-width="7" stroke-linecap="round"/>
-      ${wheel(FRONT, a)}${wheel(REAR, a, true)}
-      ${out === 'cell' ? `<rect x="-24" y="-78" width="72" height="32" rx="5" fill="none" stroke="${COL.ink}" stroke-width="2.500" stroke-dasharray="6 5"/>` : ''}${wire(minus, go)}${wire(plus, go === null ? null : -go)}${wire(back, go === null ? null : -go)}
-      ${out === 'cell' ? '' : cell(-24, -62, 66, { h: 32 })}
-      ${out === 'cable' ? '' : `${line([[-8, -104], off ? [18, -122] : [22, -104]], '#c0692c', 5)}<circle cx="-8" cy="-104" r="5" fill="${COL.ink}"/><circle cx="26" cy="-104" r="5" fill="${COL.ink}"/>`}
-      <rect x="${(mx - 19).toFixed(1)}" y="${(my - 19).toFixed(1)}" width="38" height="38" rx="9" fill="#2f7f86" stroke="${COL.ink}" stroke-width="2.500"/><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="16" fill="#dfe5ef"/>${gears}${direct || out === 'gear' ? `${line([COG.polar(mx, my, 11, turn), COG.polar(mx, my, -11, turn)], '#e8735f', 6)}${COG.axle(mx, my, 5)}` : ''}</g>`;
-  };
-  /** The play room, d is how far the car has driven: the toys on the floor stay behind. */
-  const room = (d) => `${COG.wall()}${Array.from({ length: 9 }, (_, i) => { const x = ((((i * 150 - d) % 1350) + 1350) % 1350) - 450, c = ['#ffc93c', '#46a3a8', '#e8735f'][i % 3]; return `<rect x="${x.toFixed(1)}" y="${GROUND - 30}" width="30" height="30" rx="3" fill="${c}"/><rect x="${(x + 30).toFixed(1)}" y="${GROUND - 24}" width="24" height="24" rx="3" fill="#fff"/>${i % 2 ? `<rect x="${(x + 8).toFixed(1)}" y="${GROUND - 56}" width="26" height="26" rx="3" fill="#1f62b5" opacity=".7"/>` : ''}`; }).join('')}`;
-  const wind = (q) => [[20, 30], [44, 62], [10, 92]].map(([x, y], i) => `<path d="M${(x - ((q * 160 + i * 30) % 70)).toFixed(1)} ${y}h34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`).join('');
-  const X = 200;
-
-  // ================================================================ a part is missing
-  {
-    TOYCAR.missing = {
-      sizes: ['cell', 'cable', 'gear', 'none'], length: () => 4, cell: (s, w) => w.result[s],
-      draw({ size, q }) {
-        const run = Math.min(q, 4), current = size === 'gear' || size === 'none', d = size === 'none' ? 95 * run : 0;
-        return `${room(d)}${size === 'none' && q > 0 && q < 4 ? wind(q) : ''}${car(X, GROUND, { a: d / R, motor: size === 'gear' ? -9 * run : null, go: current && q > 0 ? run * 40 : null, out: size === 'none' ? null : size, off: !size })}`;
-      },
-    };
-  }
+  const { wire, lamp, cell } = MOTOR.kit, X = 200;
 
   // ================================================================ from current to turning
   {
@@ -63,28 +32,6 @@ const TOYCAR = {};
     };
   }
 
-  // ================================================================ from turning to driving
-  {
-    const HILL = [[-900, GROUND], [110, GROUND], [262, 132], [1300, 132]], S = 0.55, FROM = 938;
-    TOYCAR.gearbox = {
-      sizes: ['direct', 'geared'], length: () => 6, cell: (s, w) => w.result[s],
-      /** The way driven. Without gears the car is quick on the flat floor but gets stuck on the hill. */
-      way: (size, q) => (size === 'geared' ? 47.5 * Math.min(q, 6) : size === 'direct' ? (q < 1 ? 128 * q : 128 + 26 * Math.sin((clamp((q - 1) / 0.8) * TAU) / 4) - 20 * clamp((q - 2.2) / 0.8)) : 0),
-      draw({ size, q }) {
-        const d = this.way(size, q), at = (n) => track.at(HILL, FROM + d + n), b = at(REAR[0] * S), f = at(FRONT[0] * S), tilt = Math.atan2(f.y - b.y, f.x - b.x), on = size && q > 0 && q < 6;
-        return `${outside(true)}${earth()}<path d="M110 ${GROUND}L262 132H1300V${GROUND}z" fill="#6d452e"/>${line([[-900, GROUND + 2], [110, GROUND + 2], [262, 134], [1300, 134]], '#4c9a5b', 6)}${flag(336, 131, 1.5)}${car((b.x + f.x) / 2, (b.y + f.y) / 2, { s: S, tilt, a: d / (R * S), go: on ? q * 40 : null, off: !on, direct: size === 'direct' })}`;
-      },
-    };
-  }
-  TOYCAR.grip = {
-    sizes: ['ice', 'carpet'], length: () => 4, cell: (s, w) => w.result[s],
-    draw({ size, q }) {
-      const run = Math.min(q, 4), on = size && q > 0 && q < 4, d = size === 'carpet' ? 95 * run : size === 'ice' ? 5 * run : 0, a = size === 'ice' ? 6 * run : d / R, shift = (((-d % 40) + 40) % 40) - 40;
-      const floor = size === 'ice' ? `<path d="M-900 ${GROUND}H1300v26H-900z" fill="#bfe6f5"/><path d="M-900 ${GROUND + 2}H1300" stroke="#fff" stroke-width="4"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${(i * 90 - 30 - d).toFixed(1)} ${GROUND + 20}l24-12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`).join('')}` : `<path d="M-900 ${GROUND}H1300v26H-900z" fill="#2f8a5b"/><path d="M${(-880 + shift).toFixed(1)} ${GROUND + 1}H1300" stroke="#58b074" stroke-width="7" stroke-dasharray="4 6"/>${[...Array(12)].map((_, i) => `<path d="M${(i * 40 + shift - 20).toFixed(1)} ${GROUND + 20}l10-9 10 9" fill="none" stroke="#ffc93c" stroke-width="4"/>`).join('')}`;
-      return `${room(d)}${floor}${size === 'carpet' && on ? wind(q) : ''}${car(X, GROUND, { a, go: on ? q * 40 : null, off: !on })}${on ? COG.round(X + REAR[0], GROUND + REAR[1], R + 12, 1, 5) : ''}${on && size === 'carpet' ? `${arrow(X + REAR[0] + 14, GROUND + 13, Math.PI, 0.35, COL.short, 0.9)}${arrow(X + 60, GROUND - 158, 0, 0.6, COL.long, 0.9)}` : ''}`;
-    },
-  };
-
   // ================================================================ every day
   {
     const PICS = {
@@ -97,5 +44,4 @@ const TOYCAR = {};
     };
     TOYCAR.uses = { items: { racer: 'move', desk: 'light', toaster: 'heat', train: 'move', torch: 'light', stove: 'heat' }, kinds: ['move', 'light', 'heat'], draw: (k) => PICS[k]() };
   }
-  TOYCAR.notes = () => TOYCAR.missing.draw({ size: 'none', q: 2 });
 }

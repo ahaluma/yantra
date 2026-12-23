@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -136,12 +136,19 @@ test('belts: sizes, directions and the crane', () => {
   assert.ok(Math.abs(BELT.path(ws(1)).len - (200 + 20 * Math.PI)) < 1e-6);
   assert.ok(BELT.path(ws(cross.SIDE.crossed)).len > BELT.path(ws(1)).len);
 });
-test('gears and belts: words for everything and clean pictures', () => {
-  for (const s of ['gears', 'belt']) for (const p of Object.values(STATIONS[s]).flat()) {
+test('tackle: as many pieces of rope as pulleys share the load', () => {
+  for (const n of BOARDS) assert.equal(ROPE.tackle.force(n) * n, SIM.LOAD);
+  assert.deepEqual([2, 3, 4].map((n) => ROPE.tackle.outcome(n, TASKS.piano)), ['heavy', 'works', 'fit']);
+  // The pieces that carry are marked in yellow after the right answer
+  const { items, draw } = ROPE.count, n = { one: 1, two: 2, three: 3 };
+  for (const [k, v] of Object.entries(items)) assert.equal((draw(k, v).match(/stroke="#ffc93c" stroke-width="6"/g) || []).length, n[v], k);
+});
+test('gears, belts and ropes: words for everything and clean pictures', () => {
+  for (const s of ['gears', 'belt', 'rope']) for (const p of Object.values(STATIONS[s]).flat()) {
     const w = de.pages[p], e = { trial: TRIALS, watch: FILMS, sort: SORTS }[w.kind]?.[p];
     if (w.kind === 'trial') { for (const k of ['options', 'say', 'result']) same(e.sizes, Object.keys(w[k]), p); for (const size of [null, ...e.sizes]) for (let q = 0; q <= 7; q += 0.13) clean(e.draw({ size, q, w: de.scene }), `${p} ${size} ${q}`); }
     if (w.kind === 'watch') for (let q = 0; q <= e.T + 1; q += 0.13) clean(e.draw(q, { ...de.tags, ...w.tags }), `${p} ${q}`);
-    if (w.kind === 'sort') { same(Object.keys(e.items), Object.keys(w.items), p); same(e.kinds, Object.keys(w.kinds)); same(e.kinds, Object.keys(w.no)); for (const [k, v] of Object.entries(e.items)) { assert.ok(ICONS[v], v); for (let q = 0; q <= 4; q += 0.13) clean(e.draw(k, v, q), k); } }
+    if (w.kind === 'sort') { same(Object.keys(e.items), Object.keys(w.items), p); same(e.kinds, Object.keys(w.kinds)); if (!w.no.any) same(e.kinds, Object.keys(w.no)); for (const [k, v] of Object.entries(e.items)) { assert.ok(ICONS[v], v); for (let q = 0; q <= 4; q += 0.13) clean(e.draw(k, v, q), k); } }
     if (w.kind === 'notes') for (const k of Object.keys(w.swap)) assert.ok(ICONS[k], k);
   }
 });

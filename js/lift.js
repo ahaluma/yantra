@@ -13,12 +13,12 @@ const LIFT = {};
   const bricks = (x, y, w, h, col, dark) => { let d = ''; for (let r = 0, yy = y; yy < y + h - 1; r++, yy += 12) { d += `M${x} ${yy}h${w}`; for (let xx = x + (r % 2 ? 10 : 22); xx < x + w; xx += 24) d += `M${xx} ${yy}v${Math.min(12, y + h - yy)}`; } return `<path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${col}"/><path d="${d}" stroke="${dark}" stroke-width="1.500" fill="none"/>`; };
 
   /** Strength in bottles, with a mark for the strength that Mira has (can) or a stopwatch. */
-  LIFT.meter = ({ need, can, w, sec }) => {
+  LIFT.meter = ({ need, can, w, sec, clock = [358, 36] }) => {
     const h = (sec / 8) * TAU - TAU / 4;
     let m = word(14, 19, w.full, 'dark', 'start');
     for (let i = 0; i < SIM.LOAD; i++) m += bottle(14 + i * 18, 30, i < need);
     if (can) return `${m}<path d="M${14 + can * 18 - 2.5} 22V66" stroke="${COL.short}" stroke-width="4" stroke-linecap="round"/>${word(14 + can * 18 - 2, 80, w.can, 'dark')}`;
-    return `${m}<g transform="translate(358 36)"><path d="M-5-29h10v8h-10z" fill="${COL.ink}"/><circle r="23" fill="${COL.ink}"/><circle r="19" fill="#fff"/><path d="M0 0L0 -19A19 19 0 ${sec > 4 ? 1 : 0} 1 ${p2([19 * Math.cos(h), 19 * Math.sin(h)])}z" fill="#ffc93c"/>${sec >= 8 ? '<circle r="19" fill="#ffc93c"/>' : ''}${word(0, 6, Math.floor(sec + 0.001), 'clock')}</g>`;
+    return `${m}<g transform="translate(${clock.join(' ')})"><path d="M-5-29h10v8h-10z" fill="${COL.ink}"/><circle r="23" fill="${COL.ink}"/><circle r="19" fill="#fff"/><path d="M0 0L0 -19A19 19 0 ${sec > 4 ? 1 : 0} 1 ${p2([19 * Math.cos(h), 19 * Math.sin(h)])}z" fill="#ffc93c"/>${sec >= 8 ? '<circle r="19" fill="#ffc93c"/>' : ''}${word(0, 6, Math.floor(sec + 0.001), 'clock')}</g>`;
   };
 
   /** Seconds until the result can be told. */

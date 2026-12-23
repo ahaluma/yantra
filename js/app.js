@@ -6,6 +6,7 @@ const STATIONS = {
   crank: { daily: ['cart', 'step', 'tap', 'well'], lab: ['turned', 'winch', 'drum', 'far', 'roof'], hidden: ['spin', 'which', 'cranknotes'] },
   gears: { turn: ['mesh', 'row', 'ferris', 'ring'], size: ['teeth', 'driver', 'mill', 'between'], daily: ['clock', 'ways', 'gearnotes'] },
   belt: { turn: ['reach', 'cross', 'loop'], size: ['pulleys', 'hill', 'cogs', 'hoist'], daily: ['slip', 'links', 'beltnotes'] },
+  rope: { daily: ['branch', 'fixed', 'loose'], lab: ['strands', 'tackle', 'count', 'piano'], hidden: ['elevator', 'hooks', 'ropenotes'] },
 };
 const BOARDS = [1, 2, 3, 4];
 /** Pages with numbered boards, poles or seats. The bench draws them and knows how a try ends. */
@@ -14,14 +15,15 @@ const TASKS = {
   arm: { bench: LEVER.arm, boards: BOARDS }, tight: { bench: LEVER.arm, load: 'pumpkins', can: 5, space: 3.4, boards: [2, 3, 4] }, seesaw: { bench: LEVER.seesaw, boards: [1, 2, 3] },
   winch: { bench: CRANK.well, boards: BOARDS }, roof: { bench: CRANK.well, can: 5, space: 3.4, boards: [2, 3, 4] },
   ferris: { bench: GEARS.ferris, boards: [2, 3, 4] }, mill: { bench: GEARS.mill, can: 5, boards: [1, 2, 3] }, hoist: { bench: BELT.hoist, boards: [1, 2, 3] },
+  tackle: { bench: ROPE.tackle, boards: BOARDS }, piano: { bench: ROPE.tackle, load: 'piano', can: 5, space: 3.4, boards: [2, 3, 4] },
 };
 /** Experiments with two to four things to choose from. Without force the table only shows the result. */
 const TRIALS = { split: HIDDEN.split, jack: HIDDEN.jack, train: TRAIN.one, wagon: TRAIN.two, pivot: LEVER.pivot, nut: LEVER.nut, drum: CRANK.drum, far: CRANK.far,
   row: GEARS.row, teeth: GEARS.teeth, driver: GEARS.driver, between: GEARS.between, cross: BELT.cross, loop: BELT.loop, pulleys: BELT.pulleys, cogs: BELT.cogs };
 /** Pages that show a scene of another page again. */
-const FILMS = { compare: DAILY.box, changes: DAILY.stone, wedge: HIDDEN.wedge, spiral: HIDDEN.spiral, barrow: LEVER.barrow, turned: DAILY.well, spin: CRANK.spin, mesh: GEARS.mesh, ring: GEARS.ring, clock: GEARS.clock, reach: BELT.reach, slip: BELT.slip, ...DAILY };
-const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which, ways: GEARS.ways, links: BELT.links };
-const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }), gearnotes: GEARS.notes, beltnotes: BELT.notes };
+const FILMS = { compare: DAILY.box, changes: DAILY.stone, wedge: HIDDEN.wedge, spiral: HIDDEN.spiral, barrow: LEVER.barrow, turned: DAILY.well, spin: CRANK.spin, mesh: GEARS.mesh, ring: GEARS.ring, clock: GEARS.clock, reach: BELT.reach, slip: BELT.slip, fixed: ROPE.fixed, strands: DAILY.loose, elevator: ROPE.elevator, ...DAILY };
+const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which, ways: GEARS.ways, links: BELT.links, count: ROPE.count, hooks: ROPE.hooks };
+const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }), gearnotes: GEARS.notes, beltnotes: BELT.notes, ropenotes: ROPE.notes };
 
 if (typeof document !== 'undefined') {
   const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');

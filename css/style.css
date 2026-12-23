@@ -44,6 +44,10 @@ a.go, #bar a.go { background: var(--go); color: #22304a; border-color: #22304a }
 .short { --c: var(--short) } .long { --c: var(--long) }
 .choice .short, .choice .long { background: var(--c) }
 .choice [aria-pressed='true'] { opacity: 1; border-color: var(--go) }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.tall { flex-direction: column; gap: 4px; min-height: 76px }
+.small { font-size: 15px }
+.meter { display: block; width: min(100%, 160px); height: 16px; border-radius: 5px; background: linear-gradient(var(--short) 0 0) 0 / var(--n) 100% no-repeat color-mix(in srgb, var(--line) 18%, transparent) }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
 .slim { padding: 6px 4px; text-align: center }

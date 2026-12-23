@@ -7,6 +7,7 @@ const LIFT = {};
     bottles: [-13, -4, 5].map((x) => `<g transform="translate(${x} -31) scale(.62)">${bottle(0, 0, true)}</g>`).join('') + '<path d="M-19-23h38v11h-38z" fill="#d43f2a"/><path d="M-19-23h38v3h-38z" fill="#f0705a"/>',
     pumpkins: [[-9, 8], [9, 8], [0, 7]].map(([x, r], i) => `<g transform="translate(${x} ${i === 2 ? -30 : -20})"><ellipse rx="${r + 1}" ry="${r}" fill="#f08a24"/><ellipse rx="${r / 2.4}" ry="${r}" fill="#ffab4a"/><path d="M0-${r}v-4" stroke="#3f7a3a" stroke-width="3"/></g>`).join(''),
   };
+  LIFT.load = (k) => LOADS[k];
   /** The cart, wheels on (x, y). */
   const cart = (x, y, a, roll, load) => `<g transform="translate(${p2([x, y])}) rotate(${((a * 360) / TAU).toFixed(1)})">${LOADS[load]}<path d="M-20-13h40v5h-40z" fill="#2f7f86"/>${[-12, 12].map((wx) => `<g transform="translate(${wx} -5) rotate(${roll.toFixed(0)})"><circle r="5.500" fill="${COL.ink}"/><path d="M-3 0h6M0-3v6" stroke="#fff" stroke-width="1.600"/></g>`).join('')}</g>`;
   const bricks = (x, y, w, h, col, dark) => { let d = ''; for (let r = 0, yy = y; yy < y + h - 1; r++, yy += 12) { d += `M${x} ${yy}h${w}`; for (let xx = x + (r % 2 ? 10 : 22); xx < x + w; xx += 24) d += `M${xx} ${yy}v${Math.min(12, y + h - yy)}`; } return `<path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${col}"/><path d="${d}" stroke="${dark}" stroke-width="1.500" fill="none"/>`; };

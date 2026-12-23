@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, STATIONS, TASKS, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, STATIONS, TASKS, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, STATIONS, TASKS, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, STATIONS, TASKS, BOARDS, ICONS })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -37,6 +37,27 @@ test('both ways climb equally high: less strength goes with a longer way', () =>
 test('all pictures are clean at any time', () => {
   for (const [id, d] of Object.entries(DAILY)) for (let q = 0; q <= d.T + 1; q += 0.13) clean(d.draw(q, de.tags), `${id} ${q}`);
   for (const k of [{}, ...Object.values(TASKS)]) for (const board of [null, ...(k.boards || BOARDS)]) for (let q = 0; q <= 9; q += 0.31) clean(LIFT.draw({ ...k, board, q, w: de.scene }), `${board} ${q}`);
+});
+test('wedge and screw: strength times strokes or turns stays the same, and so does the result', () => {
+  for (const id of ['split', 'jack']) {
+    const e = HIDDEN[id], w = de.pages[id];
+    for (const k of ['options', 'say']) same(e.sizes, Object.keys(w[k]), id);
+    assert.ok(w.think.options[w.think.right], id);
+    for (const s of e.sizes) {
+      assert.ok(Math.abs(e.force[s] * e.count[s] - e.force[e.sizes[0]] * e.count[e.sizes[0]]) < 1e-9, s);
+      assert.match(w.say[s], new RegExp(`\\b${e.count[s]} (Mal|Schlägen|Drehungen)`), s);
+    }
+  }
+  const { split, jack } = HIDDEN;
+  for (const s of split.sizes) { assert.equal((split.WIDTH[s] * split.HIT * split.count[s]) / split.LEN, split.GAP, s); assert.ok(split.HIT * split.count[s] <= split.LEN, s); }
+  for (const s of jack.sizes) assert.equal(jack.PITCH[s] * jack.count[s], jack.RISE, s);
+});
+test('hidden ramps: words for everything and clean pictures', () => {
+  for (const id of ['wedge', 'spiral']) { const k = de.pages[id].think; assert.ok(k.options[k.right], id); for (let q = 0; q <= HIDDEN[id].T + 1; q += 0.13) clean(HIDDEN[id].draw(q, de.tags), `${id} ${q}`); }
+  for (const id of ['split', 'jack']) for (const size of [null, ...HIDDEN[id].sizes]) for (let q = 0; q <= 8; q += 0.13) clean(HIDDEN[id].draw({ size, q, w: { ...de.scene, count: 'x' } }), `${id} ${size} ${q}`);
+  const { items, kinds, draw } = HIDDEN.find, w = de.pages.find;
+  same(Object.keys(items), Object.keys(w.items)); same(kinds, Object.keys(w.kinds)); same(kinds, Object.keys(w.no));
+  for (const [k, kind] of Object.entries(items)) { assert.ok(kinds.includes(kind), k); clean(draw(k), k); }
 });
 test('every language has the keys of German, and every file the page names is there', () => {
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${at}${k}.`) : [at + k]));

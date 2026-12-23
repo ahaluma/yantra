@@ -19,6 +19,13 @@ const ICONS = {
   boards: '<path d="M2 20h20V6zM9 20v-5M15 20v-9"/>',
   strong: '<path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/>',
   yard: '<path d="M3 5h18v14H3zM3 10h18M3 14.500h18M9 5v5M15 10v4.500M9 14.500V19"/>',
+  ramp: '<path d="M2 20h20V8z"/>',
+  wedge: '<path d="M7 3h10l-5 18z"/>',
+  screw: '<path d="M7 3h10v4H7zM9.500 7v11l2.500 3 2.500-3V7M8 12l8-2M8 17l8-2"/>',
+  split: '<path d="M9 2h6l-3 11zM4 9v12h16V9M12 15v6"/>',
+  spiral: '<path d="M8 21V7l4-5 4 5v14zM6 13l12-3M6 19l12-3"/>',
+  jack: '<path d="M5 4h14M9.500 4v12h5V4M9 9l6-2M9 14l6-2M5 16h14l1 5H4z"/>',
+  find: '<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
   notes: '<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',
 };
 const icon = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;

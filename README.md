@@ -11,6 +11,11 @@ Die Startseite ist eine Karte: Ein Weg führt an allen Stationen vorbei. Jede St
 wenn das Kind Seiten schafft, und Mira steht dort, wo es zuletzt war. Jede Station öffnet sich mit einer eigenen Startseite: das Bild in Bewegung,
 eine kurze Erklärung und alle Seiten zum Aussuchen.
 
+## Für Eltern
+
+Unter der Karte führt ein Knopf zur Seite „Für Eltern“ (`#parents`): Alter, Einstieg, Begleiten, Beobachten, Genauigkeit und Datenschutz, dazu ein
+Satz zu jeder Station. Eine neue Station braucht dort einen Satz in `parents.learn` (`lang/de.js`). Teile des Textes stammen aus `complex-machines-for-kids`.
+
 ## Die schiefe Ebene
 
 | Teil | Seite | Was das Kind tut |

@@ -201,6 +201,7 @@ const ICONS = {
   muscles: '<path d="M4 20l11-13M13 5l3-2q4 1 4 5l-3 2z"/>',
   windpower: '<path d="M8 21V3M10 4q8 5 9 13h-9zM3 21h16"/>',
   motorpower: '<circle cx="12" cy="12" r="2"/><path d="M12 10q-5-6 0-8 5 2 0 8M14 13q7-1 6 4-4 3-6-4M10 13q-7-1-6 4 4 3 6-4"/>',
+  parents: '<circle cx="8" cy="6" r="3.500"/><circle cx="17.500" cy="10" r="2.500"/><path d="M2 21v-4q0-5 6-5 4 0 5.500 3M13.500 21v-2q0-4 4-4t4 4v2"/>',
   notes: '<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',
 };
 const icon = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;

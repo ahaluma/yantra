@@ -1,7 +1,7 @@
 # Yantra
 
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
-Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik**, **Magnete**, **das Spielauto**, **das Fahrrad** und **der Kran**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
+Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik**, **Magnete**, **das Spielauto**, **das Fahrrad**, **der Kran** und **das Boot**. Nur auf Deutsch, weitere Sprachen sind vorbereitet.
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
@@ -181,6 +181,20 @@ eine kurze Erklärung und alle Seiten zum Aussuchen.
 | Auf der Baustelle | Das Dach kommt aufs Haus | steuert den Kran in vier Schritten |
 | | Welcher Kran passt?, Das weißt du jetzt über Kräne | wählt zwischen Turm-, Auto- und Hafenkran und beobachtet einen Kran |
 
+## Das Boot
+
+| Teil | Seite | Was das Kind tut |
+| --- | --- | --- |
+| Warum schwimmt ein Boot? | Was schwimmt? | rät bei sechs Dingen, ob sie schwimmen |
+| | Knetkugel oder Knetboot? | formt dieselbe Knete zu Kugel, Wurst und Boot |
+| | Wie viel passt ins Boot? | lädt null bis sechs Kisten ein und sieht, wie tief das Boot liegt |
+| Wie fährt ein Boot? | So geht Rudern | sieht, dass Mira das Wasser nach hinten schiebt |
+| | Rudern, Segel oder Motor? | probiert drei Antriebe aus |
+| | So lenkt man ein Boot | dreht das Ruderblatt und schaut von oben zu |
+| Unterwegs auf dem Wasser | Sitzen oder stehen? | sucht den sicheren Platz im Boot |
+| | Ein Aufzug aus Wasser | fährt mit Mira durch eine Schleuse |
+| | Wer schiebt dieses Boot?, Das weißt du jetzt über Boote | erkennt Arme, Wind und Motor bei sechs Booten und beobachtet im Alltag |
+
 ## Physik
 
 Kraft wird in vollen Wasserflaschen gezählt. Der Wagen ist so schwer wie 12 Flaschen, und 12 lässt sich durch 1, 2, 3 und 4 teilen:
@@ -235,7 +249,7 @@ Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt tr
 ## Aufbau
 
 - `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik), `js/magnet.js` (Magnete), `js/toycar.js` (Elektromagnet, Spule und Ratespiel zum Spielauto), `js/realcar.js` (das Spielauto von innen, schräg von oben), `js/cycle.js` (Fahrrad) und `js/crane.js` (Kran) zeichnen, `js/app.js` zeigt die Seiten.
-- `js/map.js` zeichnet die Karte. `COVERS` enthält das Startbild jeder Station.
+- `js/boat.js` zeichnet das Boot. `js/map.js` zeichnet die Karte, das Boot liegt dort im See. `COVERS` enthält das Startbild jeder Station.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern und ein Startbild in `COVERS` (`js/map.js`). `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.

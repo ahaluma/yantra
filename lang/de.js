@@ -7,7 +7,7 @@ LANG.de = {
     begin: 'Losforschen', resume: 'Weiterforschen', done: 'geschafft', page: 'Seite {n} von {all}', pages: 'Seiten',
     force: 'Kraft', way: 'Weg', time: 'Zeit', metres: '{n} m', seconds: '{n} s', all: 'Alle Seiten', count: '{n} von {all} geschafft', observe: 'Beobachte …', other: 'Probier etwas anderes aus.',
   },
-  home: { title: 'Yantra', lead: 'Ein Labor zum Ausprobieren. Hier findest du heraus, wie einfache Maschinen dir helfen.' },
+  home: { title: 'Yantra', lead: 'Hier findest du heraus, wie Maschinen dir helfen. Such dir eine Station aus!' },
   parts: {
     ramp: { daily: 'Was ist einfacher?', lab: 'Was macht eine Rampe?', hidden: 'Versteckte Rampen: Keil und Schraube' },
     lever: { daily: 'Was ist einfacher?', lab: 'Was macht ein Hebel?', hidden: 'Versteckte Hebel' },

@@ -5,6 +5,12 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
+## Die Karte
+
+Die Startseite ist eine Karte: Ein Weg führt an allen Stationen vorbei. Jede Station hat ihr eigenes Startbild. Der Ring darum füllt sich,
+wenn das Kind Seiten schafft, und Mira steht dort, wo es zuletzt war. Jede Station öffnet sich mit einer eigenen Startseite: das Bild in Bewegung,
+eine kurze Erklärung und alle Seiten zum Aussuchen.
+
 ## Die schiefe Ebene
 
 | Teil | Seite | Was das Kind tut |
@@ -229,8 +235,9 @@ Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt tr
 ## Aufbau
 
 - `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik), `js/magnet.js` (Magnete), `js/toycar.js` (Elektromagnet, Spule und Ratespiel zum Spielauto), `js/realcar.js` (das Spielauto von innen, schräg von oben), `js/cycle.js` (Fahrrad) und `js/crane.js` (Kran) zeichnen, `js/app.js` zeigt die Seiten.
+- `js/map.js` zeichnet die Karte. `COVERS` enthält das Startbild jeder Station.
 - `lang/de.js` enthält alle Wörter. Eine neue Sprache ist eine Kopie mit denselben Schlüsseln und eine Zeile in `index.html`.
-- Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern. `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
+- Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern und ein Startbild in `COVERS` (`js/map.js`). `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.
 - Pro Seite lässt sich nur eine Sache einstellen.
 - Jede Station endet mit „Beobachte …“: Dinge, die das Kind im Alltag sehen oder hören kann, ohne Material und ohne Basteln.

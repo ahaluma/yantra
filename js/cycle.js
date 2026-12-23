@@ -168,5 +168,7 @@ const CYCLE = {};
     const SPOTS = { brakelever: [['brake', 'bars'], [236, 78], 5], chainring: [['pedals'], [188, 162], 3.4], saddlebolt: [['seat'], [172, 93], 5], bell: [['bell', 'bars'], [249, 64], 5.4], rearcog: [['rearcog', 'chain'], [133, 154], 5], axlenut: [['rearcog'], [128, 154], 9] };
     CYCLE.machines = { items: { brakelever: 'lever', chainring: 'cogwheel', saddlebolt: 'screw', bell: 'lever', rearcog: 'cogwheel', axlenut: 'screw' }, kinds: ['lever', 'cogwheel', 'screw'], draw: (k) => { const [see, f, z] = SPOTS[k]; return `${COG.wall()}${look(bike({ see, dim: 0.35, p: 0.5 }), f, z, 1)}`; } };
   }
+  /** Tashi rides along the road, for the start page of the station. */
+  CYCLE.roll = (q) => `${road(q * 70)}${small(130, GROUND + 3, 0.86, 0, { c: (q * 70) / (R * 0.86), p: (q * 70) / (R * 0.86) / CYCLE.ratio('normal') + 0.6, who: 'long', q })}`;
   CYCLE.notes = () => `${road(0)}${small(130, GROUND + 3, 0.86, 0, { p: 0.6 })}`;
 }

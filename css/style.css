@@ -25,9 +25,7 @@ body { display: grid; grid-template: minmax(200px, 42%) minmax(0, 1fr) auto / mi
 }
 h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0 }
 h1 { font: 800 clamp(27px, 4vw, 38px)/1.1 var(--title); text-wrap: balance; hyphens: auto }
-.home h1 { font-size: clamp(46px, 8vw, 72px); line-height: 1 }
 h2 { font: 800 21px/1.25 var(--title); margin-top: 4px; display: flex; gap: 8px; align-items: center }
-.home h2 { font-size: 30px }
 h3 { font: 800 19px/1.25 var(--title); margin-top: 8px }
 .lead { font-weight: 800 }
 .observe { list-style: none; display: grid; gap: 12px }
@@ -83,13 +81,6 @@ tr.on { background: var(--soft) }
 .swap { list-style: none; display: grid; gap: 8px }
 .swap li { display: flex; align-items: center; gap: 12px; font: 800 20px/1.25 var(--title) }
 .swap .ico { width: 44px; height: 44px; padding: 8px; border-radius: 12px; background: var(--go); color: #22304a }
-.station { display: grid; gap: 14px; padding-top: 18px; border-top: 2px solid var(--line) }
-.station h2 { margin: 0 }
-summary { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; list-style: none; font: 800 17px/1.25 var(--body) }
-summary::-webkit-details-marker { display: none }
-summary:focus-visible { outline: 4px solid #2b9fe0; outline-offset: 2px }
-summary small { margin-left: auto; font-size: 14px }
-[open] > summary .ico { transform: rotate(90deg) }
 .list { list-style: none }
 .list li + li { border-top: 1.5px solid color-mix(in srgb, var(--line) 30%, transparent) }
 .list a { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 0 }
@@ -101,3 +92,31 @@ text { font: 800 15px var(--body) }
 .dark { fill: #22304a; paint-order: stroke; stroke: #fff; stroke-opacity: .7; stroke-width: 3px; stroke-linejoin: round }
 .clock { fill: #22304a; font-size: 18px }
 @media (max-width: 340px) { .four button { font-size: 15px } }
+.count { display: flex; align-items: center; gap: 12px; font-size: 15px }
+.bar { flex: 1; max-width: 240px; height: 14px; border: 2px solid var(--line); border-radius: 9px; background: linear-gradient(var(--go) 0 0) 0 / var(--n) 100% no-repeat }
+/* The map fills the window. The picture area only keeps the button for reading aloud. It is always day on the map. */
+.home { display: block; --ink: #22304a }
+.home #stage { position: absolute; z-index: 2; top: 0; right: 0; overflow: visible }
+.home #scene { width: 0; height: 0; position: absolute }
+.home #read { inset: 10px 14px auto auto; translate: none }
+.home #panel { height: 100%; padding: 0; background: #98d28c; color: #22304a }
+.home #text { display: block; max-width: none }
+.home header { min-height: 90px; padding: 10px 16px 14px; background: linear-gradient(#6cc4e6, #e4f6f3) }
+.home h1 { font-size: 42px; line-height: 1.05 }
+.home header p { font-weight: 800; line-height: 1.3; text-wrap: balance }
+@media (max-width: 559px) { .home header { min-height: 116px } }
+#map { position: relative; overflow: hidden }
+#map ol { list-style: none }
+.land { position: absolute; inset: 0 }
+.place { position: absolute; width: var(--w); translate: -50% 0; display: grid; justify-items: center; gap: 3px; color: #22304a; -webkit-tap-highlight-color: transparent }
+.ring { display: grid; width: var(--d); height: var(--d); padding: 6px; border-radius: 50%; background: conic-gradient(#ffc93c var(--n), #fff 0); box-shadow: 0 0 0 2.5px #22304a, 0 5px 0 3px #22304a40; transition: scale .15s }
+.ring svg { width: 100%; height: 100%; border-radius: 50% }
+.place:hover .ring, .place:focus-visible .ring { scale: 1.05 }
+.place:focus-visible { outline: none }
+.place:focus-visible .ring { box-shadow: 0 0 0 2.5px #22304a, 0 0 0 7px #1f62b5 }
+.nr { position: absolute; left: calc(50% - var(--d) / 2 - 3px); top: -3px; display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid #22304a; border-radius: 50%; background: #fff; font: 800 15px/1 var(--body) }
+.nr.full { background: var(--go) }
+.nr .ico { width: 18px; height: 18px; stroke-width: 3.5 }
+.here { position: absolute; left: calc(50% + var(--d) * .2); top: calc(var(--d) * .48); width: calc(var(--d) * .32); height: calc(var(--d) * .56); filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff) }
+.name { position: relative; max-width: calc(100% - 4px); padding: 1px 9px 2px; border-radius: 10px; background: #fff; font: 800 clamp(13px, calc(var(--d) * .13), 19px)/1.15 var(--title); text-align: center; text-wrap: balance }
+@media (prefers-reduced-motion: reduce) { .ring { transition: none } }

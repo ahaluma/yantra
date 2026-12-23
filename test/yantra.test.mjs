@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -204,4 +204,17 @@ test('every language has the keys of German, and every file the page names is th
   for (const f of readdirSync(new URL('lang/', root))) { assert.ok(scripts.includes(`lang/${f}`), f); same(flat(LANG[f.slice(0, -3)]), flat(de), f); }
   for (const m of read('index.html').matchAll(/(?:src|href)="(.*?)"/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
   for (const m of read('css/style.css').matchAll(/url\('\.\.\/(.*?)'\)/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
+});
+test('map: every station has its own start picture and its own place', () => {
+  same(Object.keys(COVERS), Object.keys(STATIONS));
+  const seen = new Set();
+  for (const [s, c] of Object.entries(COVERS)) { seen.add(c.draw(c.still, de.scene)); clean(MAP.cover(s, de.scene), s); for (let q = 0; q <= c.T + 1.5; q += 0.13) clean(c.draw(q, de.scene), `${s} ${q}`); }
+  assert.equal(seen.size, Object.keys(STATIONS).length, 'no picture twice');
+  const n = seen.size;
+  for (const [w, h] of [[320, 480], [390, 660], [768, 900], [844, 280], [1280, 640], [1920, 960]]) {
+    const l = MAP.layout(n, w, h), { spots, size, cw, rh } = l;
+    clean(MAP.land(l), w); assert.ok(size >= 60, `${w}: big enough for a finger`); assert.equal(spots.length, n);
+    for (const p of spots) { assert.ok(p.x - size / 2 >= 0 && p.x + size / 2 <= w); assert.ok(p.y + size / 2 <= l.height); }
+    spots.slice(1).forEach((p, i) => assert.ok(Math.abs(p.x - spots[i].x) < 1e-6 ? Math.abs(p.y - spots[i].y - rh) < 1e-6 : Math.abs(Math.abs(p.x - spots[i].x) - cw) < 1e-6, 'the next station is next door'));
+  }
 });

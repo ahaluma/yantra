@@ -8,7 +8,7 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 ## Die Karte
 
 Die Startseite ist eine Karte: Ein Weg führt an allen Stationen vorbei. Jede Station hat ihr eigenes Startbild. Der Ring darum füllt sich,
-wenn das Kind Seiten schafft, und Mira steht dort, wo es zuletzt war. Jede Station öffnet sich mit einer eigenen Startseite: das Bild in Bewegung,
+wenn das Kind Seiten schafft, und das Mädchen steht dort, wo es zuletzt war. Jede Station öffnet sich mit einer eigenen Startseite: das Bild in Bewegung,
 eine kurze Erklärung und alle Seiten zum Aussuchen.
 
 ## Für Eltern
@@ -23,7 +23,7 @@ Satz zu jeder Station. Eine neue Station braucht dort einen Satz in `parents.lea
 | Was ist einfacher? | Fahrrad, Treppe, Berg, Paket | wählt zwischen kurzem, steilem und langem, flachem Weg und sieht dann beide zugleich |
 | Was macht eine Rampe? | Was ändert die Rampe? | vergleicht Weg, Zeit und Kraft mit und ohne Brett |
 | | Kurzes oder langes Brett? | zieht einen Wagen 1 Meter hoch: ohne Brett, mit 2, 3 und 4 Metern, und füllt eine Tabelle |
-| | Zu schwer für Mira? | löst eine Aufgabe, die ohne Rampe nicht geht |
+| | Zu schwer? | löst eine Aufgabe, die ohne Rampe nicht geht |
 | | Der enge Hof | findet das Brett, das passt und hilft |
 | | Die Holzeisenbahn | baut vier verschieden lange Auffahrten an eine Brücke |
 | | Der zweite Wagen | findet heraus, dass der schwerere Zug eine längere Auffahrt braucht |
@@ -42,7 +42,7 @@ Satz zu jeder Station. Eine neue Station braucht dort einen Satz in `parents.lea
 | Was macht ein Hebel? | Was ändert der Hebel? | vergleicht Weg, Zeit und Kraft mit und ohne Stange |
 | | Kurzer oder langer Hebel? | hebt eine Kiste mit 1, 2, 3 und 4 Metern und füllt eine Tabelle |
 | | Der Drehpunkt wandert | tauscht Kraft gegen Höhe und umgekehrt |
-| | Der Bär auf der Wippe | findet den Platz, an dem Tashi den schweren Bären hebt |
+| | Der Bär auf der Wippe | findet den Platz, an dem ein Kind den schweren Bären hebt |
 | | Die Mauer im Weg | findet den Hebel, der passt und hilft |
 | Versteckte Hebel | Schubkarre, Nussknacker | sucht den Drehpunkt am Ende statt in der Mitte |
 | | Wo ist der Drehpunkt? | findet ihn in sechs Dingen aus dem Alltag |
@@ -72,7 +72,7 @@ Satz zu jeder Station. Eine neue Station braucht dort einen Satz in `parents.lea
 | | Drei Räder im Dreieck | überlegt, warum sie klemmen |
 | Klein und groß | Zähne zählen | zählt die Runden bei 8, 16 und 24 Zähnen |
 | | Schnell oder leicht? | tauscht Kraft gegen Runden an der Kurbel |
-| | Der Stein ist zu schwer | findet das Zahnrad, mit dem Miras Kraft reicht |
+| | Der Stein ist zu schwer | findet das Zahnrad, mit dem die Kraft reicht |
 | | Das Rad in der Mitte | entdeckt, dass seine Größe egal ist |
 | Im Alltag | In der Uhr, Wohin dreht sich das Rad mit dem Stern?, Das hast du herausgefunden | wendet alles an und beobachtet im Alltag |
 
@@ -105,7 +105,7 @@ Satz zu jeder Station. Eine neue Station braucht dort einen Satz in `parents.lea
 
 | Teil | Seite | Was das Kind tut |
 | --- | --- | --- |
-| Wenn unsere Kraft nicht reicht | Wenn die Kraft nicht reicht | sieht, wie ein Motor weitermacht, wenn Mira müde ist |
+| Wenn unsere Kraft nicht reicht | Wenn die Kraft nicht reicht | sieht, wie ein Motor weitermacht, wenn das Kind müde ist |
 | | Was braucht ein Motor? | vergleicht Batterie und Steckdose |
 | | Muskeln, Batterie oder Steckdose? | ordnet sechs Dinge aus dem Alltag zu |
 | So arbeitet ein Motor | Der Stromkreis | probiert Lücke, geschlossenen Kreis und umgedrehte Batterie |
@@ -132,7 +132,7 @@ Satz zu jeder Station. Eine neue Station braucht dort einen Satz in `parents.lea
 | | Zwei Kolben und ein Schlauch | sieht, wie Wasser das Drücken weitergibt |
 | Klein hebt Groß | Dünner oder dicker Kolben? | vergleicht Kraft und Höhe bei drei Kolben |
 | | Warum wird es so leicht? | zählt vier Felder, auf die das Wasser gleich stark drückt |
-| | Mira hebt ein Auto | sieht einen Wagenheber mit sechs Pumpstößen |
+| | Ein Kind hebt ein Auto | sieht einen Wagenheber mit sechs Pumpstößen |
 | Hydraulik im Alltag | Der Bagger | lässt Öl oben oder unten in den Zylinder fließen |
 | | Öl oder Seil?, Was du jetzt über Hydraulik weißt | ordnet sechs Dinge zu und beobachtet Bagger und Müllauto |
 
@@ -196,11 +196,11 @@ Satz zu jeder Station. Eine neue Station braucht dort einen Satz in `parents.lea
 | | Wie viel Wasser schiebt das Boot weg? | wiegt Boot und übergelaufenes Wasser: beide sind gleich schwer |
 | | Das Wasser hilft beim Tragen | taucht einen Stein ein und sieht, wie viel das Wasser mitträgt |
 | | Wie viel passt ins Boot? | lädt null bis sechs Kisten ein und sieht, wie tief das Boot liegt |
-| Wie fährt ein Boot? | So geht Rudern | sieht, dass Mira das Wasser nach hinten schiebt |
+| Wie fährt ein Boot? | So geht Rudern | sieht, dass man das Wasser nach hinten schiebt |
 | | Rudern, Segel oder Motor? | probiert drei Antriebe aus |
 | | So lenkt man ein Boot | dreht das Ruderblatt und schaut von oben zu |
 | Unterwegs auf dem Wasser | Sitzen oder stehen? | sucht den sicheren Platz im Boot |
-| | Ein Aufzug aus Wasser | fährt mit Mira durch eine Schleuse |
+| | Ein Aufzug aus Wasser | fährt mit durch eine Schleuse |
 | | Wer schiebt dieses Boot?, Das weißt du jetzt über Boote | erkennt Arme, Wind und Motor bei sechs Booten und beobachtet im Alltag |
 
 ## Physik
@@ -217,7 +217,7 @@ Kraft wird in vollen Wasserflaschen gezählt. Der Wagen ist so schwer wie 12 Fla
 Der Wagen hat Räder, Reibung ist weggelassen, und er rollt immer gleich schnell. In der Physik bleibt die *Arbeit*
 (Kraft mal Weg) gleich. Darum sagen die Texte „weniger Kraft“ und nie „weniger Arbeit“.
 
-Der Hebel benutzt dieselben Zahlen: Die Kiste steht 1 Meter vom Drehpunkt, Miras Hand 1 bis 4 Meter. Die Hand legt 20, 40, 60
+Der Hebel benutzt dieselben Zahlen: Die Kiste steht 1 Meter vom Drehpunkt, die Hand 1 bis 4 Meter. Die Hand legt 20, 40, 60
 oder 80 cm zurück, die Kiste immer 20 cm. Das Gewicht der Stange ist weggelassen.
 
 Auch die Kurbel benutzt diese Zahlen: Die Rolle misst 10 cm von der Mitte bis zum Rand, die Kurbel 10 bis 40 cm. Der Eimer kommt
@@ -264,7 +264,9 @@ Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt tr
 - `js/boat.js` zeichnet das Boot. `js/map.js` zeichnet die Karte, das Boot liegt dort im See. `COVERS` enthält das Startbild jeder Station.
 - `lang/de.js`, `lang/en.js` und `lang/ne.js` enthalten alle Wörter. Die englischen Texte sind nicht Satz für Satz übersetzt, sondern auf Englisch neu geschrieben. Die Nepali-Texte hat eine KI geschrieben. Wer Nepali gut kann, darf sie gern verbessern, am einfachsten als [Issue](https://github.com/ahaluma/yantra/issues). Wo das Nepali-Wort unsicher ist, steht das englische in Klammern dahinter. Wer eine Seite ändert, ändert alle drei Dateien. Eine neue Sprache ist eine Datei mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern und ein Startbild in `COVERS` (`js/map.js`). `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
-- Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.
+- Das Mädchen ist immer rot, der Junge immer blau. Sie heißen Mia und Ben, auf Englisch Lucy und Tom, auf Nepali Mira und Tashi (`names` in `lang/`).
+- Wer den schweren und wer den leichten Weg nimmt, wird auf jeder Seite ausgelost, höchstens zweimal nacheinander gleich. `short` steht im Code für die Rolle mit dem kurzen, schweren Weg, `long` für die andere. Seiten, die eine Szene noch einmal zeigen, behalten die Rollen.
+- In den Texten stehen die Namen für den Fall, dass das Mädchen `short` spielt. Beim Tauschen setzt `cast()` den anderen Namen ein. Wörter, die sich mit dem Kind ändern, stehen in Klammern: `{sie|er}`. Das erste gilt ohne, das zweite mit Tausch.
 - Pro Seite lässt sich nur eine Sache einstellen.
 - Jede Station endet mit „Beobachte …“: Dinge, die das Kind im Alltag sehen oder hören kann, ohne Material und ohne Basteln.
 

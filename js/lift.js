@@ -12,7 +12,7 @@ const LIFT = {};
   const cart = (x, y, a, roll, load) => `<g transform="translate(${p2([x, y])}) rotate(${((a * 360) / TAU).toFixed(1)})">${LOADS[load]}<path d="M-20-13h40v5h-40z" fill="#2f7f86"/>${[-12, 12].map((wx) => `<g transform="translate(${wx} -5) rotate(${roll.toFixed(0)})"><circle r="5.500" fill="${COL.ink}"/><path d="M-3 0h6M0-3v6" stroke="#fff" stroke-width="1.600"/></g>`).join('')}</g>`;
   const bricks = (x, y, w, h, col, dark) => { let d = ''; for (let r = 0, yy = y; yy < y + h - 1; r++, yy += 12) { d += `M${x} ${yy}h${w}`; for (let xx = x + (r % 2 ? 10 : 22); xx < x + w; xx += 24) d += `M${xx} ${yy}v${Math.min(12, y + h - yy)}`; } return `<path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${col}"/><path d="${d}" stroke="${dark}" stroke-width="1.500" fill="none"/>`; };
 
-  /** Strength in bottles, with a mark for the strength that Mira has (can), a stopwatch (sec) or nothing. */
+  /** Strength in bottles, with a mark for the strength that the child has (can), a stopwatch (sec) or nothing. */
   LIFT.meter = ({ need, can, w, sec, all = SIM.LOAD, clock = [358, 36] }) => {
     const h = (sec / 8) * TAU - TAU / 4;
     let m = word(14, 19, w.full, 'dark', 'start');
@@ -35,7 +35,7 @@ const LIFT = {};
     else if (straight) P = [EDGE - 26, GROUND - M * k];
     else P = [foot[0] + run * k, GROUND - M * k - 3];
     const effort = started && out !== 'fit' ? (out === 'heavy' ? 1 : clamp(SIM.bottles(board) / 9)) : 0, busy = started && k < 1 && out !== 'fit';
-    // Mira pulls hand over hand: near the edge when there is no board
+    // The child pulls hand over hand: near the edge when there is no board
     const px = straight ? 338 : 372, tug = busy ? 5 * Math.sin(q * 5) : 0, lean = busy ? (straight ? 0.1 : -0.12 - 0.25 * effort) : 0;
     const hold = straight ? [EDGE - 26, TOP - 44] : [px - 24 + tug * 0.6, TOP - 34], hook = straight ? [P[0], P[1] - 32] : [P[0] + 20 * Math.cos(turn) + 10 * Math.sin(turn), P[1] + 20 * Math.sin(turn) - 10 * Math.cos(turn)];
     const rope = board && out !== 'fit' && k < 1 ? line([hook, hold], '#fff3cf', 3) : '';

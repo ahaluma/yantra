@@ -50,6 +50,16 @@ if (typeof document !== 'undefined') {
   const button = (act, value, label, ico, cls = '') => `<button data-act="${act}" data-value="${value}" class="${cls}">${ico ? icon(ico) : ''}<span>${label}</span></button>`;
   const say = (s) => `<p>${s}</p>`;
   const finish = () => store.add(id);
+  /** Pages that look at the same scene again: the children keep their parts. */
+  const AGAIN = { compare: 'box', changes: 'stone', turned: 'well', strands: 'loose' }, parts = {}, drawn = [];
+  /** Draws lots for who plays which part on this page, but never the same way more than twice running. */
+  const drawLots = () => {
+    CAST.both = !!page && ['pair', 'compare'].includes(words.kind) || ['wedge', 'fixed', 'hose'].includes(page);
+    if (!page) { CAST.flip = false; return; }
+    const [a, b] = drawn.slice(-2);
+    CAST.flip = AGAIN[page] in parts ? parts[AGAIN[page]] : drawn.length > 1 && a === b ? !a : Math.random() < 0.5;
+    parts[page] = CAST.flip; drawn.push(CAST.flip);
+  };
 
   // ---------------------------------------------------------------- the picture
   const paint = () => {
@@ -78,7 +88,9 @@ if (typeof document !== 'undefined') {
   }
 
   // ---------------------------------------------------------------- the words beside it
-  const bars = (d) => `<dl class="bars">${[['force', d.force], ['way', d.way], ['time', d.way]].map(([k, v]) => `<div><dt>${icon(k)}${t(`ui.${k}`)}</dt>${['short', 'long'].map((x) => `<dd class="${x}" style="--n:${(v[x] * 100).toFixed(0)}%"><i></i><span>${t(`names.${x}`)}</span></dd>`).join('')}</div>`).join('')}</dl>`;
+  /** The girl always comes first, so the answer is not always in the same place. */
+  const girlFirst = () => (CAST.flip ? ['long', 'short'] : ['short', 'long']);
+  const bars = (d) => `<dl class="bars">${[['force', d.force], ['way', d.way], ['time', d.way]].map(([k, v]) => `<div><dt>${icon(k)}${t(`ui.${k}`)}</dt>${girlFirst().map((x) => `<dd class="${x}" style="--n:${(v[x] * 100).toFixed(0)}%"><i></i><span>${t(`names.${x}`)}</span></dd>`).join('')}</div>`).join('')}</dl>`;
   const bottles = (n) => `<span class="bottles" role="img" aria-label="${n}">${'<i></i>'.repeat(n)}</span><b>${n}</b>`;
   /** Scenes that play by themselves when the page opens, and their length. */
   const film = () => FILMS[page].T + 0.6;
@@ -100,7 +112,7 @@ if (typeof document !== 'undefined') {
     },
     pair: () => {
       // While the children are on their way the question stays, with the child's guess
-      if (!S.over) return `${say(words.what)}<h2>${words.ask}</h2><div class="choice">${['short', 'long'].map((o) => `<button data-act="pick" data-value="${o}" class="${o}" ${S.pick ? 'disabled' : ''} aria-pressed="${S.pick === o}"><span>${words.options[o]}</span></button>`).join('')}</div>`;
+      if (!S.over) return `${say(words.what)}<h2>${words.ask}</h2><div class="choice">${girlFirst().map((o) => `<button data-act="pick" data-value="${o}" class="${o}" ${S.pick ? 'disabled' : ''} aria-pressed="${S.pick === o}"><span>${words.options[o]}</span></button>`).join('')}</div>`;
       return `<p class="lead">${words.say[S.pick]}</p>${bars(DAILY[page])}${say(words.why)}<div class="row">${button('replay', '', t('ui.again'), 'again')}</div>`;
     },
     compare: () => {
@@ -124,7 +136,7 @@ if (typeof document !== 'undefined') {
   };
   const pagesOf = (s) => Object.values(STATIONS[s]).flat().map((p) => `${s}-${p}`);
   const progress = (s) => { const done = store.get(), all = pagesOf(s), n = all.filter((x) => done.includes(x)).length; return { done, all: all.length, n, next: all.find((x) => !done.includes(x)) || all[0] }; };
-  /** The map: all stations along a way. A ring around each picture fills up, Mira stands where the child was last. */
+  /** The map: all stations along a way. A ring around each picture fills up, the girl stands where the child was last. */
   const map = () => {
     const names = Object.keys(STATIONS), box = $('panel'), head = box.clientWidth < 560 ? 116 : 90;
     const l = MAP.layout(names.length, box.clientWidth, box.clientHeight - head - 62), here = names.includes(store.get().at(-1)?.split('-')[0]) ? store.get().at(-1).split('-')[0] : names[0];
@@ -192,8 +204,10 @@ if (typeof document !== 'undefined') {
     const from = station;
     station = id ? id.split('-')[0] : Object.hasOwn(STATIONS, want) ? want : null;
     page = id?.split('-')[1]; words = id && t(`pages.${page}`);
+    drawLots(); words = id && t(`pages.${page}`);
     S = { seen: [], at: 0 }; clock = 0;
     document.body.className = station ? 'page' : sheet ? 'sheet' : 'home';
+    document.body.classList.toggle('flip', CAST.flip && CAST.both);
     document.title = station ? `${id ? words.name : t(`stations.${station}.name`)} · Yantra` : sheet ? `${t('parents.title')} · Yantra` : 'Yantra';
     show(); paint(); $('text').scrollTop = 0; $('panel').scrollTop = 0; $('stage').style.top = '';
     if (!station) $('panel').querySelector(`.place[href="#${from}"]`)?.scrollIntoView({ block: 'center' });

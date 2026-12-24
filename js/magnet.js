@@ -43,7 +43,7 @@ const MAGNET = {};
     MAGNET.poles = {
       sizes: Object.keys(ENDS), length: () => 3.4, cell: (s, w) => w.result[s],
       icon: (s) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ENDS[s].map((c, i) => `<path d="M${i ? 13.5 : 1} 7h9.500v10H${i ? 13.5 : 1}z" style="fill:${c};stroke:${COL.ink};stroke-width:1.500"/>`).join('')}</svg>`,
-      /** Right end of Mira's magnet and left end of the one on the wagon. */
+      /** Right end of the child's magnet and left end of the one on the wagon. */
       ends(size, q) {
         const hand = mix(122, 166, clamp(q / 1.4));
         return [hand, size === 'mixed' ? mix(FROM, 166, clamp((q - 1.2) / 0.6) ** 2) : FROM + 84 * (1 - Math.exp(-2.2 * Math.max(0, q - 0.9)))];
@@ -68,7 +68,7 @@ const MAGNET = {};
         const sheet = size === 'book' ? `<path d="M44 ${top}H356v${t}H44z" fill="#fff" ${OUT}/>${[1, 2, 3, 4, 5].map((i) => `<path d="M48 ${top + i * 8.6}H354" stroke="#c3ccdb" stroke-width="2"/>`).join('')}<path d="M40 ${top}H360M40 ${Y}H360" stroke="#7a4fa0" stroke-width="7" stroke-linecap="round"/><path d="M40 ${top}V${Y}" stroke="#7a4fa0" stroke-width="9"/>`
           : size === 'booklet' ? `<path d="M40 ${top}H360v${t}H40z" fill="#2f8a5b" ${OUT}/><path d="M46 ${top + 5}H358" stroke="#fff" stroke-width="3"/>` : `<path d="M40 ${top}H360v${t}H40z" fill="#fff" stroke="${IRON}" stroke-width="1.500"/>`;
         const block = (b) => `<path d="M${b} ${Y + 2}h44v${GROUND - Y - 2}h-44z" fill="${COL.wood}" stroke="${COL.woodDark}" stroke-width="3"/>`;
-        return `${COG.wall()}${block(30)}${block(326)}${sheet}${at(c, top, clip)}${line([[x - 46, 250], [x - 12, 170]], COL.short, 24)}${line([[x - 12, 170], [x - 4, 152]], COL.skin, 17)}${bar(x - 34, Y + 5, 68, 24, RED, WHITE)}${[-13, -4, 5].map((d) => line([[x + d, 152], [x + d, 143]], COL.skin, 8)).join('')}`;
+        return `${COG.wall()}${block(30)}${block(326)}${sheet}${at(c, top, clip)}${line([[x - 46, 250], [x - 12, 170]], CAST.shirt('short'), 24)}${line([[x - 12, 170], [x - 4, 152]], COL.skin, 17)}${bar(x - 34, Y + 5, 68, 24, RED, WHITE)}${[-13, -4, 5].map((d) => line([[x + d, 152], [x + d, 143]], COL.skin, 8)).join('')}`;
       },
     };
   }

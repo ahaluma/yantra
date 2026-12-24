@@ -124,14 +124,17 @@ if (typeof document !== 'undefined') {
   };
   const pagesOf = (s) => Object.values(STATIONS[s]).flat().map((p) => `${s}-${p}`);
   const progress = (s) => { const done = store.get(), all = pagesOf(s), n = all.filter((x) => done.includes(x)).length; return { done, all: all.length, n, next: all.find((x) => !done.includes(x)) || all[0] }; };
+  /** Links to the main site. The imprint and the privacy page stand there once for all games, in German only. */
+  const SITE = 'https://ahaluma.org/';
+  const legal = () => `<nav class="legal">${[[I18N.code === 'de' ? '' : `${I18N.code}/`, 'about'], ['impressum.html', 'imprint'], ['datenschutz.html', 'privacy']].map(([file, k]) => `<a href="${SITE}${file}">${t(`legal.${k}`)}</a>`).join('')}</nav>`;
   /** The map: all stations along a way. A ring around each picture fills up, Mira stands where the child was last. */
   const map = () => {
     const names = Object.keys(STATIONS), box = $('panel'), head = box.clientWidth < 560 ? 116 : 90;
-    const l = MAP.layout(names.length, box.clientWidth, box.clientHeight - head - 62), here = names.includes(store.get().at(-1)?.split('-')[0]) ? store.get().at(-1).split('-')[0] : names[0];
+    const l = MAP.layout(names.length, box.clientWidth, box.clientHeight - head - 96), here = names.includes(store.get().at(-1)?.split('-')[0]) ? store.get().at(-1).split('-')[0] : names[0];
     return `<header><h1>${t('home.title')}</h1><p>${t('home.lead')}</p></header><div id="map" style="height:${l.height.toFixed(0)}px;--d:${l.size.toFixed(0)}px;--w:${l.cw.toFixed(1)}px"><svg class="land" aria-hidden="true" width="100%" height="100%">${MAP.land(l)}</svg><ol>${names.map((s, i) => {
       const { n, all } = progress(s), { x, y } = l.spots[i];
       return `<li><a class="place" href="#${s}" style="left:${x.toFixed(1)}px;top:${(y - l.size / 2).toFixed(1)}px;--n:${((n / all) * 100).toFixed(0)}%" aria-label="${i + 1}. ${t(`stations.${s}.name`)}, ${t('ui.count', { n, all })}"><span class="ring">${MAP.cover(s, t('scene'))}</span><b class="nr ${n === all ? 'full' : ''}">${n === all ? icon('done') : i + 1}</b>${s === here ? `<svg class="here" viewBox="-20 -66 40 70" aria-hidden="true">${person(0, 0, 'short', { hands: [[-8, -26], [17, -52]] })}</svg>` : ''}<span class="name">${t(`stations.${s}.name`)}</span></a></li>`;
-    }).join('')}</ol></div><footer><a href="#parents">${icon('parents')}<span>${t('parents.title')}</span></a><label>${icon('language')}<select id="language" aria-label="${Object.values(LANG).map((l) => l.ui.language).join(', ')}">${Object.entries(LANG).map(([k, l]) => `<option value="${k}" lang="${k}"${k === I18N.code ? ' selected' : ''}>${l.ui.language}</option>`).join('')}</select></label></footer>`;
+    }).join('')}</ol></div><footer><a href="#parents">${icon('parents')}<span>${t('parents.title')}</span></a><label>${icon('language')}<select id="language" aria-label="${Object.values(LANG).map((l) => l.ui.language).join(', ')}">${Object.entries(LANG).map(([k, l]) => `<option value="${k}" lang="${k}"${k === I18N.code ? ' selected' : ''}>${l.ui.language}</option>`).join('')}</select></label>${legal()}</footer>`;
   };
   /** The page for parents: a letter without a picture, and what there is to discover at every station. */
   const parents = () => {
@@ -139,7 +142,7 @@ if (typeof document !== 'undefined') {
     const parts = w.parts.map(([title, ...text]) => `<h2>${title}</h2>${text.map((s) => say(s.replace(/\{(\w+)\}/g, (_, k) => vars[k]))).join('')}`);
     // Only a language that still needs readers who know it well has a note
     const [head, ...rest] = I18N.own('parents.note') || [], note = head ? `<div class="note"><h2>${head}</h2>${rest.map((s) => `<p>${s}</p>`).join('')}</div>` : '';
-    return `<h1>${w.title}</h1><p class="lead">${w.lead}</p>${note}${parts.slice(0, 3).join('')}<h2>${w.learnTitle}</h2><ul class="learn">${Object.keys(STATIONS).map((s) => `<li><a href="#${s}">${MAP.cover(s, t('scene'))}<span><b>${t(`stations.${s}.name`)}</b> ${w.learn[s]}</span></a></li>`).join('')}</ul>${parts.slice(3).join('')}`;
+    return `<h1>${w.title}</h1><p class="lead">${w.lead}</p>${note}${parts.slice(0, 3).join('')}<h2>${w.learnTitle}</h2><ul class="learn">${Object.keys(STATIONS).map((s) => `<li><a href="#${s}">${MAP.cover(s, t('scene'))}<span><b>${t(`stations.${s}.name`)}</b> ${w.learn[s]}</span></a></li>`).join('')}</ul>${parts.slice(3).join('')}${legal()}`;
   };
   /** The start page of one station: its picture, what it is about and all its pages. */
   const start = () => {
@@ -254,6 +257,8 @@ if (typeof document !== 'undefined') {
   $('panel').addEventListener('scroll', follow);
   addEventListener('hashchange', open);
   addEventListener('resize', () => { if (!station && !sheet) show(); });
+  // Offline after the first visit. Opened as a file there is no service worker
+  if (location.protocol.startsWith('http')) navigator.serviceWorker?.register('sw.js').catch(() => {});
   I18N.start();
   open();
 }

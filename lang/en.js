@@ -8,6 +8,7 @@ LANG.en = {
     force: 'Force', way: 'How far', time: 'Time', metres: '{n} m', seconds: '{n} s', all: 'All pages', count: '{n} of {all} done', observe: 'Look around you …', other: 'Try something else.',
   },
   names: { short: 'Mira', long: 'Tashi' },
+  legal: { about: 'About this site', imprint: 'Legal notice (German)', privacy: 'Privacy (German)' },
   home: { title: 'Yantra', lead: 'Find out how machines make hard jobs easy. Where do you want to start?' },
   // The page for parents. It speaks to grown-ups, so longer words are fine here.
   parents: {
@@ -21,7 +22,7 @@ LANG.en = {
       ['Looking around together', 'Every station ends with “Look around you …”: three things to spot at home or when you’re out and about. You don’t need any materials. It’s most fun when you look together.', 'Please stay close when your child is watching things near water, roads or running machines. Sockets are for looking at only. Keep small magnets and button batteries away from children: swallowing them can be deadly.'],
       ['How accurate is it?', 'The language is kept very simple, and formulas are left out on purpose. Force, for example, is counted in bottles of water. Most pages ignore friction, so real machines need a little more force than the ones in the pictures.', 'What matters is the trade behind it all: a ramp or a lever saves force, but you pay for it with a longer distance. In physics, the amount of work stays the same. That’s why you will read “less force” here, but never “less work”.'],
       ['Not a curriculum', 'I chose the topics myself. They don’t follow a school curriculum or belong to a particular year, and there is plenty that isn’t covered.', 'So Yantra doesn’t replace lessons. It’s here for discovering, trying things out and being amazed.'],
-      ['What is stored?', 'There is no sign-up and no advertising. Only the browser on this device remembers which pages your child has finished and which language you chose. If you clear the website data in your browser, the map starts from the beginning again.', 'The site is hosted on GitHub Pages. As with any website, the host can see technical data such as your IP address when you open it.'],
+      ['What is stored?', 'There is no sign-up and no advertising. Only the browser on this device remembers which pages your child has finished and which language you chose. If you clear the website data in your browser, the map starts from the beginning again.', 'The site is hosted by Cloudflare. As with any website, the host can see technical data such as your IP address when you open it.'],
     ],
     learnTitle: 'What your child will discover',
     learn: {

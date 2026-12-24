@@ -8,7 +8,7 @@ LANG.ne = {
     force: 'बल', way: 'दूरी', time: 'समय', metres: '{n} मि.', seconds: '{n} से.', all: 'सबै पाना', count: '{all} मध्ये {n} सकियो', observe: 'वरिपरि हेर …', other: 'अर्को रोजेर हेर।',
   },
   names: { short: 'मीरा', long: 'टासी' },
-  legal: { about: 'यस साइटको बारेमा', imprint: 'कानुनी जानकारी (जर्मन)', privacy: 'गोपनीयता (जर्मन)' },
+  legal: { about: 'Yantra को बारेमा', imprint: 'कानुनी जानकारी (जर्मन)', privacy: 'गोपनीयता (जर्मन)' },
   home: { title: 'Yantra', lead: 'यन्त्रले गाह्रो काम कसरी सजिलो बनाउँछ? एउटा ठाउँ रोजेर पत्ता लगाऊ!' },
   // The page for parents. It speaks to grown-ups, so longer words are fine here.
   parents: {

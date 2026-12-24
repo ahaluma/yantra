@@ -8,7 +8,7 @@ LANG.en = {
     force: 'Force', way: 'How far', time: 'Time', metres: '{n} m', seconds: '{n} s', all: 'All pages', count: '{n} of {all} done', observe: 'Look around you …', other: 'Try something else.',
   },
   names: { short: 'Lucy', long: 'Tom' },
-  legal: { about: 'About this site', imprint: 'Legal notice (German)', privacy: 'Privacy (German)' },
+  legal: { about: 'About Yantra', imprint: 'Legal notice (German)', privacy: 'Privacy (German)' },
   home: { title: 'Yantra', lead: 'Find out how machines make hard jobs easy. Where do you want to start?' },
   // The page for parents. It speaks to grown-ups, so longer words are fine here.
   parents: {

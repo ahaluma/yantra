@@ -136,9 +136,9 @@ if (typeof document !== 'undefined') {
   };
   const pagesOf = (s) => Object.values(STATIONS[s]).flat().map((p) => `${s}-${p}`);
   const progress = (s) => { const done = store.get(), all = pagesOf(s), n = all.filter((x) => done.includes(x)).length; return { done, all: all.length, n, next: all.find((x) => !done.includes(x)) || all[0] }; };
-  /** Links to the main site. The imprint and the privacy page stand there once for all games, in German only. */
+  /** Links to the main site: the page about Yantra in the chosen language, the imprint and the privacy page. The imprint and the privacy page stand there once for all games, in German only. */
   const SITE = 'https://ahaluma.org/';
-  const legal = () => `<nav class="legal">${[[I18N.code === 'de' ? '' : `${I18N.code}/`, 'about'], ['impressum.html', 'imprint'], ['datenschutz.html', 'privacy']].map(([file, k]) => `<a href="${SITE}${file}">${t(`legal.${k}`)}</a>`).join('')}</nav>`;
+  const legal = () => `<nav class="legal">${[[`${I18N.code === 'de' ? '' : `${I18N.code}/`}yantra/`, 'about'], ['impressum.html', 'imprint'], ['datenschutz.html', 'privacy']].map(([file, k]) => `<a href="${SITE}${file}">${t(`legal.${k}`)}</a>`).join('')}</nav>`;
   /** The map: all stations along a way. A ring around each picture fills up, the girl stands where the child was last. */
   const map = () => {
     const names = Object.keys(STATIONS), box = $('panel'), head = box.clientWidth < 560 ? 116 : 90;

@@ -202,7 +202,7 @@ test('gears, belts, ropes, power, hydraulics, magnets, toy car, bicycle, crane a
 test('every language has the keys of German, and every file the page names is there', () => {
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${at}${k}.`) : [at + k]));
   for (const f of readdirSync(new URL('lang/', root))) { assert.ok(scripts.includes(`lang/${f}`), f); same(flat(LANG[f.slice(0, -3)]).filter((k) => !k.startsWith('parents.note.')), flat(de), f); }
-  for (const m of read('index.html').matchAll(/(?:src|href)="(.*?)"/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
+  for (const m of read('index.html').matchAll(/(?:src|href)="(?!https:)(.*?)"/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
   for (const m of read('css/style.css').matchAll(/url\('\.\.\/(.*?)'\)/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
 });
 test('parents: something to discover at every station, and no gaps in the text', () => {
@@ -271,6 +271,15 @@ test('Nepali: the results say what the pictures show, and parents read who wrote
   for (const [p, w] of Object.entries(de.pages)) { assert.equal(ne[p].kind, w.kind, p); assert.equal(ne[p].think?.right, w.think?.right, p); for (const k of ['next', 'at']) if (w[k]) assert.deepEqual([...(ne[p][k].match(/\{\w+\}/g) || [])].sort(), [...(w[k].match(/\{\w+\}/g) || [])].sort(), p); }
   assert.match(LANG.ne.parents.note.join(' '), /AI.*github\.com\/ahaluma\/yantra\/issues/);
   assert.equal(LANG.de.parents.note, undefined);
+});
+test('the build has everything the page and offline use need', async () => {
+  await import('../build.mjs');
+  const site = new URL('_site/', root), sw = readFileSync(new URL('sw.js', site), 'utf8'), files = JSON.parse(sw.match(/FILES = (\[.*\])/)[1]);
+  assert.match(sw, /CACHE = 'yantra-[0-9a-f]{12}'/);
+  for (const f of files) assert.ok(existsSync(new URL(f, site)), f);
+  const used = [...read('index.html').matchAll(/(?:src|href)="(?!https:)(.*?)"/g), ...read('css/style.css').matchAll(/url\('\.\.\/(.*?)'\)/g)].map((m) => m[1]);
+  for (const f of ['./', ...used, ...JSON.parse(read('manifest.webmanifest')).icons.map((i) => i.src)]) assert.ok(files.includes(f), f);
+  assert.match(read('wrangler.jsonc'), /"name": "yantra"/);
 });
 test('children: names fit the language, both can play both parts, and every sentence follows', () => {
   assert.deepEqual(['de', 'en', 'ne'].map((l) => Object.values(LANG[l].names).join()), ['Mia,Ben', 'Lucy,Tom', 'मीरा,टासी']);

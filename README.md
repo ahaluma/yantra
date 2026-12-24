@@ -3,7 +3,7 @@
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
 Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik**, **Magnete**, **das Spielauto**, **das Fahrrad**, **der Kran** und **das Boot**. Auf Deutsch, Englisch und Nepali. Die Seite öffnet sich in der Sprache des Browsers, und auf der Karte kann man die Sprache wechseln.
 
-`index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
+Im Internet: https://yantra.ahaluma.org. Zum Entwickeln `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
 ## Die Karte
 
@@ -275,5 +275,12 @@ Ideen und Aufgaben stammen aus `complex-machines-for-kids` und `think-lab`. Schr
 
 ## Veröffentlichen
 
-`.github/workflows/pages.yml` testet und stellt `main` auf GitHub Pages. Dazu muss das Repository öffentlich sein und unter
-Settings > Pages als Source „GitHub Actions“ gewählt sein.
+Adresse: https://yantra.ahaluma.org. `.github/workflows/deploy.yml` testet jeden Pull Request. Nach jeder Änderung an `main` baut es die Seite
+mit `node build.mjs` in den Ordner `_site` und stellt sie auf Cloudflare Workers (`wrangler.jsonc`), wenn die Tests bestehen.
+
+- Unter Settings > Secrets and variables > Actions müssen `CLOUDFLARE_API_TOKEN` (Vorlage „Edit Cloudflare Workers“) und `CLOUDFLARE_ACCOUNT_ID` stehen.
+- Die Adresse wird einmal in Cloudflare eingetragen: Worker `yantra` > Settings > Domains & Routes. Unter Settings > Build darf kein Repository verbunden sein.
+- `sw.js` legt alle Dateien im Browser ab, damit Yantra nach dem ersten Besuch ohne Internet läuft. Eine neue Datei im Hauptordner braucht einen Eintrag in `SITE` (`build.mjs`).
+- Impressum und Datenschutzerklärung stehen auf ahaluma.org, einmal für alle Spiele.
+- `robots.txt`: Suche und KI-Antworten ja, Training von KI-Modellen nein.
+- `third-party-licenses.txt` nennt die Schriften und ihre Lizenzen.

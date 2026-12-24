@@ -12,12 +12,13 @@ const LIFT = {};
   const cart = (x, y, a, roll, load) => `<g transform="translate(${p2([x, y])}) rotate(${((a * 360) / TAU).toFixed(1)})">${LOADS[load]}<path d="M-20-13h40v5h-40z" fill="#2f7f86"/>${[-12, 12].map((wx) => `<g transform="translate(${wx} -5) rotate(${roll.toFixed(0)})"><circle r="5.500" fill="${COL.ink}"/><path d="M-3 0h6M0-3v6" stroke="#fff" stroke-width="1.600"/></g>`).join('')}</g>`;
   const bricks = (x, y, w, h, col, dark) => { let d = ''; for (let r = 0, yy = y; yy < y + h - 1; r++, yy += 12) { d += `M${x} ${yy}h${w}`; for (let xx = x + (r % 2 ? 10 : 22); xx < x + w; xx += 24) d += `M${xx} ${yy}v${Math.min(12, y + h - yy)}`; } return `<path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${col}"/><path d="${d}" stroke="${dark}" stroke-width="1.500" fill="none"/>`; };
 
-  /** Strength in bottles, with a mark for the strength that Mira has (can) or a stopwatch. */
-  LIFT.meter = ({ need, can, w, sec, clock = [358, 36] }) => {
+  /** Strength in bottles, with a mark for the strength that Mira has (can), a stopwatch (sec) or nothing. */
+  LIFT.meter = ({ need, can, w, sec, all = SIM.LOAD, clock = [358, 36] }) => {
     const h = (sec / 8) * TAU - TAU / 4;
     let m = word(14, 19, w.full, 'dark', 'start');
-    for (let i = 0; i < SIM.LOAD; i++) m += bottle(14 + i * 18, 30, i < need);
+    for (let i = 0; i < all; i++) m += bottle(14 + i * 18, 30, i < need);
     if (can) return `${m}<path d="M${14 + can * 18 - 2.5} 22V66" stroke="${COL.short}" stroke-width="4" stroke-linecap="round"/>${word(14 + can * 18 - 2, 80, w.can, 'dark')}`;
+    if (sec === undefined) return m;
     return `${m}<g transform="translate(${clock.join(' ')})"><path d="M-5-29h10v8h-10z" fill="${COL.ink}"/><circle r="23" fill="${COL.ink}"/><circle r="19" fill="#fff"/><path d="M0 0L0 -19A19 19 0 ${sec > 4 ? 1 : 0} 1 ${p2([19 * Math.cos(h), 19 * Math.sin(h)])}z" fill="#ffc93c"/>${sec >= 8 ? '<circle r="19" fill="#ffc93c"/>' : ''}${word(0, 6, Math.floor(sec + 0.001), 'clock')}</g>`;
   };
 

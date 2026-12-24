@@ -231,6 +231,18 @@ test('boat: what floats, how deep it lies and where it turns', () => {
   const most = (s) => Math.max(...Array.from({ length: 40 }, (_, i) => Math.abs(sitting.tilt(s, i / 9)))); assert.ok(most('middle') < most('edge') && most('middle') < most('stand') / 3);
   for (let q = 0; q <= 14; q += 0.05) { const a = lock.at(q), b = lock.at(q + 0.05); assert.ok(Math.min(a.low, a.high) < 1e-9, 'never both gates open'); assert.ok(b.y <= a.y + 1e-9); assert.ok(row(q + 0.05) >= row(q)); if (a.y !== b.y) assert.ok(a.low === 0 && a.high === 0, 'shut while the water rises'); }
 });
+test('boat: Archimedes’ principle holds in every picture and in every language', () => {
+  const { overflow: o, uplift: u } = BOAT, number = (s) => parseInt(s, 10);
+  for (const s of o.sizes) {
+    assert.ok(Math.abs(o.W * o.deep(o.N[s]) - o.JW * o.UP * o.N[s]) < 1e-9, 'as much water in the jug as the boat pushes away');
+    assert.equal(o.tilt(o.N[s], o.N[s], 3), 0, 'the scales are level'); assert.ok(o.tilt(o.N[s], o.N[s], 0) > 0);
+  }
+  assert.deepEqual([...u.sizes].map(u.need), [5, 4, 3]);
+  for (const l of ['de', 'en', 'ne']) {
+    for (const s of o.sizes) assert.equal(number(LANG[l].pages.overflow.result[s]), o.N[s], `${l} ${s}`);
+    for (const s of u.sizes) assert.equal(number(LANG[l].pages.uplift.result[s]), u.need(s), `${l} ${s}`);
+  }
+});
 test('English: the results say what the pictures show, and nothing is left in German', () => {
   const en = LANG.en.pages, number = (s) => parseInt(s, 10);
   const spin = { clockwise: 1, anticlockwise: -1, 'doesn’t move': 0 }, wie = { rechtsherum: 1, linksherum: -1, 'steht still': 0 };

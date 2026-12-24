@@ -192,6 +192,9 @@ Satz zu jeder Station. Eine neue Station braucht dort einen Satz in `parents.lea
 | --- | --- | --- |
 | Warum schwimmt ein Boot? | Was schwimmt? | rät bei sechs Dingen, ob sie schwimmen |
 | | Knetkugel oder Knetboot? | formt dieselbe Knete zu Kugel, Wurst und Boot |
+| | Archimedes in der Badewanne | sieht, dass ein Körper im Wasser Platz braucht |
+| | Wie viel Wasser schiebt das Boot weg? | wiegt Boot und übergelaufenes Wasser: beide sind gleich schwer |
+| | Das Wasser hilft beim Tragen | taucht einen Stein ein und sieht, wie viel das Wasser mitträgt |
 | | Wie viel passt ins Boot? | lädt null bis sechs Kisten ein und sieht, wie tief das Boot liegt |
 | Wie fährt ein Boot? | So geht Rudern | sieht, dass Mira das Wasser nach hinten schiebt |
 | | Rudern, Segel oder Motor? | probiert drei Antriebe aus |
@@ -234,6 +237,10 @@ die Ionen weggelassen.
 
 Bei der Hydraulik steht die Breite im Bild für die Fläche vom Kolben: doppelt so viel Fläche heißt halb so viel Kraft und halb so hoch. Die Texte sprechen darum nicht von „doppelt so breit“.
 Weggelassen sind die Ventile im Wagenheber, das Gewicht der Flüssigkeit und die Reibung.
+
+Archimedisches Prinzip: Das leere Boot wiegt so viel wie 1 Flasche Wasser, jeder Kürbis noch eine. Im Bild ist die Fläche unter Wasser
+genau so groß wie die Fläche im Krug. Das Gewicht des leeren Krugs ist weggelassen. Der Stein wiegt 5 Flaschen und braucht den Platz
+von 2 Flaschen. Die Geschichte mit der Badewanne ist eine Legende, darum steht dort „man erzählt sich“.
 
 Magnete haben überall ein rotes und ein weißes Ende (Nordpol und Südpol). Dass sie auch Nickel und Kobalt anziehen und manche
 Edelstähle nicht, sagen die Texte nicht.

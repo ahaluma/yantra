@@ -20,7 +20,16 @@ const I18N = {
   },
 };
 const lookup = (o, path) => path.split('.').reduce((v, k) => v?.[k], o);
+/** Gives the names to the children who play the parts, see CAST in draw.js. {she|he} holds the word for both cases. */
+function cast(v) {
+  if (Array.isArray(v)) return v.map(cast);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, cast(x)]));
+  if (typeof v !== 'string') return v;
+  const { short, long } = (LANG[I18N.code] ?? Object.values(LANG)[0]).names, s = v.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, a, b) => (CAST.flip ? b : a));
+  // A name may carry an s, as in „Mias Hand“, but it is not the start of another word
+  return CAST.flip ? s.replace(new RegExp(`(?<!\\p{L})(${short}|${long})(?![a-rt-z])`, 'gu'), (n) => (n === short ? long : short)) : s;
+}
 function t(path, vars) {
-  const v = lookup(LANG[I18N.code], path) ?? lookup(Object.values(LANG)[0], path);
+  const v = cast(lookup(LANG[I18N.code], path) ?? lookup(Object.values(LANG)[0], path));
   return typeof v === 'string' && vars ? v.replace(/\{(\w+)\}/g, (_, k) => vars[k]) : v;
 }

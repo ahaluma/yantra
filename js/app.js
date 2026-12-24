@@ -15,7 +15,7 @@ const STATIONS = {
   toycar: { look: ['peek', 'parts', 'missing'], turn: ['nail', 'flip', 'rotor'], drive: ['ninefold', 'gearbox', 'grip'], daily: ['uses', 'carnotes'] },
   cycle: { look: ['cycleparts', 'forceway'], ride: ['shift', 'freewheel', 'tyre'], safe: ['braking', 'balance'], daily: ['machines', 'bikenotes'] },
   crane: { look: ['cranepeek', 'moves'], strong: ['hoisting', 'strandtrial'], steady: ['counter', 'farout'], daily: ['mission', 'whichcrane', 'cranenotes'] },
-  boat: { float: ['swimsink', 'clay', 'cargo'], drive: ['rowing', 'drives', 'steer'], daily: ['sitting', 'shiplock', 'boatkinds', 'boatnotes'] },
+  boat: { float: ['swimsink', 'clay', 'bathtub', 'overflow', 'uplift', 'cargo'], drive: ['rowing', 'drives', 'steer'], daily: ['sitting', 'shiplock', 'boatkinds', 'boatnotes'] },
 };
 const BOARDS = [1, 2, 3, 4];
 /** Pages with numbered boards, poles or seats. The bench draws them and knows how a try ends. */
@@ -33,10 +33,10 @@ const TRIALS = { split: HIDDEN.split, jack: HIDDEN.jack, train: TRAIN.one, wagon
   poles: MAGNET.poles, through: MAGNET.through, missing: TOYCAR.missing, nail: TOYCAR.nail, flip: TOYCAR.flip, gearbox: TOYCAR.gearbox, grip: TOYCAR.grip, parts: TOYCAR.parts,
   cycleparts: CYCLE.parts, freewheel: CYCLE.freewheel, tyre: CYCLE.tyre, braking: CYCLE.braking, balance: CYCLE.balance,
   moves: CRANE.moves, strandtrial: CRANE.strands, counter: CRANE.counter, farout: CRANE.farout,
-  clay: BOAT.clay, cargo: BOAT.cargo, drives: BOAT.drives, steer: BOAT.steer, sitting: BOAT.sitting };
+  clay: BOAT.clay, overflow: BOAT.overflow, uplift: BOAT.uplift, cargo: BOAT.cargo, drives: BOAT.drives, steer: BOAT.steer, sitting: BOAT.sitting };
 /** Pages that show a scene of another page again. */
 const FILMS = { compare: DAILY.box, changes: DAILY.stone, wedge: HIDDEN.wedge, spiral: HIDDEN.spiral, barrow: LEVER.barrow, turned: DAILY.well, spin: CRANK.spin, mesh: GEARS.mesh, ring: GEARS.ring, clock: GEARS.clock, reach: BELT.reach, slip: BELT.slip, fixed: ROPE.fixed, strands: DAILY.loose, elevator: ROPE.elevator,
-  limit: MOTOR.limit, inside: MOTOR.inside, battery: MOTOR.battery, dynamo: POWER.dynamo, steam: POWER.steam, journey: POWER.journey, hose: HYDRO.hose, spots: HYDRO.spots, carjack: HYDRO.carjack, peek: TOYCAR.peek, rotor: TOYCAR.rotor, ninefold: TOYCAR.ninefold, forceway: CYCLE.path, cranepeek: CRANE.peek, hoisting: CRANE.hoisting, rowing: BOAT.rowing, shiplock: BOAT.lock, ...DAILY };
+  limit: MOTOR.limit, inside: MOTOR.inside, battery: MOTOR.battery, dynamo: POWER.dynamo, steam: POWER.steam, journey: POWER.journey, hose: HYDRO.hose, spots: HYDRO.spots, carjack: HYDRO.carjack, peek: TOYCAR.peek, rotor: TOYCAR.rotor, ninefold: TOYCAR.ninefold, forceway: CYCLE.path, cranepeek: CRANE.peek, hoisting: CRANE.hoisting, bathtub: BOAT.bathtub, rowing: BOAT.rowing, shiplock: BOAT.lock, ...DAILY };
 const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which, ways: GEARS.ways, links: BELT.links, count: ROPE.count, hooks: ROPE.hooks, plug: MOTOR.plug, makers: POWER.makers, turns: POWER.turns, fluids: HYDRO.fluids, attract: MAGNET.attract, hiding: MAGNET.hiding, uses: TOYCAR.uses, shift: CYCLE.shift, machines: CYCLE.machines, mission: CRANE.mission, whichcrane: CRANE.which, swimsink: BOAT.floats, boatkinds: BOAT.kinds };
 const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }), gearnotes: GEARS.notes, beltnotes: BELT.notes, ropenotes: ROPE.notes, motornotes: MOTOR.notes, powernotes: POWER.notes, hydronotes: HYDRO.notes, magnetnotes: MAGNET.notes, carnotes: TOYCAR.notes, bikenotes: CYCLE.notes, cranenotes: CRANE.notes, boatnotes: BOAT.notes };
 
@@ -50,6 +50,16 @@ if (typeof document !== 'undefined') {
   const button = (act, value, label, ico, cls = '') => `<button data-act="${act}" data-value="${value}" class="${cls}">${ico ? icon(ico) : ''}<span>${label}</span></button>`;
   const say = (s) => `<p>${s}</p>`;
   const finish = () => store.add(id);
+  /** Pages that look at the same scene again: the children keep their parts. */
+  const AGAIN = { compare: 'box', changes: 'stone', turned: 'well', strands: 'loose' }, parts = {}, drawn = [];
+  /** Draws lots for who plays which part on this page, but never the same way more than twice running. */
+  const drawLots = () => {
+    CAST.both = !!page && ['pair', 'compare'].includes(words.kind) || ['wedge', 'fixed', 'hose'].includes(page);
+    if (!page) { CAST.flip = false; return; }
+    const [a, b] = drawn.slice(-2);
+    CAST.flip = AGAIN[page] in parts ? parts[AGAIN[page]] : drawn.length > 1 && a === b ? !a : Math.random() < 0.5;
+    parts[page] = CAST.flip; drawn.push(CAST.flip);
+  };
 
   // ---------------------------------------------------------------- the picture
   const paint = () => {
@@ -78,7 +88,9 @@ if (typeof document !== 'undefined') {
   }
 
   // ---------------------------------------------------------------- the words beside it
-  const bars = (d) => `<dl class="bars">${[['force', d.force], ['way', d.way], ['time', d.way]].map(([k, v]) => `<div><dt>${icon(k)}${t(`ui.${k}`)}</dt>${['short', 'long'].map((x) => `<dd class="${x}" style="--n:${(v[x] * 100).toFixed(0)}%"><i></i><span>${t(`names.${x}`)}</span></dd>`).join('')}</div>`).join('')}</dl>`;
+  /** The girl always comes first, so the answer is not always in the same place. */
+  const girlFirst = () => (CAST.flip ? ['long', 'short'] : ['short', 'long']);
+  const bars = (d) => `<dl class="bars">${[['force', d.force], ['way', d.way], ['time', d.way]].map(([k, v]) => `<div><dt>${icon(k)}${t(`ui.${k}`)}</dt>${girlFirst().map((x) => `<dd class="${x}" style="--n:${(v[x] * 100).toFixed(0)}%"><i></i><span>${t(`names.${x}`)}</span></dd>`).join('')}</div>`).join('')}</dl>`;
   const bottles = (n) => `<span class="bottles" role="img" aria-label="${n}">${'<i></i>'.repeat(n)}</span><b>${n}</b>`;
   /** Scenes that play by themselves when the page opens, and their length. */
   const film = () => FILMS[page].T + 0.6;
@@ -100,7 +112,7 @@ if (typeof document !== 'undefined') {
     },
     pair: () => {
       // While the children are on their way the question stays, with the child's guess
-      if (!S.over) return `${say(words.what)}<h2>${words.ask}</h2><div class="choice">${['short', 'long'].map((o) => `<button data-act="pick" data-value="${o}" class="${o}" ${S.pick ? 'disabled' : ''} aria-pressed="${S.pick === o}"><span>${words.options[o]}</span></button>`).join('')}</div>`;
+      if (!S.over) return `${say(words.what)}<h2>${words.ask}</h2><div class="choice">${girlFirst().map((o) => `<button data-act="pick" data-value="${o}" class="${o}" ${S.pick ? 'disabled' : ''} aria-pressed="${S.pick === o}"><span>${words.options[o]}</span></button>`).join('')}</div>`;
       return `<p class="lead">${words.say[S.pick]}</p>${bars(DAILY[page])}${say(words.why)}<div class="row">${button('replay', '', t('ui.again'), 'again')}</div>`;
     },
     compare: () => {
@@ -127,7 +139,7 @@ if (typeof document !== 'undefined') {
   /** Links to the main site. The imprint and the privacy page stand there once for all games, in German only. */
   const SITE = 'https://ahaluma.org/';
   const legal = () => `<nav class="legal">${[[I18N.code === 'de' ? '' : `${I18N.code}/`, 'about'], ['impressum.html', 'imprint'], ['datenschutz.html', 'privacy']].map(([file, k]) => `<a href="${SITE}${file}">${t(`legal.${k}`)}</a>`).join('')}</nav>`;
-  /** The map: all stations along a way. A ring around each picture fills up, Mira stands where the child was last. */
+  /** The map: all stations along a way. A ring around each picture fills up, the girl stands where the child was last. */
   const map = () => {
     const names = Object.keys(STATIONS), box = $('panel'), head = box.clientWidth < 560 ? 116 : 90;
     const l = MAP.layout(names.length, box.clientWidth, box.clientHeight - head - 96), here = names.includes(store.get().at(-1)?.split('-')[0]) ? store.get().at(-1).split('-')[0] : names[0];
@@ -146,8 +158,8 @@ if (typeof document !== 'undefined') {
   };
   /** The start page of one station: its picture, what it is about and all its pages. */
   const start = () => {
-    const { done, all, n } = progress(station);
-    return `<h1>${t(`stations.${station}.name`)}</h1><p class="lead">${t(`stations.${station}.what`)}</p><p class="count"><span class="bar" style="--n:${((n / all) * 100).toFixed(0)}%"></span>${t('ui.count', { n, all })}</p>${Object.entries(STATIONS[station]).map(([k, list]) => `<h2>${t(`parts.${station}.${k}`)}</h2><ul class="list">${list.map((p) => `<li><a href="#${station}-${p}">${icon(p)}<span>${t(`pages.${p}.name`)}</span>${done.includes(`${station}-${p}`) ? `<em>${icon('done')}${t('ui.done')}</em>` : ''}</a></li>`).join('')}</ul>`).join('')}`;
+    const { done, all, n } = progress(station), [age, story] = t(`since.${station}`);
+    return `<h1>${t(`stations.${station}.name`)}</h1><p class="lead">${t(`stations.${station}.what`)}</p><section class="note"><h2>${icon('since')}<span>${t('since.title')}</span></h2><p class="lead">${age}</p><p>${story}</p></section><p class="count"><span class="bar" style="--n:${((n / all) * 100).toFixed(0)}%"></span>${t('ui.count', { n, all })}</p>${Object.entries(STATIONS[station]).map(([k, list]) => `<h2>${t(`parts.${station}.${k}`)}</h2><ul class="list">${list.map((p) => `<li><a href="#${station}-${p}">${icon(p)}<span>${t(`pages.${p}.name`)}</span>${done.includes(`${station}-${p}`) ? `<em>${icon('done')}${t('ui.done')}</em>` : ''}</a></li>`).join('')}</ul>`).join('')}`;
   };
 
   // ---------------------------------------------------------------- reading aloud
@@ -195,8 +207,10 @@ if (typeof document !== 'undefined') {
     const from = station;
     station = id ? id.split('-')[0] : Object.hasOwn(STATIONS, want) ? want : null;
     page = id?.split('-')[1]; words = id && t(`pages.${page}`);
+    drawLots(); words = id && t(`pages.${page}`);
     S = { seen: [], at: 0 }; clock = 0;
     document.body.className = station ? 'page' : sheet ? 'sheet' : 'home';
+    document.body.classList.toggle('flip', CAST.flip && CAST.both);
     document.title = station ? `${id ? words.name : t(`stations.${station}.name`)} · Yantra` : sheet ? `${t('parents.title')} · Yantra` : 'Yantra';
     show(); paint(); $('text').scrollTop = 0; $('panel').scrollTop = 0; $('stage').style.top = '';
     if (!station) $('panel').querySelector(`.place[href="#${from}"]`)?.scrollIntoView({ block: 'center' });

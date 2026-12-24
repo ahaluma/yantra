@@ -43,6 +43,7 @@ a.go, #bar a.go { background: var(--go); color: #22304a; border-color: #22304a }
 .row { display: flex; flex-wrap: wrap; gap: 10px }
 .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .choice button { min-height: 84px; font-size: 19px; color: #fff; border-color: transparent; text-align: center }
+.flip { --short: #1f62b5; --long: #d43f2a }
 .short { --c: var(--short) } .long { --c: var(--long) }
 .choice .short, .choice .long { background: var(--c) }
 .choice [aria-pressed='true'] { opacity: 1; border-color: var(--go) }
@@ -65,7 +66,7 @@ a.go, #bar a.go { background: var(--go); color: #22304a; border-color: #22304a }
 .dots i { flex: none; width: 8px; height: 8px; border-radius: 9px; border: 2px solid var(--line) }
 .dots .was { background: var(--line) }
 .dots .on { background: var(--go); width: 14px }
-/* Two bars for each question: red is Mira, blue is Tashi */
+/* Two bars for each question: red is the girl, blue is the boy */
 .bars { display: grid; gap: 10px }
 .bars > div { display: grid; grid-template-columns: 98px 1fr; gap: 3px 8px; align-items: center }
 .bars dt { grid-row: span 2; display: flex; align-items: center; gap: 7px; font-weight: 800; white-space: nowrap }

@@ -6,6 +6,8 @@ const p2 = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, k) => a + (b - a) * k;
 const line = (pts, col, w) => `<path d="M${pts.map(p2).join('L')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+/** How many letters wide a text is. Signs above and below a Nepali letter take no room. */
+const wide = (s) => s.replace(/\p{Mn}/gu, '').length;
 const word = (x, y, s, cls = '', anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${s}</text>`;
 
 const track = {

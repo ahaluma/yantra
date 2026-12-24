@@ -1,7 +1,7 @@
 # Yantra
 
 Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
-Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik**, **Magnete**, **das Spielauto**, **das Fahrrad**, **der Kran** und **das Boot**. Auf Deutsch und Englisch. Die Seite öffnet sich in der Sprache des Browsers, und auf der Karte kann man die Sprache wechseln.
+Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik**, **Magnete**, **das Spielauto**, **das Fahrrad**, **der Kran** und **das Boot**. Auf Deutsch, Englisch und Nepali. Die Seite öffnet sich in der Sprache des Browsers, und auf der Karte kann man die Sprache wechseln.
 
 `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.
 
@@ -255,7 +255,7 @@ Bei echten Keilen und Schrauben ist die Reibung groß. Die Reihenfolge stimmt tr
 
 - `js/sim.js` rechnet, `js/daily.js`, `js/lift.js`, `js/train.js` (Eisenbahn), `js/hidden.js` (Keil und Schraube), `js/lever.js` (Hebel), `js/crank.js` (Rad und Kurbel), `js/gears.js` (Zahnräder), `js/belt.js` (Kette und Riemen), `js/rope.js` (Rolle und Seil), `js/power.js` (Motor, Batterie, Dynamo und Kraftwerk), `js/hydro.js` (Hydraulik), `js/magnet.js` (Magnete), `js/toycar.js` (Elektromagnet, Spule und Ratespiel zum Spielauto), `js/realcar.js` (das Spielauto von innen, schräg von oben), `js/cycle.js` (Fahrrad) und `js/crane.js` (Kran) zeichnen, `js/app.js` zeigt die Seiten.
 - `js/boat.js` zeichnet das Boot. `js/map.js` zeichnet die Karte, das Boot liegt dort im See. `COVERS` enthält das Startbild jeder Station.
-- `lang/de.js` und `lang/en.js` enthalten alle Wörter. Die englischen Texte sind nicht Satz für Satz übersetzt, sondern auf Englisch neu geschrieben. Wer eine Seite ändert, ändert beide Dateien. Eine neue Sprache ist eine Datei mit denselben Schlüsseln und eine Zeile in `index.html`.
+- `lang/de.js`, `lang/en.js` und `lang/ne.js` enthalten alle Wörter. Die englischen Texte sind nicht Satz für Satz übersetzt, sondern auf Englisch neu geschrieben. Die Nepali-Texte hat eine KI geschrieben. Wer Nepali gut kann, darf sie gern verbessern, am einfachsten als [Issue](https://github.com/ahaluma/yantra/issues). Wo das Nepali-Wort unsicher ist, steht das englische in Klammern dahinter. Wer eine Seite ändert, ändert alle drei Dateien. Eine neue Sprache ist eine Datei mit denselben Schlüsseln und eine Zeile in `index.html`.
 - Eine neue Station ist ein Eintrag in `STATIONS` (`js/app.js`) mit ihren Seiten und Wörtern und ein Startbild in `COVERS` (`js/map.js`). `TASKS`, `TRIALS`, `FILMS`, `SORTS` und `NOTES` sagen, welche Zeichnung zu welcher Seite gehört.
 - Rot ist immer Mira und der kurze, steile Weg. Blau ist immer Tashi und der lange, flache Weg.
 - Pro Seite lässt sich nur eine Sache einstellen.

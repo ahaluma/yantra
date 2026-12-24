@@ -7,6 +7,7 @@ LANG.en = {
     begin: 'Start exploring', resume: 'Keep exploring', done: 'done', page: 'Page {n} of {all}', pages: 'Pages',
     force: 'Force', way: 'How far', time: 'Time', metres: '{n} m', seconds: '{n} s', all: 'All pages', count: '{n} of {all} done', observe: 'Look around you …', other: 'Try something else.',
   },
+  names: { short: 'Mira', long: 'Tashi' },
   home: { title: 'Yantra', lead: 'Find out how machines make hard jobs easy. Where do you want to start?' },
   // The page for parents. It speaks to grown-ups, so longer words are fine here.
   parents: {

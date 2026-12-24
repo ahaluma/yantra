@@ -78,7 +78,7 @@ if (typeof document !== 'undefined') {
   }
 
   // ---------------------------------------------------------------- the words beside it
-  const bars = (d) => `<dl class="bars">${[['force', d.force], ['way', d.way], ['time', d.way]].map(([k, v]) => `<div><dt>${icon(k)}${t(`ui.${k}`)}</dt>${['short', 'long'].map((x) => `<dd class="${x}" style="--n:${(v[x] * 100).toFixed(0)}%"><i></i><span>${x === 'short' ? 'Mira' : 'Tashi'}</span></dd>`).join('')}</div>`).join('')}</dl>`;
+  const bars = (d) => `<dl class="bars">${[['force', d.force], ['way', d.way], ['time', d.way]].map(([k, v]) => `<div><dt>${icon(k)}${t(`ui.${k}`)}</dt>${['short', 'long'].map((x) => `<dd class="${x}" style="--n:${(v[x] * 100).toFixed(0)}%"><i></i><span>${t(`names.${x}`)}</span></dd>`).join('')}</div>`).join('')}</dl>`;
   const bottles = (n) => `<span class="bottles" role="img" aria-label="${n}">${'<i></i>'.repeat(n)}</span><b>${n}</b>`;
   /** Scenes that play by themselves when the page opens, and their length. */
   const film = () => FILMS[page].T + 0.6;
@@ -131,13 +131,15 @@ if (typeof document !== 'undefined') {
     return `<header><h1>${t('home.title')}</h1><p>${t('home.lead')}</p></header><div id="map" style="height:${l.height.toFixed(0)}px;--d:${l.size.toFixed(0)}px;--w:${l.cw.toFixed(1)}px"><svg class="land" aria-hidden="true" width="100%" height="100%">${MAP.land(l)}</svg><ol>${names.map((s, i) => {
       const { n, all } = progress(s), { x, y } = l.spots[i];
       return `<li><a class="place" href="#${s}" style="left:${x.toFixed(1)}px;top:${(y - l.size / 2).toFixed(1)}px;--n:${((n / all) * 100).toFixed(0)}%" aria-label="${i + 1}. ${t(`stations.${s}.name`)}, ${t('ui.count', { n, all })}"><span class="ring">${MAP.cover(s, t('scene'))}</span><b class="nr ${n === all ? 'full' : ''}">${n === all ? icon('done') : i + 1}</b>${s === here ? `<svg class="here" viewBox="-20 -66 40 70" aria-hidden="true">${person(0, 0, 'short', { hands: [[-8, -26], [17, -52]] })}</svg>` : ''}<span class="name">${t(`stations.${s}.name`)}</span></a></li>`;
-    }).join('')}</ol></div><footer><a href="#parents">${icon('parents')}<span>${t('parents.title')}</span></a><button data-act="language" data-value="" lang="${I18N.other()}">${icon('language')}<span>${LANG[I18N.other()].ui.language}</span></button></footer>`;
+    }).join('')}</ol></div><footer><a href="#parents">${icon('parents')}<span>${t('parents.title')}</span></a><label>${icon('language')}<select id="language" aria-label="${Object.values(LANG).map((l) => l.ui.language).join(', ')}">${Object.entries(LANG).map(([k, l]) => `<option value="${k}" lang="${k}"${k === I18N.code ? ' selected' : ''}>${l.ui.language}</option>`).join('')}</select></label></footer>`;
   };
   /** The page for parents: a letter without a picture, and what there is to discover at every station. */
   const parents = () => {
     const w = t('parents'), vars = { stations: Object.keys(STATIONS).length, pages: order.length };
     const parts = w.parts.map(([title, ...text]) => `<h2>${title}</h2>${text.map((s) => say(s.replace(/\{(\w+)\}/g, (_, k) => vars[k]))).join('')}`);
-    return `<h1>${w.title}</h1><p class="lead">${w.lead}</p>${parts.slice(0, 3).join('')}<h2>${w.learnTitle}</h2><ul class="learn">${Object.keys(STATIONS).map((s) => `<li><a href="#${s}">${MAP.cover(s, t('scene'))}<span><b>${t(`stations.${s}.name`)}</b> ${w.learn[s]}</span></a></li>`).join('')}</ul>${parts.slice(3).join('')}`;
+    // Only a language that still needs readers who know it well has a note
+    const [head, ...rest] = I18N.own('parents.note') || [], note = head ? `<div class="note"><h2>${head}</h2>${rest.map((s) => `<p>${s}</p>`).join('')}</div>` : '';
+    return `<h1>${w.title}</h1><p class="lead">${w.lead}</p>${note}${parts.slice(0, 3).join('')}<h2>${w.learnTitle}</h2><ul class="learn">${Object.keys(STATIONS).map((s) => `<li><a href="#${s}">${MAP.cover(s, t('scene'))}<span><b>${t(`stations.${s}.name`)}</b> ${w.learn[s]}</span></a></li>`).join('')}</ul>${parts.slice(3).join('')}`;
   };
   /** The start page of one station: its picture, what it is about and all its pages. */
   const start = () => {
@@ -148,11 +150,17 @@ if (typeof document !== 'undefined') {
   // ---------------------------------------------------------------- reading aloud
   const voice = window.speechSynthesis;
   let reading = false;
+  /** The voice for this language. A Hindi voice can read Nepali as well, both use the same letters. A device that does not list its voices gets the benefit of the doubt. */
+  const speaker = () => {
+    const all = voice?.getVoices() || [], find = (code) => all.find((v) => v.lang.toLowerCase().startsWith(code));
+    return all.length ? find(I18N.code) || (I18N.code === 'ne' && find('hi')) || null : voice && { lang: I18N.code };
+  };
   const hush = () => { reading = false; voice?.cancel(); };
   function read() {
     if (reading) { hush(); return bar(); }
-    const u = new SpeechSynthesisUtterance([...$('text').querySelectorAll('h1,h2,h3,p,#map .name,#panel li:not(#map li),button')].filter((e) => !e.matches('[data-act="replay"]')).map((e) => e.innerText.trim().replace(/([^.!?…:])$/, '$1.')).join(' '));
-    u.lang = I18N.code; u.rate = 0.9;
+    const u = new SpeechSynthesisUtterance([...$('text').querySelectorAll('h1,h2,h3,p,#map .name,#panel li:not(#map li),button')].filter((e) => !e.matches('[data-act="replay"]')).map((e) => e.innerText.trim().replace(/([^.!?…:।])$/, '$1.')).join(' '));
+    const who = speaker(); u.lang = who.lang; if (who.name) u.voice = who;
+    u.rate = 0.9;
     u.onend = u.onerror = () => { reading = false; bar(); };
     reading = true; voice.cancel(); voice.speak(u); bar();
   }
@@ -161,7 +169,7 @@ if (typeof document !== 'undefined') {
   function bar() {
     const i = order.indexOf(id);
     $('bar').hidden = !station && !sheet;
-    $('read').hidden = !voice;
+    $('read').hidden = !speaker();
     $('read').innerHTML = `${icon(reading ? 'stop' : 'read')}<span>${t(reading ? 'ui.stop' : 'ui.read')}</span>`;
     const link = (to, k, cls = '') => `<a href="#${to}" class="${cls}">${k === 'next' ? '' : icon(ICONS[k] ? k : 'go')}<span>${t(`ui.${k}`)}</span>${k === 'next' ? icon(k) : ''}</a>`;
     if (sheet) { $('bar').innerHTML = `${link('', 'home')}${link('', 'back')}`; return; }
@@ -197,7 +205,6 @@ if (typeof document !== 'undefined') {
   const ACTS = {
     pick(v) { S.pick = v; S.over = false; run(film(), () => { S.over = true; finish(); show(); $('panel').scrollTop = 0; }); },
     replay() { run(film()); },
-    language() { I18N.swap(); },
     answer(v) { const [k, o] = v.split('/'); S[k] = o; if (Object.keys(words.items).every((x) => S[x] === goal(x))) finish(); },
     board(v) {
       const b = +v, limits = TASKS[page], { bench } = limits;
@@ -236,7 +243,12 @@ if (typeof document !== 'undefined') {
     ACTS[act](value);
     if (act !== 'replay') show({ act, value });
   });
+  $('panel').addEventListener('change', (e) => {
+    if (e.target.id !== 'language') return;
+    hush(); I18N.choose(e.target.value); show(); $('language').focus({ preventScroll: true });
+  });
   $('read').addEventListener('click', read);
+  voice?.addEventListener?.('voiceschanged', bar);
   // Without a picture the button for reading aloud scrolls away with the page
   const follow = () => { $('stage').style.top = station ? '' : `${-$('panel').scrollTop}px`; };
   $('panel').addEventListener('scroll', follow);

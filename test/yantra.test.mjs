@@ -201,7 +201,7 @@ test('gears, belts, ropes, power, hydraulics, magnets, toy car, bicycle, crane a
 });
 test('every language has the keys of German, and every file the page names is there', () => {
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${at}${k}.`) : [at + k]));
-  for (const f of readdirSync(new URL('lang/', root))) { assert.ok(scripts.includes(`lang/${f}`), f); same(flat(LANG[f.slice(0, -3)]), flat(de), f); }
+  for (const f of readdirSync(new URL('lang/', root))) { assert.ok(scripts.includes(`lang/${f}`), f); same(flat(LANG[f.slice(0, -3)]).filter((k) => !k.startsWith('parents.note.')), flat(de), f); }
   for (const m of read('index.html').matchAll(/(?:src|href)="(.*?)"/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
   for (const m of read('css/style.css').matchAll(/url\('\.\.\/(.*?)'\)/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
 });
@@ -245,4 +245,18 @@ test('English: the results say what the pictures show, and nothing is left in Ge
   assert.doesNotMatch(read('lang/en.js'), /[äöüßÄÖÜ„]|\b(und|der|die|das|nicht|mit)\b/);
   // An apostrophe is a curly one, so that no text ends early
   assert.doesNotMatch(JSON.stringify(LANG.en), /[a-z]'[a-z]/);
+});
+test('Nepali: the results say what the pictures show, and parents read who wrote the words', () => {
+  const ne = LANG.ne.pages, number = (s) => parseInt(s, 10);
+  const spin = { 'घडीजस्तै': 1, 'घडीको उल्टो': -1, 'चल्दैन': 0 }, wie = { rechtsherum: 1, linksherum: -1, 'steht still': 0 };
+  for (const p of ['row', 'cross', 'loop', 'circuit']) for (const [k, v] of Object.entries(de.pages[p].result)) { assert.ok(ne[p].result[k] in spin, `${p} ${k}`); assert.equal(spin[ne[p].result[k]], wie[v], `${p} ${k}`); }
+  for (const p of ['teeth', 'driver', 'between', 'pulleys', 'width']) for (const [k, v] of Object.entries(de.pages[p].result)) assert.equal(number(ne[p].result[k]), number(v), `${p} ${k}`);
+  for (const p of ['arm', 'winch']) for (const [k, v] of Object.entries(de.pages[p].way)) assert.equal(number(ne[p].way[k]), number(v), `${p} ${k}`);
+  for (const s of CRANE.counter.sizes) assert.equal(ne.counter.result[s] === 'ढल्दैन', CRANE.stays(CRANE.counter.WEIGHTS[s], CRANE.counter.LOAD, 1), s);
+  for (const s of CRANE.farout.sizes) assert.equal(ne.farout.result[s] === 'ढल्दैन', CRANE.stays(2, CRANE.farout.LOAD, CRANE.farout.OUT[s]), s);
+  for (const s of BOAT.clay.sizes) assert.equal(ne.clay.result[s] === 'तैरिन्छ', BOAT.clay.floats(s), s);
+  for (const s of BOAT.cargo.sizes) assert.equal(ne.cargo.result[s] === 'डुब्छ', BOAT.cargo.deep(BOAT.cargo.N[s]) > BOAT.cargo.HULL, s);
+  for (const [p, w] of Object.entries(de.pages)) { assert.equal(ne[p].kind, w.kind, p); assert.equal(ne[p].think?.right, w.think?.right, p); for (const k of ['next', 'at']) if (w[k]) assert.deepEqual([...(ne[p][k].match(/\{\w+\}/g) || [])].sort(), [...(w[k].match(/\{\w+\}/g) || [])].sort(), p); }
+  assert.match(LANG.ne.parents.note.join(' '), /AI.*github\.com\/ahaluma\/yantra\/issues/);
+  assert.equal(LANG.de.parents.note, undefined);
 });

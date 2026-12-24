@@ -12,7 +12,9 @@
 html, body { height: 100%; margin: 0 }
 /* Upright: picture, words, bar. Sideways and on computers the picture stands beside the words. */
 body { display: grid; grid-template: minmax(200px, 42%) minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--bg); color: var(--ink); font: 500 18px/1.5 var(--body) }
-:root:lang(ne) body { line-height: 1.75 }
+/* Nepali letters carry signs above and below, so lines need more room */
+:root:lang(ne) :is(body, .lead, .home header p, .learn a) { line-height: 1.7 }
+:root:lang(ne) :is(h1, h2, h3, button, a, th, .name, .learn b) { line-height: 1.45 }
 #stage { position: relative; overflow: hidden; background: #6cc4e6 }
 #scene { width: 100%; height: 100%; display: block }
 #panel { overflow-y: auto; padding: 18px max(5vw, 16px) 28px }
@@ -107,12 +109,20 @@ text { font: 800 15px var(--body) }
 @media (max-width: 559px) { .home header { min-height: 116px } }
 #map { position: relative; overflow: hidden }
 .home footer { display: flex; justify-content: center; gap: 12px; padding: 6px 16px; background: #79c2a4 }
-.home footer a, .home footer button { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 4px 16px; border: 2.5px solid #22304a; border-radius: 14px; background: #fff; color: #22304a }
+.home footer a, .home footer label { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 4px 16px; border: 2.5px solid #22304a; border-radius: 14px; background: #fff; color: #22304a }
+/* The list lies over the whole field, so that a tap on the globe opens it too */
+.home footer label { position: relative; padding: 0; font: 800 17px/1.25 var(--body) }
+.home footer label .ico { position: absolute; left: 14px; pointer-events: none }
+.home footer select { min-height: 45px; padding: 0 14px 0 48px; border: 0; border-radius: 11px; background: none; color: inherit; font: inherit; cursor: pointer }
+.home footer select:focus-visible { outline: 4px solid #2b9fe0; outline-offset: 2px }
 /* The page for parents: only words, in one column */
 .sheet { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) }
 .sheet #panel { padding-top: 14px }
 .sheet h1 { margin: 0 130px 8px 0 }
 .sheet h2 { margin-top: 18px }
+.note { display: grid; gap: 8px; padding: 14px 16px; border: 2.5px solid var(--line); border-radius: 14px; background: var(--soft) }
+.sheet .note h2 { margin-top: 0 }
+.sheet .note a { text-decoration: underline }
 .learn { list-style: none; display: grid; gap: 10px }
 .learn a { display: flex; align-items: center; gap: 14px; font-weight: 500; line-height: 1.4 }
 .learn b { display: block; font: 800 18px/1.3 var(--title) }

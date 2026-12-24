@@ -107,7 +107,7 @@
     return `${poly([P(16, -6, 0), P(300, -6, 0), P(300, 126, 0), P(16, 126, 0)], COL.ink, 'opacity=".14"')}${g('wheels', tyre(REAR, 104, a) + tyre(FRONT, 104, a))}${lift === null || lift > 6 ? inner() : ''}${lift === null ? '' : `<g opacity="${clamp(1.7 - lift / 130).toFixed(2)}">${shell(lift)}</g>`}${g('wheels', tyre(FRONT, 0, a))}${rear}`;
   };
   const zoom = ([x, y], k, s, body) => `<g transform="translate(${(mix(x, 200, k)).toFixed(1)} ${mix(y, 100, k).toFixed(1)}) scale(${mix(1, s, k).toFixed(3)}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})">${body}</g>`;
-  const label = (x, y, s) => `<rect x="${x - s.length * 4.6 - 10}" y="${y - 17}" width="${s.length * 9.2 + 20}" height="25" rx="9" fill="#fff" stroke="${COL.ink}" stroke-width="2"/>${word(x, y + 1, s, 'dark')}`;
+  const label = (x, y, s) => `<rect x="${x - wide(s) * 4.6 - 10}" y="${y - 17}" width="${wide(s) * 9.2 + 20}" height="25" rx="9" fill="#fff" stroke="${COL.ink}" stroke-width="2"/>${word(x, y + 1, s, 'dark')}`;
   const SPOT = { cells: P(206, 66, 44), engine: P(ENGINE[0] + 4, 54, ENGINE[1] + 2), gears: P(MID[0], 24, MID[1] - 1), wheels: P(155, 60, R) };
   const wind = (q) => [[20, 30], [44, 58], [8, 86]].map(([x, y], i) => `<path d="M${(x - ((q * 160 + i * 30) % 70)).toFixed(1)} ${y}h34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`).join('');
 

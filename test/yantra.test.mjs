@@ -290,3 +290,12 @@ test('children: names fit the language, both can play both parts, and every sent
   CAST.both = true; assert.equal(COL.short, KIDS.long.shirt); assert.equal(COL.long, KIDS.short.shirt);
   CAST.flip = CAST.both = false; assert.ok(person(0, 0, 'short').includes(KIDS.short.shirt));
 });
+test('every station says roughly since when people have used its machine, without a year', () => {
+  for (const [l, { since }] of Object.entries(LANG)) {
+    assert.ok(since.title); same(Object.keys(since), ['title', ...Object.keys(STATIONS)], l);
+    for (const s of Object.keys(STATIONS)) {
+      assert.ok(since[s].length === 2 && since[s].every(Boolean), `${l} ${s}`);
+      assert.doesNotMatch(since[s].join(' '), /\b1[5-9]\d\d\b|\b20[1-9]\d\b/, `${l} ${s}: no exact year`);
+    }
+  }
+});

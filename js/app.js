@@ -155,8 +155,8 @@ if (typeof document !== 'undefined') {
   };
   /** The start page of one station: its picture, what it is about and all its pages. */
   const start = () => {
-    const { done, all, n } = progress(station);
-    return `<h1>${t(`stations.${station}.name`)}</h1><p class="lead">${t(`stations.${station}.what`)}</p><p class="count"><span class="bar" style="--n:${((n / all) * 100).toFixed(0)}%"></span>${t('ui.count', { n, all })}</p>${Object.entries(STATIONS[station]).map(([k, list]) => `<h2>${t(`parts.${station}.${k}`)}</h2><ul class="list">${list.map((p) => `<li><a href="#${station}-${p}">${icon(p)}<span>${t(`pages.${p}.name`)}</span>${done.includes(`${station}-${p}`) ? `<em>${icon('done')}${t('ui.done')}</em>` : ''}</a></li>`).join('')}</ul>`).join('')}`;
+    const { done, all, n } = progress(station), [age, story] = t(`since.${station}`);
+    return `<h1>${t(`stations.${station}.name`)}</h1><p class="lead">${t(`stations.${station}.what`)}</p><section class="note"><h2>${icon('since')}<span>${t('since.title')}</span></h2><p class="lead">${age}</p><p>${story}</p></section><p class="count"><span class="bar" style="--n:${((n / all) * 100).toFixed(0)}%"></span>${t('ui.count', { n, all })}</p>${Object.entries(STATIONS[station]).map(([k, list]) => `<h2>${t(`parts.${station}.${k}`)}</h2><ul class="list">${list.map((p) => `<li><a href="#${station}-${p}">${icon(p)}<span>${t(`pages.${p}.name`)}</span>${done.includes(`${station}-${p}`) ? `<em>${icon('done')}${t('ui.done')}</em>` : ''}</a></li>`).join('')}</ul>`).join('')}`;
   };
 
   // ---------------------------------------------------------------- reading aloud

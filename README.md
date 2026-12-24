@@ -9,7 +9,8 @@ Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräde
 
 Die Startseite ist eine Karte: Ein Weg führt an allen Stationen vorbei. Jede Station hat ihr eigenes Startbild. Der Ring darum füllt sich,
 wenn das Kind Seiten schafft, und das Mädchen steht dort, wo es zuletzt war. Jede Station öffnet sich mit einer eigenen Startseite: das Bild in Bewegung,
-eine kurze Erklärung und alle Seiten zum Aussuchen.
+eine kurze Erklärung und alle Seiten zum Aussuchen. Dazu steht dort, seit wann Menschen diese Maschine ungefähr benutzen (`since` in `lang/`),
+immer nur grob und ohne Jahreszahl.
 
 ## Für Eltern
 

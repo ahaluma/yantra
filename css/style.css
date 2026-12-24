@@ -66,7 +66,7 @@ a.go, #bar a.go { background: var(--go); color: #22304a; border-color: #22304a }
 .dots i { flex: none; width: 8px; height: 8px; border-radius: 9px; border: 2px solid var(--line) }
 .dots .was { background: var(--line) }
 .dots .on { background: var(--go); width: 14px }
-/* Two bars for each question: red is Mira, blue is Tashi */
+/* Two bars for each question: red is the girl, blue is the boy */
 .bars { display: grid; gap: 10px }
 .bars > div { display: grid; grid-template-columns: 98px 1fr; gap: 3px 8px; align-items: center }
 .bars dt { grid-row: span 2; display: flex; align-items: center; gap: 7px; font-weight: 800; white-space: nowrap }

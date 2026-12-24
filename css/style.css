@@ -43,6 +43,7 @@ a.go, #bar a.go { background: var(--go); color: #22304a; border-color: #22304a }
 .row { display: flex; flex-wrap: wrap; gap: 10px }
 .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .choice button { min-height: 84px; font-size: 19px; color: #fff; border-color: transparent; text-align: center }
+.flip { --short: #1f62b5; --long: #d43f2a }
 .short { --c: var(--short) } .long { --c: var(--long) }
 .choice .short, .choice .long { background: var(--c) }
 .choice [aria-pressed='true'] { opacity: 1; border-color: var(--go) }

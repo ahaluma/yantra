@@ -157,7 +157,7 @@ const CYCLE = {};
         return `${outside(true)}<path d="M-900 118H1300V1500H-900z" fill="#58b074"/><path d="M186 118H214L420 ${Y + 60}H-20z" fill="#5d6a84"/><path d="M-20 ${Y + 60}H420V1500H-20z" fill="#5d6a84"/>${dash}
           <ellipse cx="${X + 40 * Math.sin(a)}" cy="${Y}" rx="34" ry="6" fill="${COL.ink}" opacity=".25"/><g transform="translate(${X} ${Y}) rotate(${deg(a)})">${leg(-1, 9 * Math.sin(p))}${size === 'still' ? step : leg(1, -9 * Math.sin(p))}
           <ellipse cy="-34" rx="${wide.toFixed(1)}" ry="35" fill="#fff" fill-opacity=".5" stroke="${RUBBER}" stroke-width="7"/>${line([[-9, -34], [-9, -74], [9, -74], [9, -34]], FRAME, 5)}${line([[0, -74], [0, -102]], FRAME, 7)}
-          ${line([[0, -88], [0, -128]], COL.short, 34)}${line([[-15, -130], [-34, -114], grip(-1)], '#a92c1b', 10)}${line([[15, -130], [34, -114], grip(1)], COL.short, 10)}${line([grip(-1), grip(1)], LIGHT, 5)}${[-1, 1].map((d) => `<circle cx="${grip(d)[0]}" cy="${grip(d)[1]}" r="7" fill="${COL.skin}"/>`).join('')}<circle cy="-88" r="8" fill="${COL.ink}"/><circle cy="-88" r="5.500" fill="#ffe08a"/>
+          ${line([[0, -88], [0, -128]], CAST.shirt('short'), 34)}${line([[-15, -130], [-34, -114], grip(-1)], KIDS[CAST.who('short')].far, 10)}${line([[15, -130], [34, -114], grip(1)], CAST.shirt('short'), 10)}${line([grip(-1), grip(1)], LIGHT, 5)}${[-1, 1].map((d) => `<circle cx="${grip(d)[0]}" cy="${grip(d)[1]}" r="7" fill="${COL.skin}"/>`).join('')}<circle cy="-88" r="8" fill="${COL.ink}"/><circle cy="-88" r="5.500" fill="#ffe08a"/>
           <circle cy="-160" r="18" fill="${COL.skin}"/><path d="M-20-164a20 20 0 0 1 40 0z" fill="#ffc93c"/><path d="M-9-183v18M0-184v19M9-183v18" stroke="#c98f12" stroke-width="3"/><circle cx="-7" cy="-157" r="2.200" fill="${COL.ink}"/><circle cx="7" cy="-157" r="2.200" fill="${COL.ink}"/><path d="M-6-149q6 ${size === 'still' && out ? -1 : 6} 12 0" fill="none" stroke="#7a2d1a" stroke-width="2.500" stroke-linecap="round"/></g>`;
       },
     };
@@ -168,7 +168,7 @@ const CYCLE = {};
     const SPOTS = { brakelever: [['brake', 'bars'], [236, 78], 5], chainring: [['pedals'], [188, 162], 3.4], saddlebolt: [['seat'], [172, 93], 5], bell: [['bell', 'bars'], [249, 64], 5.4], rearcog: [['rearcog', 'chain'], [133, 154], 5], axlenut: [['rearcog'], [128, 154], 9] };
     CYCLE.machines = { items: { brakelever: 'lever', chainring: 'cogwheel', saddlebolt: 'screw', bell: 'lever', rearcog: 'cogwheel', axlenut: 'screw' }, kinds: ['lever', 'cogwheel', 'screw'], draw: (k) => { const [see, f, z] = SPOTS[k]; return `${COG.wall()}${look(bike({ see, dim: 0.35, p: 0.5 }), f, z, 1)}`; } };
   }
-  /** Tashi rides along the road, for the start page of the station. */
+  /** A child rides along the road, for the start page of the station. */
   CYCLE.roll = (q) => `${road(q * 70)}${small(130, GROUND + 3, 0.86, 0, { c: (q * 70) / (R * 0.86), p: (q * 70) / (R * 0.86) / CYCLE.ratio('normal') + 0.6, who: 'long', q })}`;
   CYCLE.notes = () => `${road(0)}${small(130, GROUND + 3, 0.86, 0, { p: 0.6 })}`;
 }

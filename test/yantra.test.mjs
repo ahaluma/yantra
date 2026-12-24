@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const scripts = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]);
-const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, BOAT, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, BOAT, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP })`);
+const { LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, BOAT, CAST, KIDS, COL, person, cast, I18N, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP } = vm.runInNewContext(`${scripts.map(read).join('\n')}\n;({ LANG, SIM, DAILY, LIFT, HIDDEN, TRAIN, LEVER, CRANK, COG, GEARS, BELT, ROPE, MOTOR, POWER, HYDRO, MAGNET, TOYCAR, CYCLE, CRANE, BOAT, CAST, KIDS, COL, person, cast, I18N, STATIONS, TASKS, TRIALS, FILMS, SORTS, NOTES, BOARDS, ICONS, COVERS, MAP })`);
 const de = LANG.de, pages = Object.values(STATIONS).flatMap((parts) => Object.values(parts).flat());
 const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
 const clean = (svg, id) => assert.doesNotMatch(svg, /undefined|NaN|Infinity/, id);
@@ -231,6 +231,18 @@ test('boat: what floats, how deep it lies and where it turns', () => {
   const most = (s) => Math.max(...Array.from({ length: 40 }, (_, i) => Math.abs(sitting.tilt(s, i / 9)))); assert.ok(most('middle') < most('edge') && most('middle') < most('stand') / 3);
   for (let q = 0; q <= 14; q += 0.05) { const a = lock.at(q), b = lock.at(q + 0.05); assert.ok(Math.min(a.low, a.high) < 1e-9, 'never both gates open'); assert.ok(b.y <= a.y + 1e-9); assert.ok(row(q + 0.05) >= row(q)); if (a.y !== b.y) assert.ok(a.low === 0 && a.high === 0, 'shut while the water rises'); }
 });
+test('boat: Archimedes’ principle holds in every picture and in every language', () => {
+  const { overflow: o, uplift: u } = BOAT, number = (s) => parseInt(s, 10);
+  for (const s of o.sizes) {
+    assert.ok(Math.abs(o.W * o.deep(o.N[s]) - o.JW * o.UP * o.N[s]) < 1e-9, 'as much water in the jug as the boat pushes away');
+    assert.equal(o.tilt(o.N[s], o.N[s], 3), 0, 'the scales are level'); assert.ok(o.tilt(o.N[s], o.N[s], 0) > 0);
+  }
+  assert.deepEqual([...u.sizes].map(u.need), [5, 4, 3]);
+  for (const l of ['de', 'en', 'ne']) {
+    for (const s of o.sizes) assert.equal(number(LANG[l].pages.overflow.result[s]), o.N[s], `${l} ${s}`);
+    for (const s of u.sizes) assert.equal(number(LANG[l].pages.uplift.result[s]), u.need(s), `${l} ${s}`);
+  }
+});
 test('English: the results say what the pictures show, and nothing is left in German', () => {
   const en = LANG.en.pages, number = (s) => parseInt(s, 10);
   const spin = { clockwise: 1, anticlockwise: -1, 'doesn’t move': 0 }, wie = { rechtsherum: 1, linksherum: -1, 'steht still': 0 };
@@ -259,4 +271,22 @@ test('Nepali: the results say what the pictures show, and parents read who wrote
   for (const [p, w] of Object.entries(de.pages)) { assert.equal(ne[p].kind, w.kind, p); assert.equal(ne[p].think?.right, w.think?.right, p); for (const k of ['next', 'at']) if (w[k]) assert.deepEqual([...(ne[p][k].match(/\{\w+\}/g) || [])].sort(), [...(w[k].match(/\{\w+\}/g) || [])].sort(), p); }
   assert.match(LANG.ne.parents.note.join(' '), /AI.*github\.com\/ahaluma\/yantra\/issues/);
   assert.equal(LANG.de.parents.note, undefined);
+});
+test('children: names fit the language, both can play both parts, and every sentence follows', () => {
+  assert.deepEqual(['de', 'en', 'ne'].map((l) => Object.values(LANG[l].names).join()), ['Mia,Ben', 'Lucy,Tom', 'मीरा,टासी']);
+  for (const l of Object.keys(LANG)) {
+    const { short, long } = LANG[l].names, count = (s, n) => s.split(n).length - 1;
+    I18N.code = l;
+    CAST.flip = false; const plain = JSON.stringify(cast(LANG[l].pages));
+    CAST.flip = true; const swapped = JSON.stringify(cast(LANG[l].pages));
+    CAST.flip = false;
+    for (const s of [plain, swapped]) assert.doesNotMatch(s, /\|/, `${l}: no open choice of words`);
+    assert.equal(count(plain, short), count(swapped, long), l); assert.equal(count(plain, long), count(swapped, short), l);
+    if (l !== 'ne') assert.doesNotMatch(plain + swapped, /Mira|Tashi/);
+  }
+  I18N.code = 'en'; CAST.flip = true;
+  assert.equal(cast('Lucy pulls with {her|his} hands. Lucy’s rope, Tom’s box, tomorrow.'), 'Tom pulls with his hands. Tom’s rope, Lucy’s box, tomorrow.');
+  assert.ok(person(0, 0, 'short').includes(KIDS.long.shirt)); assert.equal(COL.short, KIDS.short.shirt);
+  CAST.both = true; assert.equal(COL.short, KIDS.long.shirt); assert.equal(COL.long, KIDS.short.shirt);
+  CAST.flip = CAST.both = false; assert.ok(person(0, 0, 'short').includes(KIDS.short.shirt));
 });

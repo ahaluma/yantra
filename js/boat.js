@@ -11,7 +11,7 @@ const BOAT = {};
   const sea = (d = 0, y = WL) => `${outside(true)}${cloud(60, -20, 0.9)}${[0, 1, 2, 3, 4].map((i) => tree(((((i * 130 - d * 0.5) % 650) + 650) % 650) - 120, y + 2, 0.62)).join('')}<path d="M-900 ${y - 4}H1300V1500H-900z" fill="#4c9a5b"/><path d="M-900 ${y}H1300V1500H-900z" fill="#a9dcf0"/><path d="M-900 ${SAND}H1300V1500H-900z" fill="#e9cf94"/>${[0, 1, 2, 3, 4, 5].map((i) => `<ellipse cx="${n1(((((i * 113 - d) % 678) + 678) % 678) - 130)}" cy="${SAND + 5 + (i % 3) * 5}" rx="${9 + (i % 2) * 5}" ry="4" fill="#cdb27a"/>`).join('')}`;
   const water = (d = 0, y = WL) => `${drift(d, `<path d="${wave(y)}" fill="#2f93c9" opacity=".4"/><path d="${wave(y).replace('V1500H-900z', '')}" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>`)}`;
   /** A child with a life vest. */
-  const sailor = (x, y, who, o) => person(x, y, who, o).replace(new RegExp(`stroke="${COL[who]}" stroke-width="13"`), 'stroke="#ff8a1f" stroke-width="15"');
+  const sailor = (x, y, who, o) => person(x, y, who, o).replace(new RegExp(`stroke="${CAST.shirt(who)}" stroke-width="13"`), 'stroke="#ff8a1f" stroke-width="15"');
   const SEAT = { hip: [0, -20], feet: [[17, 0], [21, 0]] };
   /** Rowing boat from the side, 0/0 is the middle of its rim; it is 40 deep. The bow points to the right. */
   const HULL = 40, hull = (col = COL.wood) => `<path d="M-88 0H96Q82 38 52 ${HULL}H-66Q-84 32-88 0z" fill="${col}" ${INK}/><path d="M-84 14H86M-78 27H74" stroke="${COL.ink}" stroke-width="1.500" opacity=".35"/><path d="M-91-3H99v7H-91z" fill="${COL.woodDark}" ${INK}/>`;
@@ -27,6 +27,7 @@ const BOAT = {};
       duck: ['swims', 16, `<path d="M-34-6q10 6 22 2q-4-22 12-24q18 0 16 18q14 0 14 10q-2 18-28 18q-32 0-36-24z" fill="${YELLOW}" ${INK}/><path d="M16-18l14 4l-13 6z" fill="#ff8a1f" ${INK}/><circle cx="7" cy="-17" r="2.500" fill="${COL.ink}"/><path d="M-14 4q12 8 20-2" fill="none" stroke="#c98f12" stroke-width="2.500"/>`, -11],
       key: ['sinks', 12, `<circle cx="-22" r="13" fill="${STEEL}" ${INK}/><circle cx="-22" r="5" fill="#fff" ${INK}/><path d="M-10-4H36V12H28V4H22V9H14V4H-10z" fill="${STEEL}" ${INK}/>`],
     };
+    BOAT.stone = THINGS.stone[2];
     BOAT.floats = {
       T: 2.6, items: Object.fromEntries(Object.entries(THINGS).map(([k, v]) => [k, v[0]])), kinds: ['swims', 'sinks'],
       /** Height of a thing q seconds after it was let go. */
@@ -50,6 +51,64 @@ const BOAT = {};
       },
     };
   }
+  // ================================================================ how much water it pushes away
+  /** Water in a cut-open vessel: the back part, or the see-through front part with its surface. */
+  const fill = (l, r, top, bed, front) => (bed - top < 0.5 ? '' : front ? `<path d="M${l} ${n1(top)}H${r}V${bed}H${l}z" fill="#2f93c9" opacity=".4"/><path d="M${l} ${n1(top)}H${r}" stroke="#fff" stroke-width="3"/>` : `<path d="M${l} ${n1(top)}H${r}V${bed}H${l}z" fill="#a9dcf0"/>`);
+  {
+    // Archimedes sits down in a tub that is full to the brim
+    const L = 92, R = 308, RIM_Y = 126, BED = 190, S = 1.9, IN = `M${L} ${RIM_Y}Q${L + 2} ${BED + 3} ${L + 22} ${BED + 3}H${R - 22}Q${R - 2} ${BED + 3} ${R} ${RIM_Y}`;
+    const man = (x, y, k, up) => {
+      const hip = [0, mix(-25, -9, k)], h = up ? [[-17, hip[1] - 38], [19, hip[1] - 40]] : [[-13, hip[1] - 2], [17, hip[1] - 5]], head = [1, hip[1] - 32];
+      const s = person(0, 0, 'long', { who: 'long', hip, feet: [[mix(-5, 13, k), 0], [mix(5, 18, k), 0]], hands: h }).replaceAll('#154a8c', '#b57a50').replaceAll(`stroke="${KIDS.long.shirt}"`, `stroke="${COL.skin}"`).replaceAll('#1d1a22', '#d9dce4').replaceAll('#2b3550', '#b57a50').replaceAll('#3b4870', COL.skin).replaceAll('stroke="#fff"', `stroke="${COL.skin}"`);
+      const [a, b] = head, beard = `<path d="M${a - 6} ${b + 2}q-2 15 9 17q9-2 7-14q-4-3-8-1q-5 0-8-2z" fill="#d9dce4"/><path d="M${a + 2} ${b + 6}q3 3 6 0" fill="none" stroke="#7a2d1a" stroke-width="1.600" stroke-linecap="round"/>`;
+      return `<g transform="translate(${x} ${n1(y)}) scale(${S})">${s}<path d="M-6 ${n1(hip[1] - 5)}h12l${n1(mix(3, 9, k))} ${n1(mix(12, 8, k))}h-${n1(mix(18, 20, k))}z" fill="#fff"/>${beard}</g>`;
+    };
+    BOAT.bathtub = {
+      T: 8,
+      draw(q, w) {
+        const k = smooth(clamp((q - 1.6) / 2.4)), run = clamp((q - 1.7) / 0.5) * (1 - clamp((q - 4.2) / 0.7)), pool = smooth(clamp((q - 2.2) / 2.6)), aha = q > 5;
+        const side = (x, v) => (run > 0.02 ? `<path d="M${x} ${RIM_Y}q${v * 13} 2 ${v * 13} 16V${GROUND}" fill="none" stroke="#5fb4dc" stroke-width="${n1(11 * run)}" stroke-linecap="round"/><path d="M${x + v * 13} ${RIM_Y + 18}V${GROUND}" stroke="#fff" stroke-width="2.500" stroke-dasharray="9 12" stroke-dashoffset="${n1(-90 * q)}" opacity=".8"/>` : '');
+        const wet = pool > 0 ? [-1, 1].map((v) => `<ellipse cx="${v < 0 ? L - 24 : R + 24}" cy="${GROUND + 5}" rx="${n1(46 * pool)}" ry="${n1(7 * pool)}" fill="#5fb4dc"/><ellipse cx="${v < 0 ? L - 32 : R + 14}" cy="${GROUND + 3}" rx="${n1(16 * pool)}" ry="2" fill="#fff" opacity=".6"/>`).join('') : '';
+        return `${COG.wall()}${wet}<path d="${IN}z" fill="#a9dcf0"/>${man(186, BED - 1, k, aha)}<path d="${IN}z" fill="#2f93c9" opacity=".4"/><path d="M${L} ${RIM_Y}H${R}" stroke="#fff" stroke-width="3"/><path d="M${L} ${RIM_Y - 3}Q${L + 2} ${BED + 3} ${L + 22} ${BED + 3}H${R - 22}Q${R - 2} ${BED + 3} ${R} ${RIM_Y - 3}" fill="none" stroke="${COL.ink}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M${L} ${RIM_Y - 3}Q${L + 2} ${BED + 3} ${L + 22} ${BED + 3}H${R - 22}Q${R - 2} ${BED + 3} ${R} ${RIM_Y - 3}" fill="none" stroke="#c98f12" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M${L + 34} ${BED + 8}l-6 ${GROUND - BED - 8}M${R - 34} ${BED + 8}l6 ${GROUND - BED - 8}" stroke="${COL.ink}" stroke-width="8" stroke-linecap="round"/>${side(L - 6, -1)}${side(R + 6, 1)}${aha ? tag(272, 66, w.aha) : ''}`;
+      },
+    };
+  }
+  {
+    // A loaded boat pushes water out of a full tank. Then the boat and that water go on a pair of scales
+    const N = { empty: 1, one: 2, two: 3 }, W = 92, DEEP = 7, L = 30, R = 222, TOP = 112, BED = 194, JL = 262, JW = 46, SHOW = 4.2;
+    const pumpkin = (x, y) => at(x, y, `<ellipse rx="15" ry="12" fill="#f08a24" ${INK}/><ellipse rx="6" ry="12" fill="#ffab4a"/><path d="M0-12v-6" stroke="#3f7a3a" stroke-width="4" stroke-linecap="round"/>`);
+    /** 0/0 is the middle of its flat bottom. It has the same width all the way up, so each bottle of weight lets it sink by the same bit. */
+    const tub = (n) => `${Array.from({ length: n - 1 }, (_, i) => pumpkin(n === 2 ? 0 : i * 34 - 17, -39)).join('')}<path d="M${-W / 2}-32V-5q0 5 5 5H${W / 2 - 5}q5 0 5-5V-32z" fill="${COL.wood}" ${INK}/><path d="M${-W / 2}-20H${W / 2}M${-W / 2}-9H${W / 2}" stroke="${COL.ink}" stroke-width="1.500" opacity=".35"/><path d="M${-W / 2 - 4}-36h${W + 8}v7h-${W + 8}z" fill="${COL.woodDark}" ${INK}/>`;
+    const jug = (x, y, level) => `${fill(x, x + JW, y - level, y)}${fill(x, x + JW, y - level, y, true)}<path d="M${x} ${y - 58}V${y}H${x + JW}V${y - 58}" fill="none" stroke="${COL.ink}" stroke-width="4" stroke-linejoin="round"/>${[1, 2, 3].map((i) => `<path d="M${x} ${y - i * BOAT.overflow.UP}h11" stroke="${COL.ink}" stroke-width="2.500"/>${word(x + 20, y - i * BOAT.overflow.UP + 5, i, 'dark')}`).join('')}`;
+    BOAT.overflow = {
+      sizes: Object.keys(N), N, length: () => 7.4, cell: (s, w) => w.result[s], W, DEEP, JW,
+      /** How far one bottle of water fills the jug: as much water as the boat pushes away when it sinks in by DEEP. */
+      UP: (W * DEEP) / JW,
+      deep: (n) => DEEP * n,
+      /** Tilt of the scales: first only the boat is on them, then the water comes too. */
+      tilt: (n, water, s) => (n === water ? 0.16 * (1 - smooth(clamp((s - 1.1) / 1))) : 0.16 * Math.sign(water - n)) + 0,
+      draw({ size, q }) {
+        const n = N[size] || 1;
+        if (size && q > SHOW) {
+          const s = q - SHOW, a = -this.tilt(n, n, s), C = [200, 84], A = 104, drop = smooth(clamp((s - 0.5) / 0.6)), end = (v) => [C[0] + v * A * Math.cos(a), C[1] + v * A * Math.sin(a)], pan = (v, load) => { const [x, y] = end(v); return `${line([[x - 50, y + 74], [x, y], [x + 50, y + 74]], COL.ink, 2.5)}${load(x, y + 74)}<path d="M${n1(x - 58)} ${n1(y + 74)}h116q-8 13-24 13h-68q-16 0-24-13z" fill="${YELLOW}" ${INK}/>`; };
+          return `${COG.wall()}<path d="M192 84h16v${GROUND - 84}h-16z" fill="#2f7f86" ${INK}/><path d="M150 ${GROUND}q0-14 20-14h60q20 0 20 14z" fill="#2f7f86" ${INK}/>${pan(-1, (x, y) => at(x, y - 1, tub(n)))}${pan(1, (x, y) => jug(n1(x - JW / 2) * 1, n1(y - 2 - 70 * (1 - drop)) * 1, n * this.UP))}${line([end(-1), end(1)], COL.ink, 11)}${line([end(-1), end(1)], '#aeb8ca', 6)}<circle cx="200" cy="84" r="8" fill="${YELLOW}" ${INK}/>`;
+        }
+        const k = size ? smooth(clamp((q - 0.7) / 1.9)) : 0, y = mix(TOP - 10, TOP + this.deep(n), size ? smooth(clamp(q / 2.6)) : 0), out = clamp((y - TOP) / this.deep(n)) * n * this.UP, flow = size && y > TOP + 0.3 && y < TOP + this.deep(n) - 0.2;
+        return `${COG.wall()}${fill(L, R, TOP, BED)}${at((L + R) / 2, y, tub(n))}${fill(L, R, TOP, BED, true)}<path d="M${R} ${TOP + 1}h22q14 0 14 14" fill="none" stroke="${COL.ink}" stroke-width="13"/><path d="M${R - 3} ${TOP + 1}h25q14 0 14 15" fill="none" stroke="#c9d1de" stroke-width="8"/>${flow ? `<path d="M${R} ${TOP + 1}h22q14 0 14 14V${n1(BED - out)}" fill="none" stroke="#5fb4dc" stroke-width="6"/><path d="M${R + 36} ${TOP + 16}V${n1(BED - out)}" stroke="#fff" stroke-width="2" stroke-dasharray="8 10" stroke-dashoffset="${n1(-90 * q)}"/>` : ''}<path d="M${L} ${TOP - 6}V${BED + 2}H${R}V${TOP + 7}" fill="none" stroke="${COL.ink}" stroke-width="5" stroke-linejoin="round"/>${jug(JL - 26, BED + 1, out)}`;
+      },
+    };
+  }
+  {
+    // A child lets a stone down into the water. It takes the room of 2 bottles of water, so the water carries that much
+    const STONE = 5, ROOM = 2, IN = { air: 0, half: 0.5, under: 1 }, Y = { air: 108, half: 144, under: 182 }, SEA = 144, DECK = 130, X = 261;
+    BOAT.uplift = {
+      sizes: Object.keys(IN), IN, STONE, ROOM, length: () => 2.6, cell: (s, w) => w.result[s], need: (s) => STONE - ROOM * IN[s],
+      draw({ size, q, w }) {
+        const k = size ? smooth(clamp(q / 1.6)) : 0, y = mix(108, Y[size || 'air'], k), at0 = clamp((y + 20 - SEA) / 40), need = STONE - ROOM * at0, H = [180, DECK - 46], P = [X - 11, 62];
+        return `${sea(0, SEA)}<path d="M-900 ${DECK}H214v11H-900z" fill="${COL.wood}" ${INK}/><path d="M60 ${DECK + 11}V300M176 ${DECK + 11}V300" stroke="${COL.woodDark}" stroke-width="12"/>${line([[208, DECK], [208, 46]], COL.woodDark, 8)}${line([[186, 46], [272, 46]], COL.woodDark, 8)}${line([[P[0], 46], P], COL.ink, 4)}${line([H, [P[0] - 6, P[1] - 9]], '#8a5a2b', 3.5)}<path d="M${P[0] - 6} ${P[1] - 9}A11 11 0 0 1 ${X} ${P[1]}V${n1(y - 14)}" fill="none" stroke="#8a5a2b" stroke-width="3.500"/><circle cx="${P[0]}" cy="${P[1]}" r="9" fill="${YELLOW}" ${INK}/>${person(162, DECK, 'short', { lean: -0.1 - 0.03 * need, hands: [[15, -43], [18, -46]], effort: need / 6, phase: q })}${at(X, y, BOAT.stone)}${water(0, SEA)}${at0 > 0.02 ? arrow(X, y + 24 + 46 * at0 * (size === 'under' ? 0.45 : 0.75), -TAU / 4, 0.3 * at0, COL.long, 0.9) : ''}${LIFT.meter({ need: size ? Math.round(need) : 0, all: STONE, w })}`;
+      },
+    };
+  }
   {
     const N = { none: 0, two: 2, four: 4, six: 6 }, box = (x, y) => `<path d="M${x - 13} ${y - 24}h26v24h-26z" fill="#d99a52" ${INK}/><path d="M${x - 13} ${y - 13}h26M${x - 4} ${y - 24}v24" stroke="#a86d2e" stroke-width="2"/>`;
     BOAT.cargo = {
@@ -66,7 +125,7 @@ const BOAT = {};
   }
 
   // ================================================================ how it moves
-  /** Mira rows. She looks to the back, the handle comes to her and the blade goes to the back. */
+  /** A child rows and looks to the back: the handle comes closer and the blade goes to the back. */
   const STROKE = 2.2, WAY = 64, rower = (x, q, who = 'short', rest = false) => {
     const p = rest ? 0.75 : (q / STROKE) % 1, pull = p < 0.5, u = pull ? smooth(p * 2) : 1 - smooth(p * 2 - 1), h = [mix(-12, 22, u), pull ? -17 : -17 + 20 * Math.sqrt(Math.sin((p - 0.5) * TAU))], P = [x - 12, WL + RIM], H = [P[0] + h[0], P[1] + h[1]], B = [P[0] - 2.1 * h[0], P[1] - 2.1 * h[1]], sx = x + 24, sy = WL + 4, hand = [sx - H[0], H[1] - sy], lean = mix(0.3, -0.12, u);
     return { pull, B, s: `${sailor(sx, sy, who, { dir: -1, ...SEAT, lean, hands: [hand, hand], effort: 0.2 })}${at(x, WL + RIM, hull())}${line([H, B], COL.woodDark, 5)}${at(B[0], B[1], `<path d="M0-6q9 0 10 9v18q-10 6-20 0V3q1-9 10-9z" fill="${YELLOW}" ${INK}/>`, Math.atan2(B[1] - P[1], B[0] - P[0]) - TAU / 4)}<circle cx="${n1(P[0])}" cy="${P[1]}" r="5" fill="${COL.ink}"/>` };

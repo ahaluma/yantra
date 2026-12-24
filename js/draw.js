@@ -1,7 +1,11 @@
 // Shared drawing parts. Everything returns SVG as text. Shapes are flat, light comes from the left.
-// The short, steep way is always red and Mira's, the long, flat way is always blue and Tashi's.
+// The girl is always red, the boy always blue. Their names are in the language files.
 const TAU = Math.PI * 2, GROUND = 200;
-const COL = { short: '#d43f2a', long: '#1f62b5', ink: '#22304a', skin: '#c98a5e', wood: '#e2ab66', woodDark: '#b97c3f' };
+const KIDS = { short: { shirt: '#d43f2a', far: '#a92c1b' }, long: { shirt: '#1f62b5', far: '#154a8c' } };
+/** Who plays which part. The parts are called short (the short, hard way) and long (the long, easy way). The girl plays short and the
+ *  boy long, unless flip is on. both: the page shows the two children side by side, so the ways and arrows take their colours too. */
+const CAST = { flip: false, both: false, who: (part) => (CAST.flip ? { short: 'long', long: 'short' }[part] : part), shirt: (part) => KIDS[CAST.who(part)].shirt };
+const COL = { get short() { return KIDS[CAST.both ? CAST.who('short') : 'short'].shirt; }, get long() { return KIDS[CAST.both ? CAST.who('long') : 'long'].shirt; }, ink: '#22304a', skin: '#c98a5e', wood: '#e2ab66', woodDark: '#b97c3f' };
 const p2 = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, k) => a + (b - a) * k;
@@ -30,14 +34,14 @@ function joint(H, P, a, b, side) {
 }
 
 /** A child, about 62 high, standing on (x, y). Points in o are measured from there, looking right.
- *  dir -1 looks left. effort 0..1: from smiling to sweating. phase moves the drops. */
-function person(x, y, who, o = {}) {
-  const { dir = 1, s = 1, lean = 0, effort = 0, phase = 0, helmet = false, hip = [0, -25], feet = [[-5, 0], [5, 0]] } = o;
-  const shirt = COL[who], up = [Math.sin(lean), -Math.cos(lean)], S = [hip[0] + 18 * up[0], hip[1] + 18 * up[1]], H = [S[0] + 14 * up[0] + 1, S[1] + 14 * up[1]];
+ *  part: short or long, see CAST. who: always this child. dir -1 looks left. effort 0..1: from smiling to sweating. phase moves the drops. */
+function person(x, y, part, o = {}) {
+  const { dir = 1, s = 1, lean = 0, effort = 0, phase = 0, helmet = false, who = CAST.who(part), hip = [0, -25], feet = [[-5, 0], [5, 0]] } = o;
+  const { shirt, far } = KIDS[who], up = [Math.sin(lean), -Math.cos(lean)], S = [hip[0] + 18 * up[0], hip[1] + 18 * up[1]], H = [S[0] + 14 * up[0] + 1, S[1] + 14 * up[1]];
   const hands = o.hands || [[S[0] - 5, S[1] + 19], [S[0] + 6, S[1] + 19]];
   const leg = (f, col) => line([hip, joint(hip, [f[0], f[1] - 3], 12.5, 12.5, 1), [f[0], f[1] - 3]], col, 6.5) + line([[f[0] - 1, f[1] - 2], [f[0] + 4, f[1] - 2]], '#fff', 4.5);
   const arm = (h, col) => { const e = joint(S, h, 11, 11, -1); return line([S, e], col, 6) + line([e, h], COL.skin, 4.6) + `<circle cx="${h[0]}" cy="${h[1]}" r="3.200" fill="${COL.skin}"/>`; };
-  const far = who === 'short' ? '#a92c1b' : '#154a8c', hair = who === 'short' ? '#4b2a1d' : '#1d1a22';
+  const hair = who === 'short' ? '#4b2a1d' : '#1d1a22';
   const [hx, hy] = H, tail = who === 'short' ? `<path d="M${hx - 7} ${hy - 4}q-11 0-11 13q7 0 11-8z" fill="${hair}"/>` : '';
   const cap = helmet ? `<path d="M${hx - 11} ${hy - 1}q0-13 11.500-13t12 12z" fill="#ffc93c"/><path d="M${hx - 5} ${hy - 11}q3 4 3 9M${hx + 3} ${hy - 13}q3 5 3 11" stroke="#c98f12" stroke-width="1.600" fill="none"/>`
     : who === 'short' ? `<path d="M${hx - 9.6} ${hy + 3}q-3-14 9-14q9 0 9.500 8q-8 1-12-3q-1 6-6.500 9z" fill="${hair}"/>` : `<path d="M${hx - 9.6} ${hy + 1}q-2-13 9.500-13q10 0 10 9l-4-3l-3 3l-4-3l-3 4z" fill="${hair}"/>`;

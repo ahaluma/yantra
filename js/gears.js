@@ -23,7 +23,7 @@ const GEARS = {}, COG = { CW: '#ffc93c', CCW: '#46a3a8', STEEL: '#a9b4c8' };
     return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#fff" stroke-width="${w + 4}"/><path d="${head}" stroke="#fff" stroke-width="4"/><path d="${d}" stroke="${COL.ink}" stroke-width="${w}"/><path d="${head}" fill="${COL.ink}"/></g>`;
   };
   COG.wall = () => `<rect x="-900" y="-900" width="2200" height="1200" fill="#f8dfae"/><path d="M-900 168H1300V205H-900z" fill="#efc98a"/><path d="M-900 ${GROUND}H1300V1500H-900z" fill="#8a5636"/><path d="M-900 ${GROUND}H1300v4H-900z" fill="#b5764b"/>`;
-  /** Mira, left of an axle, turns it with a crank. */
+  /** A child, left of an axle, turns it with a crank. */
   COG.child = (x, y, a, { effort = 0, q = 0, arm = 17, gap = 46 } = {}) => {
     const S = 1.25, foot = Math.min(GROUND, y + 54), mx = x - gap, h = polar(x, y, arm, a), hand = [(h[0] - mx) / S, (h[1] - foot) / S], [hx, hy] = p2(h).split(' ');
     return `${foot < GROUND ? `<path d="M${mx - 20} ${foot}h36V${GROUND}h-36z" fill="#8d5328"/><path d="M${mx - 20} ${foot}h36v3h-36z" fill="#e9bd83"/>` : ''}${person(mx, foot, 'short', { s: S, lean: 0.14 + (h[0] - x + arm) / 160, effort, phase: q, hands: [hand, hand] })}${line([[x, y], h], COL.ink, 7)}${line([[x, y], h], '#8b97ad', 3.5)}<circle cx="${hx}" cy="${hy}" r="6" fill="#d43f2a"/><circle cx="${hx}" cy="${hy}" r="4" fill="${COL.skin}"/>${COG.axle(x, y)}`;

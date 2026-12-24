@@ -1,6 +1,6 @@
 # Yantra
 
-Ein Labor für Kinder von 6 bis 10 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
+Ein Labor für Kinder von 8 bis 12 Jahren. Sie probieren einfache Maschinen aus und finden selbst heraus, was sich ändert.
 Stationen: **die schiefe Ebene**, **der Hebel**, **Rad und Kurbel**, **Zahnräder**, **Kette und Riemen**, **Rolle und Seil**, **Motor und Batterie**, **Dynamo und Kraftwerk**, **Hydraulik**, **Magnete**, **das Spielauto**, **das Fahrrad**, **der Kran** und **das Boot**. Auf Deutsch, Englisch und Nepali. Die Seite öffnet sich in der Sprache des Browsers, und auf der Karte kann man die Sprache wechseln.
 
 Im Internet: https://yantra.ahaluma.org. Zum Entwickeln `index.html` im Browser öffnen, es gibt nichts zu installieren. `node --test` prüft Texte, Physik und Bilder.

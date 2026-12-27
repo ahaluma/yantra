@@ -41,6 +41,8 @@ const SORTS = { find: HIDDEN.find, turning: LEVER.turning, which: CRANK.which, w
 const NOTES = { notes: (w) => LIFT.draw({ board: 4, q: 8, plain: true, w }), levernotes: (w) => LEVER.arm.draw({ board: 4, q: 8, plain: true, w }), cranknotes: (w) => CRANK.well.draw({ board: 4, q: 8, plain: true, w }), gearnotes: GEARS.notes, beltnotes: BELT.notes, ropenotes: ROPE.notes, motornotes: MOTOR.notes, powernotes: POWER.notes, hydronotes: HYDRO.notes, magnetnotes: MAGNET.notes, carnotes: TOYCAR.notes, bikenotes: CYCLE.notes, cranenotes: CRANE.notes, boatnotes: BOAT.notes };
 
 if (typeof document !== 'undefined') {
+  /** The map keeps the title of index.html in every language, because search engines show it. */
+  const TITLE = document.title;
   const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const order = Object.entries(STATIONS).flatMap(([s, parts]) => Object.values(parts).flat().map((p) => `${s}-${p}`));
   const store = { get() { try { return JSON.parse(localStorage.getItem('yantra')) || []; } catch { return []; } }, add(id) { try { localStorage.setItem('yantra', JSON.stringify([...new Set([...this.get(), id])])); } catch {} } };
@@ -211,7 +213,7 @@ if (typeof document !== 'undefined') {
     S = { seen: [], at: 0 }; clock = 0;
     document.body.className = station ? 'page' : sheet ? 'sheet' : 'home';
     document.body.classList.toggle('flip', CAST.flip && CAST.both);
-    document.title = station ? `${id ? words.name : t(`stations.${station}.name`)} · Yantra` : sheet ? `${t('parents.title')} · Yantra` : 'Yantra';
+    document.title = station ? `${id ? words.name : t(`stations.${station}.name`)} · Yantra` : sheet ? `${t('parents.title')} · Yantra` : TITLE;
     show(); paint(); $('text').scrollTop = 0; $('panel').scrollTop = 0; $('stage').style.top = '';
     if (!station) $('panel').querySelector(`.place[href="#${from}"]`)?.scrollIntoView({ block: 'center' });
     else if (!id) { if (!calm.matches && COVERS[station].T) run(Infinity); }

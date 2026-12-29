@@ -148,7 +148,7 @@ if (typeof document !== 'undefined') {
     return `<header><h1>${t('home.title')}</h1><p>${t('home.lead')}</p></header><div id="map" style="height:${l.height.toFixed(0)}px;--d:${l.size.toFixed(0)}px;--w:${l.cw.toFixed(1)}px"><svg class="land" aria-hidden="true" width="100%" height="100%">${MAP.land(l)}</svg><ol>${names.map((s, i) => {
       const { n, all } = progress(s), { x, y } = l.spots[i];
       return `<li><a class="place" href="#${s}" style="left:${x.toFixed(1)}px;top:${(y - l.size / 2).toFixed(1)}px;--n:${((n / all) * 100).toFixed(0)}%" aria-label="${i + 1}. ${t(`stations.${s}.name`)}, ${t('ui.count', { n, all })}"><span class="ring">${MAP.cover(s, t('scene'))}</span><b class="nr ${n === all ? 'full' : ''}">${n === all ? icon('done') : i + 1}</b>${s === here ? `<svg class="here" viewBox="-20 -66 40 70" aria-hidden="true">${person(0, 0, 'short', { hands: [[-8, -26], [17, -52]] })}</svg>` : ''}<span class="name">${t(`stations.${s}.name`)}</span></a></li>`;
-    }).join('')}</ol></div><footer><a href="#parents">${icon('parents')}<span>${t('parents.title')}</span></a><label>${icon('language')}<select id="language" aria-label="${Object.values(LANG).map((l) => l.ui.language).join(', ')}">${Object.entries(LANG).map(([k, l]) => `<option value="${k}" lang="${k}"${k === I18N.code ? ' selected' : ''}>${l.ui.language}</option>`).join('')}</select></label>${legal()}</footer>`;
+    }).join('')}</ol></div><footer><a href="#parents">${icon('parents')}<span>${t('parents.title')}</span></a><label>${icon('language')}<select id="language" aria-label="${Object.values(I18N.names).join(', ')}">${Object.entries(I18N.names).map(([k, name]) => `<option value="${k}" lang="${k}"${k === I18N.code ? ' selected' : ''}>${name}</option>`).join('')}</select></label>${legal()}</footer>`;
   };
   /** The page for parents: a letter without a picture, and what there is to discover at every station. */
   const parents = () => {
@@ -264,7 +264,7 @@ if (typeof document !== 'undefined') {
   });
   $('panel').addEventListener('change', (e) => {
     if (e.target.id !== 'language') return;
-    hush(); I18N.choose(e.target.value); show(); $('language').focus({ preventScroll: true });
+    hush(); I18N.choose(e.target.value).then(() => { show(); $('language')?.focus({ preventScroll: true }); });
   });
   $('read').addEventListener('click', read);
   voice?.addEventListener?.('voiceschanged', bar);
@@ -275,6 +275,5 @@ if (typeof document !== 'undefined') {
   addEventListener('resize', () => { if (!station && !sheet) show(); });
   // Offline after the first visit. Opened as a file there is no service worker
   if (location.protocol.startsWith('http')) navigator.serviceWorker?.register('sw.js').catch(() => {});
-  I18N.start();
-  open();
+  I18N.start().then(open);
 }

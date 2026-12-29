@@ -281,6 +281,7 @@ mit `node build.mjs` in den Ordner `_site` und stellt sie auf Cloudflare Workers
 - Unter Settings > Secrets and variables > Actions müssen `CLOUDFLARE_API_TOKEN` (Vorlage „Edit Cloudflare Workers“) und `CLOUDFLARE_ACCOUNT_ID` stehen.
 - Die Adresse wird einmal in Cloudflare eingetragen: Worker `yantra` > Settings > Domains & Routes. Unter Settings > Build darf kein Repository verbunden sein.
 - `sw.js` legt alle Dateien im Browser ab, damit Yantra nach dem ersten Besuch ohne Internet läuft. Eine neue Datei im Hauptordner braucht einen Eintrag in `SITE` (`build.mjs`).
+- `build.mjs` fasst die Skripte zu einer Datei zusammen (`js/yantra.js`), damit die Seite schneller startet. Darin steht nur Deutsch, die anderen Sprachen lädt `js/i18n.js` erst, wenn jemand sie braucht. Eine neue Sprache braucht dort einen Eintrag in `names`.
 - Impressum und Datenschutzerklärung stehen auf ahaluma.org, einmal für alle Spiele.
 - `robots.txt`: Suche und KI-Antworten ja, Training von KI-Modellen nein.
 - `third-party-licenses.txt` nennt die Schriften und ihre Lizenzen.

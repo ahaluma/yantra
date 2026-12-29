@@ -202,6 +202,7 @@ test('gears, belts, ropes, power, hydraulics, magnets, toy car, bicycle, crane a
 test('every language has the keys of German, and every file the page names is there', () => {
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${at}${k}.`) : [at + k]));
   for (const f of readdirSync(new URL('lang/', root))) { assert.ok(scripts.includes(`lang/${f}`), f); same(flat(LANG[f.slice(0, -3)]).filter((k) => !k.startsWith('parents.note.')), flat(de), f); }
+  assert.deepEqual({ ...I18N.names }, Object.fromEntries(Object.entries(LANG).map(([k, l]) => [k, l.ui.language])));
   for (const m of read('index.html').matchAll(/(?:src|href)="(?!https:)(.*?)"/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
   for (const m of read('css/style.css').matchAll(/url\('\.\.\/(.*?)'\)/g)) assert.ok(existsSync(new URL(m[1], root)), m[1]);
 });
@@ -277,7 +278,11 @@ test('the build has everything the page and offline use need', async () => {
   const site = new URL('_site/', root), sw = readFileSync(new URL('sw.js', site), 'utf8'), files = JSON.parse(sw.match(/FILES = (\[.*\])/)[1]);
   assert.match(sw, /CACHE = 'yantra-[0-9a-f]{12}'/);
   for (const f of files) assert.ok(existsSync(new URL(f, site)), f);
-  const used = [...read('index.html').matchAll(/(?:src|href)="(?!https:)(.*?)"/g), ...read('css/style.css').matchAll(/url\('\.\.\/(.*?)'\)/g)].map((m) => m[1]);
+  const built = readFileSync(new URL('index.html', site), 'utf8'), code = readFileSync(new URL('js/yantra.js', site), 'utf8');
+  assert.deepEqual([...built.matchAll(/<script src="(.*?)"/g)].map((m) => m[1]), ['js/yantra.js']);
+  assert.deepEqual(Object.keys(vm.runInNewContext(`${code}; LANG`, {})), ['de'], 'one script, with German only');
+  for (const l of Object.keys(I18N.names)) if (l !== 'de') assert.ok(files.includes(`lang/${l}.js`), l);
+  const used = [...built.matchAll(/(?:src|href)="(?!https:)(.*?)"/g), ...read('css/style.css').matchAll(/url\('\.\.\/(.*?)'\)/g)].map((m) => m[1]);
   for (const f of ['./', ...used, ...JSON.parse(read('manifest.webmanifest')).icons.map((i) => i.src)]) assert.ok(files.includes(f), f);
   assert.match(read('wrangler.jsonc'), /"name": "yantra"/);
 });

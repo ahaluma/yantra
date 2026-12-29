@@ -3,20 +3,37 @@
 const LANG = {};
 const I18N = {
   code: null,
+  /** The languages to choose from, by their own names. On the web only German is there at the start, load() fetches the others. */
+  names: { de: 'Deutsch', en: 'English', ne: 'नेपाली' },
   /** The language chosen on the map comes first, then the languages of the browser. */
   start() {
-    const codes = Object.keys(LANG), wish = (navigator.languages || []).map((l) => l.slice(0, 2));
+    const codes = Object.keys(this.names), wish = (navigator.languages || []).map((l) => l.slice(0, 2));
     let chosen;
     try { chosen = localStorage.getItem('yantra-language'); } catch {}
-    this.set([chosen, ...wish].find((l) => codes.includes(l)) || codes[0]);
+    return this.set([chosen, ...wish].find((l) => codes.includes(l)) || codes[0]);
   },
-  set(code) { this.code = code; document.documentElement.lang = code; },
+  /** Fetches the words of a language if they are not there yet. */
+  load(code) {
+    return LANG[code] ? Promise.resolve() : new Promise((done) => {
+      const s = document.createElement('script');
+      s.src = `lang/${code}.js`; s.onload = s.onerror = done;
+      document.head.append(s);
+    });
+  },
+  /** Without a connection the words may be missing: then the language stays as it is, German at the start. */
+  async set(code) {
+    this.asked = code;
+    await this.load(code);
+    if (this.asked !== code) return;
+    this.code = LANG[code] ? code : this.code || Object.keys(LANG)[0];
+    document.documentElement.lang = this.code;
+  },
   /** A text that only this language has. */
   own(path) { return lookup(LANG[this.code], path); },
   /** The language somebody picks on the map is remembered for the next visit. */
   choose(code) {
-    this.set(code);
     try { localStorage.setItem('yantra-language', code); } catch {}
+    return this.set(code);
   },
 };
 const lookup = (o, path) => path.split('.').reduce((v, k) => v?.[k], o);
